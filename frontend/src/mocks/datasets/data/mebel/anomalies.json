@@ -1,0 +1,102 @@
+[
+ {
+  "indicator_key": "cash_out",
+  "period": "2024-10",
+  "direction": "up",
+  "severity": "medium",
+  "expected_low": 29592822.9736,
+  "expected_high": 35429041.4878,
+  "actual": 45202735.45,
+  "expected": 32379705.88
+ },
+ {
+  "indicator_key": "cost_to_revenue_pct",
+  "period": "2025-01",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 64.5645,
+  "expected_high": 123.8589,
+  "actual": 127.564,
+  "expected": 94.2117
+ },
+ {
+  "indicator_key": "profit_margin_pct",
+  "period": "2025-01",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": -23.8589,
+  "expected_high": 35.4355,
+  "actual": -27.564,
+  "expected": 5.7883
+ },
+ {
+  "indicator_key": "avg_check",
+  "period": "2025-02",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 235303.6511,
+  "expected_high": 355614.1218,
+  "actual": 198701.7089,
+  "expected": 289270.291
+ },
+ {
+  "indicator_key": "cash_out",
+  "period": "2025-02",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 42207242.9797,
+  "expected_high": 53136452.1164,
+  "actual": 34191352.57,
+  "expected": 47357609.1622
+ },
+ {
+  "indicator_key": "cash_in",
+  "period": "2025-08",
+  "direction": "up",
+  "severity": "high",
+  "expected_low": 28327762.5104,
+  "expected_high": 33208724.5584,
+  "actual": 43833620.0,
+  "expected": 30671303.568
+ },
+ {
+  "indicator_key": "sales_count",
+  "period": "2025-08",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 126.217,
+  "expected_high": 202.8252,
+  "actual": 205.0,
+  "expected": 160.0
+ },
+ {
+  "indicator_key": "cash_in",
+  "period": "2025-09",
+  "direction": "up",
+  "severity": "high",
+  "expected_low": 30071581.7983,
+  "expected_high": 36265284.4393,
+  "actual": 45089800.0,
+  "expected": 33023544.1383
+ },
+ {
+  "indicator_key": "cash_in",
+  "period": "2025-10",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 47185038.9253,
+  "expected_high": 108878897.6305,
+  "actual": 46772910.0,
+  "expected": 71676042.1817
+ },
+ {
+  "indicator_key": "profit",
+  "period": "2026-05",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": -549297.2148,
+  "expected_high": 16557322.4948,
+  "actual": -2260126.64,
+  "expected": 8004012.64
+ }
+]

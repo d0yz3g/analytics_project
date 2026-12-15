@@ -1,0 +1,39 @@
+{
+  "upload_id": "11111111-1111-4111-8111-111111111111",
+  "kind": "sales",
+  "filename": "sales_2026.xlsx",
+  "status": "done",
+  "column_mapping": {
+    "kind": "sales",
+    "mapping": {
+      "date": "Дата",
+      "product": "Товар",
+      "quantity": "Кол-во",
+      "amount": "Сумма"
+    }
+  },
+  "rows_total": 100,
+  "rows_loaded": 97,
+  "rows_dropped": 3,
+  "issues": [
+    {
+      "code": "bad_date",
+      "severity": "error",
+      "column": "Дата",
+      "count": 3,
+      "example_rows": [
+        5,
+        17,
+        40
+      ],
+      "message_ru": "Не удалось прочитать дату в 3 строках"
+    }
+  ],
+  "period_from": "2025-04",
+  "period_to": "2026-03",
+  "error_message_ru": null,
+  "created_at": "2026-03-31T10:00:00Z",
+  "finished_at": "2026-03-31T10:00:00Z",
+  "summary_ru": "Загружено 97 строк из 100, 3 строки отброшены.",
+  "exact_duplicate_rows": 0
+}

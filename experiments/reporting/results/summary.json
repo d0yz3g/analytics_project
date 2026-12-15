@@ -1,0 +1,83 @@
+{
+ "examples": [
+  [
+   "agency_cash_gap_client_nonpayment",
+   "cash_gap",
+   108,
+   108,
+   69,
+   49,
+   20,
+   78,
+   "да",
+   true
+  ],
+  [
+   "coffee_sales_drop_delivery",
+   "sales_drop",
+   80,
+   80,
+   39,
+   27,
+   12,
+   47,
+   "да",
+   true
+  ],
+  [
+   "cosmetics_sales_drop_premium_mix",
+   "sales_drop",
+   116,
+   116,
+   58,
+   36,
+   22,
+   63,
+   "да",
+   true
+  ],
+  [
+   "mebel_cost_growth_logistics",
+   "cost_growth",
+   99,
+   99,
+   50,
+   34,
+   16,
+   58,
+   "да",
+   true
+  ],
+  [
+   "stroymat_profit_drop_supplier_price",
+   "profit_drop",
+   92,
+   92,
+   43,
+   31,
+   12,
+   59,
+   "да",
+   true
+  ]
+ ],
+ "perturbations": {
+  "last_digit": [
+   255,
+   255
+  ],
+  "last_digit_minus": [
+   255,
+   255
+  ],
+  "x1.1": [
+   249,
+   249
+  ],
+  "added": [
+   74,
+   74
+  ]
+ },
+ "misses": []
+}

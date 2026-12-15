@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "profile_incomplete",
+    "message_ru": "Сначала ответьте на все вопросы анкеты"
+  }
+}

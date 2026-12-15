@@ -1,0 +1,182 @@
+[
+ {
+  "indicator_key": "cash_out",
+  "period": "2025-01",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 8779645.1453,
+  "expected_high": 11841207.2082,
+  "actual": 12219224.37,
+  "expected": 10196156.01
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2025-01",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 3448533.4531,
+  "expected_high": 4235969.7847,
+  "actual": 4409962.43,
+  "expected": 3822026.1
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2025-02",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 4242839.3971,
+  "expected_high": 4955616.6994,
+  "actual": 4241909.84,
+  "expected": 4585399.1941
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2025-03",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 4085492.5254,
+  "expected_high": 4859382.0284,
+  "actual": 4060101.8,
+  "expected": 4455667.0606
+ },
+ {
+  "indicator_key": "avg_check",
+  "period": "2025-08",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 10971.5678,
+  "expected_high": 12370.4082,
+  "actual": 10741.9746,
+  "expected": 11650.0117
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2026-01",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 3449261.0127,
+  "expected_high": 3971463.3715,
+  "actual": 4050083.84,
+  "expected": 3701163.84
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2026-01",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 11274300.391,
+  "expected_high": 13362700.7153,
+  "actual": 13372731.0,
+  "expected": 12274164.0
+ },
+ {
+  "indicator_key": "units_sold",
+  "period": "2026-02",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 8271.3288,
+  "expected_high": 10053.5432,
+  "actual": 8240.0,
+  "expected": 9119.0
+ },
+ {
+  "indicator_key": "avg_check",
+  "period": "2026-06",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 10828.5568,
+  "expected_high": 12797.3413,
+  "actual": 12953.6128,
+  "expected": 11771.8621
+ },
+ {
+  "indicator_key": "avg_check",
+  "period": "2026-08",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 11256.0343,
+  "expected_high": 13335.3051,
+  "actual": 11191.8264,
+  "expected": 12251.6387
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2026-08",
+  "direction": "down",
+  "severity": "medium",
+  "expected_low": 3811947.2711,
+  "expected_high": 4505267.7128,
+  "actual": 3478563.29,
+  "expected": 4144133.56
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2026-08",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 4355224.6932,
+  "expected_high": 5049143.789,
+  "actual": 4272892.43,
+  "expected": 4689366.2375
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2026-08",
+  "direction": "down",
+  "severity": "medium",
+  "expected_low": 12454963.2849,
+  "expected_high": 15207610.6457,
+  "actual": 11538773.0,
+  "expected": 13762639.0
+ },
+ {
+  "indicator_key": "units_sold",
+  "period": "2026-08",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 8049.347,
+  "expected_high": 10278.3633,
+  "actual": 7783.0,
+  "expected": 9095.8294
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "medium",
+  "expected_low": 3770226.1211,
+  "expected_high": 4555122.7994,
+  "actual": 3432842.25,
+  "expected": 4144133.56
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 4350182.5225,
+  "expected_high": 5066645.8317,
+  "actual": 4251753.07,
+  "expected": 4694766.6763
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "medium",
+  "expected_low": 12271156.7809,
+  "expected_high": 15435401.5376,
+  "actual": 11422702.0,
+  "expected": 13762639.0
+ },
+ {
+  "indicator_key": "units_sold",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 8051.4362,
+  "expected_high": 10578.7886,
+  "actual": 7772.0,
+  "expected": 9229.0
+ }
+]

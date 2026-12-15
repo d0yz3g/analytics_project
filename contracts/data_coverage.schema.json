@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/data_coverage.schema.json",
+  "title": "DataCoverage",
+  "description": "Сводка по загруженным данным. seasonality_available=true при history_months ≥ 12. Новый контракт v1.0. Владелец модуля: monitoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sales",
+    "money",
+    "history_months",
+    "seasonality_available",
+    "has_opening_balance"
+  ],
+  "properties": {
+    "sales": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rows",
+            "period_from",
+            "period_to"
+          ],
+          "properties": {
+            "rows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "period_from": {
+              "$ref": "common.schema.json#/$defs/period_ym"
+            },
+            "period_to": {
+              "$ref": "common.schema.json#/$defs/period_ym"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "money": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rows",
+            "period_from",
+            "period_to"
+          ],
+          "properties": {
+            "rows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "period_from": {
+              "$ref": "common.schema.json#/$defs/period_ym"
+            },
+            "period_to": {
+              "$ref": "common.schema.json#/$defs/period_ym"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "history_months": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seasonality_available": {
+      "type": "boolean"
+    },
+    "has_opening_balance": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "diagnosis": {
+    "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+    "problem_type": "profit_drop",
+    "period": "2026-06",
+    "baseline_period": "2026-05",
+    "baseline_kind": "prev_period",
+    "trigger": "manual",
+    "anomaly_id": null,
+    "profile_version": 1,
+    "headline": {
+      "metric": "profit",
+      "change_abs": -8549228.27,
+      "change_pct": -34.12
+    },
+    "decomposition": [
+      {
+        "factor": "revenue",
+        "contribution_abs": 2546951.0,
+        "contribution_pct": -29.79
+      },
+      {
+        "factor": "cogs",
+        "contribution_abs": -11466655.48,
+        "contribution_pct": 134.13
+      },
+      {
+        "factor": "opex",
+        "contribution_abs": 360102.16,
+        "contribution_pct": -4.21
+      },
+      {
+        "factor": "tax",
+        "contribution_abs": 10374.05,
+        "contribution_pct": -0.12
+      }
+    ],
+    "decomposition_target": -8549228.27,
+    "hot_spots": [
+      {
+        "dimension": "counterparty",
+        "member": "Завод «ЦементСнаб»",
+        "contribution_abs": 7861964.5,
+        "share_pct": 86.49,
+        "measure": "cost"
+      },
+      {
+        "dimension": "product",
+        "member": "Цемент М500, мешок 50 кг",
+        "contribution_abs": -4937322.22,
+        "share_pct": 55.35,
+        "measure": "gross_profit"
+      },
+      {
+        "dimension": "product",
+        "member": "Смесь штукатурная, мешок 30 кг",
+        "contribution_abs": -1794602.76,
+        "share_pct": 20.12,
+        "measure": "gross_profit"
+      },
+      {
+        "dimension": "product",
+        "member": "Газоблок 600×300×200",
+        "contribution_abs": -1597219.2,
+        "share_pct": 17.91,
+        "measure": "gross_profit"
+      }
+    ],
+    "hypotheses": [
+      {
+        "code": "h_profit_drop_purchase_price_growth",
+        "text_ru": "Возможно, выросли закупочные цены: товар стал обходиться дороже, а цены продажи не поднялись настолько же.",
+        "evidence": [
+          "Рост себестоимости единицы уменьшил прибыль на 9 474 300 (110,8 % снижения)",
+          "Валовая маржа: 26,1 % → 19,8 %",
+          "Себестоимость единицы выросла: «Клей плиточный, мешок 25 кг» +15,0 %, «Цемент М500, мешок 50 кг» +15,0 %, «Газоблок 600×300×200» +15,0 %, «Смесь штукатурная, мешок 30 кг» +15,0 %",
+          "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет high)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "code": "h_profit_drop_supplier_price",
+        "text_ru": "Возможно, поднял цены поставщик «Завод «ЦементСнаб»»: на него приходится основная часть роста закупок.",
+        "evidence": [
+          "Оплаты поставщику «Завод «ЦементСнаб»»: 63 181 966 → 71 043 930 (7 861 964)",
+          "Доля поставщика в росте закупок: 100,0 %",
+          "Выручка: +1,7 %, себестоимость: +10,4 %",
+          "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет high)"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "data_quality": {
+      "rows_used": 55588,
+      "rows_dropped": 0,
+      "notes": []
+    },
+    "assessment": {
+      "status": "confirmed",
+      "severity": "medium",
+      "headline_value": 16506406.21,
+      "headline_baseline_value": 25055634.48,
+      "expected": {
+        "expected": 28505330.55,
+        "sigma": 2879772.328545,
+        "z": -4.1666,
+        "method": "seasonal",
+        "scale": "diff",
+        "dev_abs": -11998924.34,
+        "dev_pct": -42.0936
+      },
+      "profile_dimensions": [
+        "counterparty"
+      ],
+      "hot_spots_detail": [
+        {
+          "dimension": "counterparty",
+          "member": "Завод «ЦементСнаб»",
+          "value": 71043930.48,
+          "baseline_value": 63181965.98
+        },
+        {
+          "dimension": "product",
+          "member": "Цемент М500, мешок 50 кг",
+          "value": 5260615.7,
+          "baseline_value": 10197937.92
+        },
+        {
+          "dimension": "product",
+          "member": "Смесь штукатурная, мешок 30 кг",
+          "value": 2311639.64,
+          "baseline_value": 4106242.4
+        },
+        {
+          "dimension": "product",
+          "member": "Газоблок 600×300×200",
+          "value": 2336122.8,
+          "baseline_value": 3933342.0
+        }
+      ]
+    },
+    "summary_ru": null,
+    "llm_used_fallback": null,
+    "llm_numbers_verified": null,
+    "created_at": "2026-11-23T00:00:00Z"
+  },
+  "assessment": {
+    "status": "confirmed",
+    "severity": "medium",
+    "headline_value": 16506406.21,
+    "headline_baseline_value": 25055634.48,
+    "expected": {
+      "actual": 16506406.21,
+      "base": 25055634.48,
+      "expected": 28505330.555,
+      "method": "seasonal",
+      "scale": "diff",
+      "sigma": 2879772.3285,
+      "z": -4.1666,
+      "dev_abs": -11998924.345,
+      "dev_pct": -42.0936,
+      "n_residuals": 16,
+      "seasonal_reference": true
+    },
+    "profile_dimensions": [
+      "counterparty"
+    ],
+    "hot_spots_detail": [
+      {
+        "dimension": "counterparty",
+        "member": "Завод «ЦементСнаб»",
+        "contribution_abs": 7861964.5,
+        "share_pct": 86.49,
+        "value": 71043930.48,
+        "baseline_value": 63181965.98,
+        "adj_contribution": 6917627.17,
+        "lift": 0.4334,
+        "worse_share_pct": 100.0
+      },
+      {
+        "dimension": "product",
+        "member": "Цемент М500, мешок 50 кг",
+        "contribution_abs": -4937322.22,
+        "share_pct": 55.35,
+        "value": 5260615.7,
+        "baseline_value": 10197937.92,
+        "adj_contribution": -3932278.84,
+        "lift": -0.0059,
+        "worse_share_pct": 25.57
+      },
+      {
+        "dimension": "product",
+        "member": "Смесь штукатурная, мешок 30 кг",
+        "contribution_abs": -1794602.76,
+        "share_pct": 20.12,
+        "value": 2311639.64,
+        "baseline_value": 4106242.4,
+        "adj_contribution": -3405669.78,
+        "lift": 0.1161,
+        "worse_share_pct": 22.15
+      },
+      {
+        "dimension": "product",
+        "member": "Газоблок 600×300×200",
+        "contribution_abs": -1597219.2,
+        "share_pct": 17.91,
+        "value": 2336122.8,
+        "baseline_value": 3933342.0,
+        "adj_contribution": -2059812.19,
+        "lift": 0.033,
+        "worse_share_pct": 13.4
+      }
+    ],
+    "status_ru": "Ухудшение подтверждено: оно больше обычного разброса с учётом сезона",
+    "expected_without_seasonality": {
+      "actual": 16506406.21,
+      "base": 25055634.48,
+      "expected": 25055634.48,
+      "method": "none",
+      "scale": "diff",
+      "sigma": 8722004.7975,
+      "z": -0.9802,
+      "dev_abs": -8549228.27,
+      "dev_pct": -34.121,
+      "n_residuals": 28,
+      "seasonal_reference": true
+    },
+    "dimensions_used": [
+      "product",
+      "category",
+      "counterparty"
+    ],
+    "profile_used": true,
+    "dimension_scores": {
+      "product": 0.1161,
+      "category": 0.0029,
+      "counterparty": 0.3507
+    },
+    "hypotheses_detail": [
+      {
+        "code": "h_profit_drop_purchase_price_growth",
+        "strength": 3,
+        "profile_boost": "high",
+        "member": null
+      },
+      {
+        "code": "h_profit_drop_supplier_price",
+        "strength": 3,
+        "profile_boost": "high",
+        "member": "Завод «ЦементСнаб»"
+      }
+    ]
+  },
+  "facts": {
+    "dimension_scores": {
+      "product": 0.1161,
+      "category": 0.0029,
+      "counterparty": 0.3507
+    },
+    "dR": 2546951.0,
+    "dC": 11466655.48,
+    "dO": -360102.16,
+    "dT": -10374.05,
+    "delta": -8549228.27,
+    "R0": 149383909.0,
+    "R1": 151930860.0,
+    "C0": 110410932.62,
+    "C1": 121877588.1,
+    "O0": 12563222.55,
+    "O1": 12203120.39,
+    "T0": 1354119.35,
+    "T1": 1343745.3,
+    "gm0": 26.0891,
+    "gm1": 19.7809,
+    "uc_effect": 9474299.5,
+    "uc_products": [
+      {
+        "product": "Клей плиточный, мешок 25 кг",
+        "change_pct": 15.0002,
+        "effect": 1081140.84
+      },
+      {
+        "product": "Цемент М500, мешок 50 кг",
+        "change_pct": 15.0001,
+        "effect": 4759691.5
+      },
+      {
+        "product": "Газоблок 600×300×200",
+        "change_pct": 15.0,
+        "effect": 1911373.2
+      },
+      {
+        "product": "Смесь штукатурная, мешок 30 кг",
+        "change_pct": 15.0,
+        "effect": 1722093.96
+      }
+    ],
+    "price_effect": 0.0,
+    "cogs_source": "unit_cost",
+    "top_supplier": {
+      "dimension": "counterparty",
+      "member": "Завод «ЦементСнаб»",
+      "contribution_abs": 7861964.5,
+      "share_pct": 86.49,
+      "value": 71043930.48,
+      "baseline_value": 63181965.98,
+      "adj_contribution": 6917627.17,
+      "lift": 0.4334,
+      "worse_share_pct": 100.0
+    },
+    "supplier_growth_total": 9089805.37,
+    "top_category": {
+      "dimension": "category",
+      "member": "Коммунальные услуги",
+      "contribution_abs": -10508.52,
+      "share_pct": 2.84,
+      "value": 238230.23,
+      "baseline_value": 248738.75,
+      "adj_contribution": 25313.6,
+      "lift": 0.9821,
+      "worse_share_pct": 100.0
+    }
+  }
+}

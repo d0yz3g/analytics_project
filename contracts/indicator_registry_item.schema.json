@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/indicator_registry_item.schema.json",
+  "title": "IndicatorRegistryItem",
+  "description": "Строка реестра показателей. Полный список: registries/indicator_registry.json. Владелец реестра: Часть Ч3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key",
+    "module",
+    "name_ru",
+    "unit",
+    "better",
+    "formula_ru"
+  ],
+  "properties": {
+    "key": {
+      "$ref": "common.schema.json#/$defs/indicator_key"
+    },
+    "module": {
+      "enum": [
+        "finance",
+        "sales",
+        "customers",
+        "operations"
+      ]
+    },
+    "name_ru": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "unit": {
+      "enum": [
+        "money",
+        "pct",
+        "count",
+        "ratio",
+        "months"
+      ]
+    },
+    "better": {
+      "$ref": "common.schema.json#/$defs/better_direction",
+      "description": "Какое направление изменения хорошее (v1.2): up, down или null — нейтрально. По нему интерфейс отделяет отклонения «лучше ожидаемого» от тревог."
+    },
+    "formula_ru": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Формула расчёта по-русски (v1.1). Если показатель не рассчитывается, он не выдаётся."
+    }
+  }
+}

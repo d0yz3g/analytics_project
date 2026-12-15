@@ -1,0 +1,212 @@
+[
+ {
+  "indicator_key": "active_customers",
+  "period": "2024-12",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 2254.1249,
+  "expected_high": 5234.5036,
+  "actual": 5627.0,
+  "expected": 3435.0
+ },
+ {
+  "indicator_key": "net_cash_flow",
+  "period": "2024-12",
+  "direction": "up",
+  "severity": "high",
+  "expected_low": -2601646.4438,
+  "expected_high": 6601545.3238,
+  "actual": 11540794.26,
+  "expected": 1999949.44
+ },
+ {
+  "indicator_key": "profit",
+  "period": "2024-12",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": -2482396.1805,
+  "expected_high": 12728294.5605,
+  "actual": 13378124.72,
+  "expected": 5122949.19
+ },
+ {
+  "indicator_key": "active_customers",
+  "period": "2025-01",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 2482.0796,
+  "expected_high": 6184.6221,
+  "actual": 2412.0,
+  "expected": 3918.0
+ },
+ {
+  "indicator_key": "avg_check",
+  "period": "2026-01",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 7381.7064,
+  "expected_high": 8322.8507,
+  "actual": 8456.4553,
+  "expected": 7838.1656
+ },
+ {
+  "indicator_key": "avg_check",
+  "period": "2026-02",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 7452.5722,
+  "expected_high": 8402.7516,
+  "actual": 8443.7845,
+  "expected": 7913.4135
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2026-02",
+  "direction": "down",
+  "severity": "medium",
+  "expected_low": 8438861.9553,
+  "expected_high": 10515029.4052,
+  "actual": 8098303.29,
+  "expected": 9419919.4055
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2026-05",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 6935890.199,
+  "expected_high": 8833931.3897,
+  "actual": 8988387.57,
+  "expected": 7827590.8263
+ },
+ {
+  "indicator_key": "avg_check",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 8037.7132,
+  "expected_high": 9062.4964,
+  "actual": 6686.4403,
+  "expected": 8534.7377
+ },
+ {
+  "indicator_key": "cash_out",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 22335411.3149,
+  "expected_high": 35443439.0879,
+  "actual": 22307841.59,
+  "expected": 28136165.1695
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 11652263.0739,
+  "expected_high": 16407084.545,
+  "actual": 9011838.2,
+  "expected": 13826773.4991
+ },
+ {
+  "indicator_key": "gross_margin_pct",
+  "period": "2026-09",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 53.9806,
+  "expected_high": 55.7806,
+  "actual": 56.5233,
+  "expected": 54.8806
+ },
+ {
+  "indicator_key": "profit",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 3090997.0335,
+  "expected_high": 11411884.7865,
+  "actual": 2981658.2,
+  "expected": 7251440.91
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 25983368.4806,
+  "expected_high": 36204256.4929,
+  "actual": 20727965.0,
+  "expected": 30670972.2216
+ },
+ {
+  "indicator_key": "avg_check",
+  "period": "2026-10",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 8008.8792,
+  "expected_high": 9029.9861,
+  "actual": 6560.1577,
+  "expected": 8504.1206
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2026-10",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 13564535.6453,
+  "expected_high": 19023665.3252,
+  "actual": 9690827.7,
+  "expected": 16063847.1858
+ },
+ {
+  "indicator_key": "cost_to_revenue_pct",
+  "period": "2026-10",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 68.4617,
+  "expected_high": 93.0346,
+  "actual": 94.2734,
+  "expected": 80.7482
+ },
+ {
+  "indicator_key": "gross_margin_pct",
+  "period": "2026-10",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 54.0081,
+  "expected_high": 55.8081,
+  "actual": 56.4626,
+  "expected": 54.9081
+ },
+ {
+  "indicator_key": "profit",
+  "period": "2026-10",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 2043422.9782,
+  "expected_high": 11205916.2418,
+  "actual": 1274665.37,
+  "expected": 6624669.61
+ },
+ {
+  "indicator_key": "profit_margin_pct",
+  "period": "2026-10",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 6.9654,
+  "expected_high": 31.5383,
+  "actual": 5.7266,
+  "expected": 19.2518
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2026-10",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 29932340.8312,
+  "expected_high": 42437632.3655,
+  "actual": 22258615.0,
+  "expected": 35640674.461
+ }
+]

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/forecast.schema.json",
+  "title": "Forecast",
+  "description": "Простой прогноз показателя на ближайшие месяцы (FR-15). Контракт v1.0, дополнен в v1.1 (backtest, методы Ч7). Не хранится, считается по запросу. Владелец модуля: monitoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key",
+    "base_period",
+    "method",
+    "interval_level",
+    "history_months",
+    "points"
+  ],
+  "properties": {
+    "key": {
+      "$ref": "common.schema.json#/$defs/indicator_key"
+    },
+    "base_period": {
+      "$ref": "common.schema.json#/$defs/period_ym"
+    },
+    "method": {
+      "$ref": "common.schema.json#/$defs/forecast_method"
+    },
+    "interval_level": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1
+    },
+    "history_months": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "period",
+          "value",
+          "low",
+          "high"
+        ],
+        "properties": {
+          "period": {
+            "$ref": "common.schema.json#/$defs/period_ym"
+          },
+          "value": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "backtest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "mae",
+        "mae_naive",
+        "smape"
+      ],
+      "description": "Проверка скользящим началом прогноза на истории (v1.1). Для derived:<метод> это проверка ряда-источника.",
+      "properties": {
+        "method": {
+          "$ref": "common.schema.json#/$defs/forecast_method"
+        },
+        "mae": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mae_naive": {
+          "type": "number",
+          "minimum": 0
+        },
+        "smape": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200,
+          "description": "sMAPE в процентах 0..200"
+        }
+      }
+    },
+    "beats_naive": {
+      "type": "boolean",
+      "description": "backtest.mae < backtest.mae_naive (v1.1)"
+    }
+  },
+  "dependentRequired": {
+    "beats_naive": [
+      "backtest"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/category_map_entry.schema.json",
+  "title": "CategoryMapEntry",
+  "description": "Соответствие категории денежных строк классу. is_default=true: сопоставление не задано владельцем, действует класс по умолчанию (in→revenue, out→opex) [допущение]; поле только для чтения. Владелец модуля: importer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "direction",
+    "category",
+    "cost_class"
+  ],
+  "properties": {
+    "direction": {
+      "$ref": "common.schema.json#/$defs/direction_io"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "cost_class": {
+      "$ref": "common.schema.json#/$defs/cost_class"
+    },
+    "is_default": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "in"
+          }
+        },
+        "required": [
+          "direction"
+        ]
+      },
+      "then": {
+        "properties": {
+          "cost_class": {
+            "$ref": "common.schema.json#/$defs/cost_class_in"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "cost_class": {
+            "$ref": "common.schema.json#/$defs/cost_class_out"
+          }
+        }
+      }
+    }
+  ]
+}

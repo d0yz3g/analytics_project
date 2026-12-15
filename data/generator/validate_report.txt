@@ -1,0 +1,33 @@
+{
+  "coffee": {
+    "rows": {
+      "sales": 35297,
+      "money": 2430
+    }
+  },
+  "stroymat": {
+    "rows": {
+      "sales": 45049,
+      "money": 10539
+    }
+  },
+  "agency": {
+    "rows": {
+      "sales": 430,
+      "money": 672
+    }
+  },
+  "mebel": {
+    "rows": {
+      "sales": 6163,
+      "money": 2710
+    }
+  },
+  "cosmetics": {
+    "rows": {
+      "sales": 119424,
+      "money": 3075
+    }
+  }
+}
+ИТОГ: все наборы проходят схемы контрактов v1.2.4

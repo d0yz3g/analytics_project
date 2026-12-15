@@ -1,0 +1,21 @@
+{
+  "task": "report",
+  "facts": {
+    "problem_type": "sales_drop",
+    "period": "2026-03",
+    "change_pct": -17.5,
+    "currency": "KZT",
+    "top": [
+      {
+        "member": "Товар A",
+        "share_pct": 50
+      },
+      {
+        "member": "Клиент B",
+        "share_pct": 12.5
+      }
+    ]
+  },
+  "profile_card": "Клиенты: частные лица. Выбирают за качество.",
+  "language": "ru"
+}

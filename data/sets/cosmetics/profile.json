@@ -1,0 +1,38 @@
+{
+  "company_id": "0e1b8a93-5119-54cb-b219-5d1fa0b0386f",
+  "name": "ТОО «Glow Shop KZ» [условное]",
+  "industry": "Электронная торговля: косметика",
+  "currency": "KZT",
+  "answers": {
+    "q01_customer_type": "b2c",
+    "q02_value_drivers": [
+      "price",
+      "uniqueness"
+    ],
+    "q03_channels": [
+      "site",
+      "marketplace",
+      "social"
+    ],
+    "q04_relationship": "repeat",
+    "q05_revenue_model": [
+      "sale"
+    ],
+    "q06_key_resources": [
+      "stock",
+      "brand_tech"
+    ],
+    "q07_core_activity": "trade",
+    "q08_supplier_dependency": "several",
+    "q09_top_costs": [
+      "purchase",
+      "marketing",
+      "logistics"
+    ]
+  },
+  "card_text": "Интернет-магазин корейской и европейской косметики для частных покупателей. Ценность: доступная цена и редкий ассортимент. Продажи через собственный сайт, маркетплейс и соцсети. Покупатели возвращаются за повторными покупками. Выручка от продажи товара. Ключевые ресурсы: товарный запас и узнаваемый магазин. Несколько поставщиков. Основные расходы: закупки, маркетинг, доставка.",
+  "card_source": "user",
+  "version": 1,
+  "updated_at": "2026-11-19T00:00:00+05:00",
+  "is_complete": true
+}

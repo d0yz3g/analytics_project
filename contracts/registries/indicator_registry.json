@@ -1,0 +1,237 @@
+{
+  "version": "1.2.6",
+  "items": [
+    {
+      "key": "revenue",
+      "module": "finance",
+      "name_ru": "Выручка",
+      "unit": "money",
+      "better": "up",
+      "formula_ru": "Σ SaleRow.amount за месяц (возвраты с минусом)."
+    },
+    {
+      "key": "cogs",
+      "module": "finance",
+      "name_ru": "Себестоимость",
+      "unit": "money",
+      "better": "down",
+      "formula_ru": "Σ quantity·unit_cost по SaleRow за месяц, если unit_cost заполнен у ≥ 95 % строк продаж компании; иначе Σ MoneyRow out с cost_class = cogs за месяц. Источник выбирается один раз на компанию по всей истории."
+    },
+    {
+      "key": "gross_profit",
+      "module": "finance",
+      "name_ru": "Валовая прибыль",
+      "unit": "money",
+      "better": "up",
+      "formula_ru": "revenue − cogs."
+    },
+    {
+      "key": "gross_margin_pct",
+      "module": "finance",
+      "name_ru": "Валовая маржа",
+      "unit": "pct",
+      "better": "up",
+      "formula_ru": "gross_profit / revenue × 100; при revenue ≤ 0 не рассчитывается."
+    },
+    {
+      "key": "opex",
+      "module": "finance",
+      "name_ru": "Операционные расходы",
+      "unit": "money",
+      "better": "down",
+      "formula_ru": "Σ MoneyRow out с cost_class = opex за месяц."
+    },
+    {
+      "key": "tax",
+      "module": "finance",
+      "name_ru": "Налоги",
+      "unit": "money",
+      "better": null,
+      "formula_ru": "Σ MoneyRow out с cost_class = tax за месяц."
+    },
+    {
+      "key": "profit",
+      "module": "finance",
+      "name_ru": "Прибыль",
+      "unit": "money",
+      "better": "up",
+      "formula_ru": "revenue − cogs − opex − tax; capex и financing не входят."
+    },
+    {
+      "key": "profit_margin_pct",
+      "module": "finance",
+      "name_ru": "Маржинальность прибыли",
+      "unit": "pct",
+      "better": "up",
+      "formula_ru": "profit / revenue × 100; при revenue ≤ 0 не рассчитывается."
+    },
+    {
+      "key": "cost_to_revenue_pct",
+      "module": "finance",
+      "name_ru": "Расходы к выручке",
+      "unit": "pct",
+      "better": "down",
+      "formula_ru": "(cogs + opex + tax) / revenue × 100; при revenue ≤ 0 не рассчитывается."
+    },
+    {
+      "key": "fixed_cost_share_pct",
+      "module": "finance",
+      "name_ru": "Доля постоянных расходов",
+      "unit": "pct",
+      "better": "down",
+      "formula_ru": "Σ за месяц по постоянным статьям / Σ MoneyRow out классов cogs и opex за месяц × 100. Окно — 12 месяцев до месяца включительно, но не раньше первого месяца данных; нужно не меньше 6 месяцев; если в месяце нет платежей cogs и opex, не рассчитывается. Месяц без платежей по статье считается нулём. Статья (category классов cogs и opex) постоянная, если CV ≤ 0,10 или CV ≤ 0,30 и |r| с revenue < 0,5, где CV = σ (n − 1) / среднее; статья со средним ≤ 0 не постоянная; если r не определён, условие |r| < 0,5 считается выполненным."
+    },
+    {
+      "key": "cash_in",
+      "module": "finance",
+      "name_ru": "Поступления денег",
+      "unit": "money",
+      "better": "up",
+      "formula_ru": "Σ MoneyRow in за месяц (все классы)."
+    },
+    {
+      "key": "cash_out",
+      "module": "finance",
+      "name_ru": "Платежи",
+      "unit": "money",
+      "better": "down",
+      "formula_ru": "Σ MoneyRow out за месяц (все классы, включая capex и financing)."
+    },
+    {
+      "key": "net_cash_flow",
+      "module": "finance",
+      "name_ru": "Чистый денежный поток",
+      "unit": "money",
+      "better": "up",
+      "formula_ru": "cash_in − cash_out."
+    },
+    {
+      "key": "cash_balance",
+      "module": "finance",
+      "name_ru": "Остаток денег на конец периода",
+      "unit": "money",
+      "better": "up",
+      "formula_ru": "opening_balance + нарастающий итог (in − out) по MoneyRow с даты opening_balance_date, на конец месяца; без opening_balance не рассчитывается (R12)."
+    },
+    {
+      "key": "months_of_cash",
+      "module": "finance",
+      "name_ru": "Запас денег в месяцах расходов",
+      "unit": "months",
+      "better": "up",
+      "formula_ru": "cash_balance / среднее за 3 последних месяца (включая текущий; в первые 2 месяца данных — по имеющимся месяцам) значения cash_out без capex и financing, то есть Σ MoneyRow out классов cogs, opex, tax; при отрицательном остатке = 0; при нулевом среднем не рассчитывается."
+    },
+    {
+      "key": "revenue_volatility_pct",
+      "module": "finance",
+      "name_ru": "Волатильность выручки",
+      "unit": "pct",
+      "better": "down",
+      "formula_ru": "σ (n − 1) / среднее revenue × 100 (коэффициент вариации) за 12 последних месяцев включая текущий, но не раньше первого месяца данных; нужно не меньше 6 месяцев; при среднем ≤ 0 не рассчитывается."
+    },
+    {
+      "key": "units_sold",
+      "module": "sales",
+      "name_ru": "Продано единиц",
+      "unit": "count",
+      "better": null,
+      "formula_ru": "Σ SaleRow.quantity за месяц (возвраты с минусом)."
+    },
+    {
+      "key": "sales_count",
+      "module": "sales",
+      "name_ru": "Число продаж",
+      "unit": "count",
+      "better": "up",
+      "formula_ru": "Число различных order_id за месяц, если order_id заполнен у ≥ 95 % строк продаж компании (строка без order_id считается отдельной продажей); иначе число строк SaleRow за месяц, включая возвраты."
+    },
+    {
+      "key": "avg_check",
+      "module": "sales",
+      "name_ru": "Средний чек",
+      "unit": "money",
+      "better": null,
+      "formula_ru": "revenue / sales_count; при sales_count = 0 не рассчитывается."
+    },
+    {
+      "key": "top_product_share_pct",
+      "module": "sales",
+      "name_ru": "Доля главного продукта в выручке",
+      "unit": "pct",
+      "better": null,
+      "formula_ru": "Выручка товара с наибольшей выручкой за месяц (не меньше 0) / revenue × 100; при revenue ≤ 0 не рассчитывается."
+    },
+    {
+      "key": "top_channel_share_pct",
+      "module": "sales",
+      "name_ru": "Доля главного канала в выручке",
+      "unit": "pct",
+      "better": null,
+      "formula_ru": "Выручка канала с наибольшей выручкой за месяц (не меньше 0) / revenue × 100; строки без channel в выбор не входят; если channel пуст у всех строк месяца или revenue ≤ 0, не рассчитывается."
+    },
+    {
+      "key": "active_customers",
+      "module": "customers",
+      "name_ru": "Активные клиенты",
+      "unit": "count",
+      "better": "up",
+      "formula_ru": "Число различных непустых SaleRow.customer за месяц; не рассчитывается, если customer пуст во всех строках продаж компании."
+    },
+    {
+      "key": "new_customers",
+      "module": "customers",
+      "name_ru": "Новые клиенты",
+      "unit": "count",
+      "better": "up",
+      "formula_ru": "Число клиентов, чья первая покупка (amount > 0) за всю историю пришлась на этот месяц; в первом месяце данных не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании."
+    },
+    {
+      "key": "churned_customers",
+      "module": "customers",
+      "name_ru": "Ушедшие клиенты",
+      "unit": "count",
+      "better": "down",
+      "formula_ru": "Число клиентов, ушедших в этом месяце: последняя покупка (amount > 0) была 3 месяца назад, а за 3 полных месяца после неё покупок нет; в первые 3 месяца данных не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании."
+    },
+    {
+      "key": "repeat_customer_share_pct",
+      "module": "customers",
+      "name_ru": "Доля повторных клиентов",
+      "unit": "pct",
+      "better": "up",
+      "formula_ru": "Доля активных клиентов месяца, покупавших (amount > 0) в каком-либо более раннем месяце, × 100; в первом месяце данных и при 0 активных клиентов не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании."
+    },
+    {
+      "key": "top_customer_share_pct",
+      "module": "customers",
+      "name_ru": "Доля крупнейшего клиента в выручке",
+      "unit": "pct",
+      "better": null,
+      "formula_ru": "Выручка крупнейшего клиента за месяц (не меньше 0) / revenue × 100; строки без customer в выбор не входят, их выручка остаётся в revenue; при revenue ≤ 0 не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании."
+    },
+    {
+      "key": "top3_customer_share_pct",
+      "module": "customers",
+      "name_ru": "Доля трёх крупнейших клиентов в выручке",
+      "unit": "pct",
+      "better": null,
+      "formula_ru": "Сумма выручки трёх крупнейших клиентов за месяц (каждая не меньше 0) / revenue × 100; строки без customer в выбор не входят, их выручка остаётся в revenue; при revenue ≤ 0 не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании."
+    },
+    {
+      "key": "top_supplier_share_pct",
+      "module": "operations",
+      "name_ru": "Доля крупнейшего поставщика в закупках",
+      "unit": "pct",
+      "better": null,
+      "formula_ru": "Σ платежей крупнейшему контрагенту среди MoneyRow out с cost_class = cogs (платежи без counterparty в выбор не входят) / Σ всех MoneyRow out с cost_class = cogs за месяц, включая платежи без counterparty, × 100 (от платежей, не от себестоимости продаж); если counterparty пуст у всех таких платежей месяца, не рассчитывается."
+    },
+    {
+      "key": "cogs_share_pct",
+      "module": "operations",
+      "name_ru": "Доля себестоимости в выручке",
+      "unit": "pct",
+      "better": "down",
+      "formula_ru": "cogs / revenue × 100; при revenue ≤ 0 не рассчитывается."
+    }
+  ]
+}

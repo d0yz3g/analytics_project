@@ -1,0 +1,1157 @@
+{
+  "schema_version": "1.0",
+  "description_ru": "Таблица «ответ анкеты → влияние на анализ». Правила только добавляют: базовые разрезы и метрики модулей остаются, профиль включает дополнительные и подсказывает, какие гипотезы и статьи расходов проверять первыми.",
+  "notes_ru": [
+    "source = «ТЗ»: влияние прямо описано в Приложении А v3, столбец «На что влияет в анализе».",
+    "source = «допущение»: конкретизация автора модуля, требует подтверждения (см. выходной пакет).",
+    "Коды гипотез (hypothesis_code) должны совпасть с библиотекой гипотез Части диагностики. [проверить]",
+    "Данные важнее анкеты: правила задают, что проверить, но не итоговый балл оси колеса.",
+    "Не спрашиваем и не кодируем: возраст бизнеса, размер команды, сезонность, долю постоянных расходов.",
+    "«Затрудняюсь ответить» (null) и непройденный вопрос эффектов не дают."
+  ],
+  "effect_types": {
+    "enable_dimension": "включить разрез hot_spots для типов проблем (product|customer|channel|category|counterparty)",
+    "enable_metric": "включить метрику модуля (finance|sales|customers|operations); params уточняют расчёт",
+    "boost_hypothesis": "поднять приоритет гипотезы для типа проблемы (low|medium|high); не утверждение причины",
+    "prioritize_cost_category": "поставить статью расходов в верхний ярус при диагностике расходов и прибыли",
+    "dependency_flag": "признак зависимости для оси колеса (axis = блок Остервальдера); risk: info|medium|high"
+  },
+  "questions": {
+    "q01_customer_type": {
+      "number": 1,
+      "block": "customer_segments",
+      "kind": "single",
+      "options": {
+        "b2c": {
+          "label_ru": "Частные лица",
+          "effects": [
+            {
+              "type": "enable_dimension",
+              "dimension": "customer",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "customer_concentration_type",
+              "module": "customers",
+              "source": "ТЗ"
+            }
+          ]
+        },
+        "b2b": {
+          "label_ru": "Компании",
+          "effects": [
+            {
+              "type": "enable_dimension",
+              "dimension": "customer",
+              "problem_types": [
+                "sales_drop",
+                "cash_gap"
+              ],
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "top_customers_share",
+              "module": "customers",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "receivables",
+              "module": "finance",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "receivables_delay",
+              "problem_types": [
+                "cash_gap"
+              ],
+              "boost": "medium",
+              "source": "допущение"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "key_customer_loss",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "medium",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "customer_segments",
+              "flag": "key_customer_dependency",
+              "risk": "medium",
+              "source": "допущение"
+            }
+          ]
+        },
+        "both": {
+          "label_ru": "И те и другие",
+          "inherits": [
+            "b2c",
+            "b2b"
+          ],
+          "effects": []
+        }
+      },
+      "on_unsure": "no_effects"
+    },
+    "q02_value_drivers": {
+      "number": 2,
+      "block": "value_propositions",
+      "kind": "multi",
+      "options": {
+        "price": {
+          "label_ru": "Цена",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "price_increase_before_drop",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "high",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "competitor_price_pressure",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "quality": {
+          "label_ru": "Качество",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "quality_decline",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "speed": {
+          "label_ru": "Скорость и удобство",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "delivery_delays",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "uniqueness": {
+          "label_ru": "Уникальность или бренд",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "brand_weakening",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "custom": {
+          "label_ru": "Индивидуальный заказ",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "order_pipeline_gap",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "service": {
+          "label_ru": "Сервис и поддержка",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "service_decline",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        }
+      },
+      "on_unsure": "no_effects"
+    },
+    "q03_channels": {
+      "number": 3,
+      "block": "channels",
+      "kind": "multi",
+      "options": {
+        "offline": {
+          "label_ru": "Своя точка",
+          "effects": [
+            {
+              "type": "enable_dimension",
+              "dimension": "channel",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "footfall_drop",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "site": {
+          "label_ru": "Свой сайт",
+          "effects": [
+            {
+              "type": "enable_dimension",
+              "dimension": "channel",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "site_traffic_drop",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "marketplace": {
+          "label_ru": "Маркетплейсы",
+          "effects": [
+            {
+              "type": "enable_dimension",
+              "dimension": "channel",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "marketplace_rules_change",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "social": {
+          "label_ru": "Соцсети и мессенджеры",
+          "effects": [
+            {
+              "type": "enable_dimension",
+              "dimension": "channel",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "ad_reach_decline",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "partners": {
+          "label_ru": "Через партнёров и дилеров",
+          "effects": [
+            {
+              "type": "enable_dimension",
+              "dimension": "channel",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "partner_orders_drop",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        },
+        "direct": {
+          "label_ru": "Личные продажи",
+          "effects": [
+            {
+              "type": "enable_dimension",
+              "dimension": "channel",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "sales_staff_change",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            }
+          ]
+        }
+      },
+      "selection_rules": [
+        {
+          "when": {
+            "min_selected": 1,
+            "max_selected": 1
+          },
+          "effects": [
+            {
+              "type": "dependency_flag",
+              "axis": "channels",
+              "flag": "single_channel_dependency",
+              "risk": "high",
+              "source": "ТЗ"
+            }
+          ]
+        }
+      ],
+      "on_unsure": "no_effects"
+    },
+    "q04_relationship": {
+      "number": 4,
+      "block": "customer_relationships",
+      "kind": "single",
+      "options": {
+        "one_time": {
+          "label_ru": "Чаще разово",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "new_customers_count",
+              "module": "customers",
+              "source": "допущение"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "low_new_customer_flow",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "medium",
+              "source": "допущение"
+            }
+          ]
+        },
+        "repeat": {
+          "label_ru": "Регулярно повторяют покупки",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "retention_rate",
+              "module": "customers",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "churn_rate",
+              "module": "customers",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "ltv",
+              "module": "customers",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "lost_customers",
+              "module": "customers",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "customer_churn",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "medium",
+              "source": "допущение"
+            }
+          ]
+        },
+        "contract": {
+          "label_ru": "По подписке или договору",
+          "inherits": [
+            "repeat"
+          ],
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "contract_not_renewed",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "medium",
+              "source": "допущение"
+            }
+          ]
+        }
+      },
+      "on_unsure": "no_effects"
+    },
+    "q05_revenue_model": {
+      "number": 5,
+      "block": "revenue_streams",
+      "kind": "multi",
+      "options": {
+        "sale": {
+          "label_ru": "Продажа товаров",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "revenue_decomposition",
+              "module": "finance",
+              "source": "ТЗ",
+              "params": {
+                "factors": [
+                  "volume",
+                  "avg_check",
+                  "mix"
+                ]
+              }
+            },
+            {
+              "type": "enable_metric",
+              "metric": "stock_turnover",
+              "module": "operations",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "stock_balance",
+              "module": "operations",
+              "source": "ТЗ"
+            }
+          ]
+        },
+        "fees": {
+          "label_ru": "Оплата услуг",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "revenue_decomposition",
+              "module": "finance",
+              "source": "ТЗ",
+              "params": {
+                "factors": [
+                  "volume",
+                  "avg_check"
+                ]
+              }
+            },
+            {
+              "type": "enable_metric",
+              "metric": "avg_check",
+              "module": "sales",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "utilization",
+              "module": "operations",
+              "source": "ТЗ"
+            }
+          ]
+        },
+        "subscription": {
+          "label_ru": "Подписка",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "revenue_decomposition",
+              "module": "finance",
+              "source": "ТЗ",
+              "params": {
+                "factors": [
+                  "volume",
+                  "avg_check"
+                ]
+              }
+            },
+            {
+              "type": "enable_metric",
+              "metric": "recurring_revenue_share",
+              "module": "finance",
+              "source": "допущение"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "churn_rate",
+              "module": "customers",
+              "source": "допущение"
+            }
+          ]
+        },
+        "rent": {
+          "label_ru": "Аренда",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "revenue_decomposition",
+              "module": "finance",
+              "source": "ТЗ",
+              "params": {
+                "factors": [
+                  "volume",
+                  "avg_check"
+                ]
+              }
+            },
+            {
+              "type": "enable_metric",
+              "metric": "utilization",
+              "module": "operations",
+              "source": "допущение"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "avg_check",
+              "module": "sales",
+              "source": "допущение"
+            }
+          ]
+        },
+        "commission": {
+          "label_ru": "Комиссия или посредничество",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "revenue_decomposition",
+              "module": "finance",
+              "source": "ТЗ",
+              "params": {
+                "factors": [
+                  "volume",
+                  "avg_check"
+                ]
+              }
+            },
+            {
+              "type": "enable_metric",
+              "metric": "take_rate",
+              "module": "finance",
+              "source": "допущение"
+            }
+          ]
+        },
+        "ads": {
+          "label_ru": "Реклама",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "revenue_decomposition",
+              "module": "finance",
+              "source": "ТЗ",
+              "params": {
+                "factors": [
+                  "volume",
+                  "avg_check"
+                ]
+              }
+            },
+            {
+              "type": "enable_metric",
+              "metric": "avg_check",
+              "module": "sales",
+              "source": "допущение"
+            }
+          ]
+        }
+      },
+      "on_unsure": "no_effects"
+    },
+    "q06_key_resources": {
+      "number": 6,
+      "block": "key_resources",
+      "kind": "multi",
+      "options": {
+        "staff": {
+          "label_ru": "Персонал",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "staff_shortage",
+              "problem_types": [
+                "sales_drop",
+                "profit_drop"
+              ],
+              "boost": "medium",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "payroll_share",
+              "module": "finance",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "key_resources",
+              "flag": "critical_staff",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "equipment": {
+          "label_ru": "Оборудование и помещения",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "equipment_downtime",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "key_resources",
+              "flag": "critical_equipment",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "stock": {
+          "label_ru": "Товарные запасы",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "stock_shortage",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "medium",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "stock_balance",
+              "module": "operations",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "key_resources",
+              "flag": "critical_stock",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "brand_tech": {
+          "label_ru": "Бренд, технологии, права",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "brand_or_tech_issue",
+              "problem_types": [
+                "sales_drop"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "key_resources",
+              "flag": "critical_intangibles",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "capital": {
+          "label_ru": "Оборотные деньги",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "working_capital_shortage",
+              "problem_types": [
+                "cash_gap"
+              ],
+              "boost": "high",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "working_capital",
+              "module": "finance",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "key_resources",
+              "flag": "critical_working_capital",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        }
+      },
+      "on_unsure": "no_effects"
+    },
+    "q07_core_activity": {
+      "number": 7,
+      "block": "key_activities",
+      "kind": "single",
+      "options": {
+        "production": {
+          "label_ru": "Производство",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "cost_of_goods",
+              "module": "finance",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "stock_turnover",
+              "module": "operations",
+              "source": "ТЗ"
+            }
+          ]
+        },
+        "trade": {
+          "label_ru": "Торговля",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "stock_turnover",
+              "module": "operations",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "cost_of_goods",
+              "module": "finance",
+              "source": "ТЗ"
+            }
+          ]
+        },
+        "services": {
+          "label_ru": "Оказание услуг",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "utilization",
+              "module": "operations",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_metric",
+              "metric": "avg_check",
+              "module": "sales",
+              "source": "допущение"
+            }
+          ]
+        },
+        "platform": {
+          "label_ru": "Платформа или посредничество",
+          "effects": [
+            {
+              "type": "enable_metric",
+              "metric": "take_rate",
+              "module": "finance",
+              "source": "допущение"
+            }
+          ]
+        }
+      },
+      "on_unsure": "no_effects"
+    },
+    "q08_supplier_dependency": {
+      "number": 8,
+      "block": "key_partners",
+      "kind": "single",
+      "options": {
+        "none": {
+          "label_ru": "Не зависим",
+          "effects": []
+        },
+        "several": {
+          "label_ru": "От нескольких ключевых",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "supplier_disruption",
+              "problem_types": [
+                "sales_drop",
+                "profit_drop"
+              ],
+              "boost": "medium",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "purchase_price_growth",
+              "problem_types": [
+                "profit_drop",
+                "cost_growth"
+              ],
+              "boost": "medium",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_dimension",
+              "dimension": "counterparty",
+              "problem_types": [
+                "cost_growth",
+                "profit_drop"
+              ],
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "key_partners",
+              "flag": "supplier_dependency",
+              "risk": "medium",
+              "source": "допущение"
+            }
+          ]
+        },
+        "one": {
+          "label_ru": "От одного ключевого",
+          "effects": [
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "supplier_disruption",
+              "problem_types": [
+                "sales_drop",
+                "profit_drop"
+              ],
+              "boost": "high",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "purchase_price_growth",
+              "problem_types": [
+                "profit_drop",
+                "cost_growth"
+              ],
+              "boost": "high",
+              "source": "ТЗ"
+            },
+            {
+              "type": "enable_dimension",
+              "dimension": "counterparty",
+              "problem_types": [
+                "cost_growth",
+                "profit_drop"
+              ],
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "key_partners",
+              "flag": "single_supplier",
+              "risk": "high",
+              "source": "допущение"
+            }
+          ]
+        }
+      },
+      "on_unsure": "no_effects"
+    },
+    "q09_top_costs": {
+      "number": 9,
+      "block": "cost_structure",
+      "kind": "multi",
+      "options": {
+        "purchase": {
+          "label_ru": "Закупка товара или сырья",
+          "effects": [
+            {
+              "type": "prioritize_cost_category",
+              "category": "purchase",
+              "problem_types": [
+                "cost_growth",
+                "profit_drop"
+              ],
+              "tier": "top",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "purchase_price_growth",
+              "problem_types": [
+                "cost_growth"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "cost_structure",
+              "flag": "top_cost_purchase",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "payroll": {
+          "label_ru": "Зарплата",
+          "effects": [
+            {
+              "type": "prioritize_cost_category",
+              "category": "payroll",
+              "problem_types": [
+                "cost_growth",
+                "profit_drop"
+              ],
+              "tier": "top",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "payroll_growth",
+              "problem_types": [
+                "cost_growth"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "cost_structure",
+              "flag": "top_cost_payroll",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "rent": {
+          "label_ru": "Аренда",
+          "effects": [
+            {
+              "type": "prioritize_cost_category",
+              "category": "rent",
+              "problem_types": [
+                "cost_growth",
+                "profit_drop"
+              ],
+              "tier": "top",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "rent_increase",
+              "problem_types": [
+                "cost_growth"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "cost_structure",
+              "flag": "top_cost_rent",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "marketing": {
+          "label_ru": "Маркетинг",
+          "effects": [
+            {
+              "type": "prioritize_cost_category",
+              "category": "marketing",
+              "problem_types": [
+                "cost_growth",
+                "profit_drop"
+              ],
+              "tier": "top",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "marketing_inefficiency",
+              "problem_types": [
+                "profit_drop",
+                "cost_growth"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "cost_structure",
+              "flag": "top_cost_marketing",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "logistics": {
+          "label_ru": "Логистика",
+          "effects": [
+            {
+              "type": "prioritize_cost_category",
+              "category": "logistics",
+              "problem_types": [
+                "cost_growth",
+                "profit_drop"
+              ],
+              "tier": "top",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "logistics_cost_growth",
+              "problem_types": [
+                "cost_growth"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "cost_structure",
+              "flag": "top_cost_logistics",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        },
+        "taxes_other": {
+          "label_ru": "Налоги и прочее",
+          "effects": [
+            {
+              "type": "prioritize_cost_category",
+              "category": "taxes_other",
+              "problem_types": [
+                "cost_growth",
+                "profit_drop"
+              ],
+              "tier": "top",
+              "source": "ТЗ"
+            },
+            {
+              "type": "boost_hypothesis",
+              "hypothesis_code": "tax_burden_change",
+              "problem_types": [
+                "cost_growth"
+              ],
+              "boost": "low",
+              "source": "допущение"
+            },
+            {
+              "type": "dependency_flag",
+              "axis": "cost_structure",
+              "flag": "top_cost_taxes_other",
+              "risk": "info",
+              "source": "допущение"
+            }
+          ]
+        }
+      },
+      "on_unsure": "no_effects"
+    }
+  },
+  "cross_rules": [
+    {
+      "id": "price_and_marketplace",
+      "when": {
+        "q02_value_drivers": [
+          "price"
+        ],
+        "q03_channels": [
+          "marketplace"
+        ]
+      },
+      "effects": [
+        {
+          "type": "boost_hypothesis",
+          "hypothesis_code": "marketplace_price_competition",
+          "problem_types": [
+            "sales_drop"
+          ],
+          "boost": "medium",
+          "source": "допущение"
+        }
+      ]
+    },
+    {
+      "id": "capital_and_supplier",
+      "when": {
+        "q06_key_resources": [
+          "capital"
+        ],
+        "q08_supplier_dependency": [
+          "several",
+          "one"
+        ]
+      },
+      "effects": [
+        {
+          "type": "boost_hypothesis",
+          "hypothesis_code": "supplier_prepayment_cash_gap",
+          "problem_types": [
+            "cash_gap"
+          ],
+          "boost": "medium",
+          "source": "допущение"
+        }
+      ]
+    }
+  ]
+}

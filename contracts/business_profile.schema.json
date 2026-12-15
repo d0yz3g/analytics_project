@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/business_profile.schema.json",
+  "title": "BusinessProfile",
+  "description": "Профиль бизнеса: ответы анкеты и карточка. is_complete = все девять ключей answers присутствуют (значение может быть null). Название, отрасль и валюта копируются из Company. Владелец модуля: profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "company_id",
+    "name",
+    "industry",
+    "currency",
+    "answers",
+    "card_text",
+    "card_source",
+    "version",
+    "updated_at",
+    "is_complete"
+  ],
+  "properties": {
+    "company_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "До 80 знаков (v1.2.3): карточка профиля не длиннее 800"
+    },
+    "industry": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "До 40 знаков (v1.2.3)"
+    },
+    "currency": {
+      "$ref": "common.schema.json#/$defs/currency"
+    },
+    "answers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "q01_customer_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "b2c",
+                "b2b",
+                "both"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q02_value_drivers": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "price",
+                  "quality",
+                  "speed",
+                  "uniqueness",
+                  "custom",
+                  "service"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q03_channels": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "offline",
+                  "site",
+                  "marketplace",
+                  "social",
+                  "partners",
+                  "direct"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q04_relationship": {
+          "anyOf": [
+            {
+              "enum": [
+                "one_time",
+                "repeat",
+                "contract"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q05_revenue_model": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "sale",
+                  "fees",
+                  "subscription",
+                  "rent",
+                  "commission",
+                  "ads"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q06_key_resources": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "staff",
+                  "equipment",
+                  "stock",
+                  "brand_tech",
+                  "capital"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q07_core_activity": {
+          "anyOf": [
+            {
+              "enum": [
+                "production",
+                "trade",
+                "services",
+                "platform"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q08_supplier_dependency": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "several",
+                "one"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q09_top_costs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "purchase",
+                  "payroll",
+                  "rent",
+                  "marketing",
+                  "logistics",
+                  "taxes_other"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "Ключ отсутствует: «ещё не отвечал». Значение null: «Затрудняюсь ответить»."
+    },
+    "card_text": {
+      "type": "string",
+      "maxLength": 800
+    },
+    "card_source": {
+      "enum": [
+        "template",
+        "llm",
+        "user"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "is_complete": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "is_complete": {
+            "const": true
+          }
+        },
+        "required": [
+          "is_complete"
+        ]
+      },
+      "then": {
+        "properties": {
+          "answers": {
+            "required": [
+              "q01_customer_type",
+              "q02_value_drivers",
+              "q03_channels",
+              "q04_relationship",
+              "q05_revenue_model",
+              "q06_key_resources",
+              "q07_core_activity",
+              "q08_supplier_dependency",
+              "q09_top_costs"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "answers": {
+            "required": [
+              "q01_customer_type",
+              "q02_value_drivers",
+              "q03_channels",
+              "q04_relationship",
+              "q05_revenue_model",
+              "q06_key_resources",
+              "q07_core_activity",
+              "q08_supplier_dependency",
+              "q09_top_costs"
+            ]
+          }
+        },
+        "required": [
+          "answers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "is_complete": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

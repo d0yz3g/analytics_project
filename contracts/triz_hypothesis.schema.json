@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/triz_hypothesis.schema.json",
+  "title": "TrizHypothesis",
+  "description": "ТРИЗ-гипотеза по паре осей колеса. Это предположение, а не утверждение причины. В БД id хранится в колонке triz_id. Владелец модуля: triz.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "snapshot_id",
+    "pair_code",
+    "axes",
+    "contradiction_ru",
+    "principles",
+    "idea_ru",
+    "check_ru",
+    "confidence",
+    "llm_used_fallback",
+    "llm_numbers_verified",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "snapshot_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "pair_code": {
+      "type": "string",
+      "pattern": "^p_[a-z0-9_]+$"
+    },
+    "axes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "common.schema.json#/$defs/block"
+      }
+    },
+    "contradiction_ru": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "principles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "name_ru"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40
+          },
+          "name_ru": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "idea_ru": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "check_ru": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium"
+      ]
+    },
+    "llm_used_fallback": {
+      "type": "boolean"
+    },
+    "llm_numbers_verified": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    }
+  }
+}

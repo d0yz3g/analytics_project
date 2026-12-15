@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "direction": "out",
+      "category": "Аренда",
+      "cost_class": "opex",
+      "is_default": false
+    }
+  ]
+}

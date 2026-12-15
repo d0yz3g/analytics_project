@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/money_row.schema.json",
+  "title": "MoneyRow",
+  "description": "Очищенная строка движения денег. Направление хранится полем direction, сумма всегда положительная. cost_class ставит импорт по таблице категорий. Владелец модуля: importer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "date",
+    "amount",
+    "direction",
+    "category",
+    "cost_class"
+  ],
+  "properties": {
+    "date": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "direction": {
+      "$ref": "common.schema.json#/$defs/direction_io"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "counterparty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "cost_class": {
+      "$ref": "common.schema.json#/$defs/cost_class"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "direction": {
+            "const": "in"
+          }
+        },
+        "required": [
+          "direction"
+        ]
+      },
+      "then": {
+        "properties": {
+          "cost_class": {
+            "$ref": "common.schema.json#/$defs/cost_class_in"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "cost_class": {
+            "$ref": "common.schema.json#/$defs/cost_class_out"
+          }
+        }
+      }
+    }
+  ]
+}

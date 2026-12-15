@@ -1,0 +1,8 @@
+{
+  "date": "2026-03-05",
+  "amount": 120000,
+  "direction": "out",
+  "category": "Аренда",
+  "counterparty": "ИП Сидоров",
+  "cost_class": "opex"
+}

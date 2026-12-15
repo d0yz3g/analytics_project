@@ -1,0 +1,320 @@
+[
+ {
+  "indicator_key": "cash_out",
+  "period": "2024-10",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 9496368.3115,
+  "expected_high": 11477318.2825,
+  "actual": 12303443.89,
+  "expected": 10439963.68
+ },
+ {
+  "indicator_key": "cash_out",
+  "period": "2024-12",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 9496368.3115,
+  "expected_high": 11477318.2825,
+  "actual": 13950541.06,
+  "expected": 10439963.68
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2024-12",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 7564441.9114,
+  "expected_high": 9056281.1986,
+  "actual": 11730601.64,
+  "expected": 8276817.81
+ },
+ {
+  "indicator_key": "opex",
+  "period": "2025-01",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 7564441.9114,
+  "expected_high": 9056281.1986,
+  "actual": 9178105.09,
+  "expected": 8276817.81
+ },
+ {
+  "indicator_key": "cash_in",
+  "period": "2025-02",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 52212760.667,
+  "expected_high": 126769814.5105,
+  "actual": 14512960.0,
+  "expected": 81357249.1228
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2025-02",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 509266.951,
+  "expected_high": 1160629.3523,
+  "actual": 500449.67,
+  "expected": 768810.8815
+ },
+ {
+  "indicator_key": "cost_to_revenue_pct",
+  "period": "2025-02",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 104.7199,
+  "expected_high": 214.4969,
+  "actual": 85.8185,
+  "expected": 159.6084
+ },
+ {
+  "indicator_key": "gross_margin_pct",
+  "period": "2025-02",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 88.7851,
+  "expected_high": 93.4984,
+  "actual": 96.0995,
+  "expected": 91.1418
+ },
+ {
+  "indicator_key": "profit",
+  "period": "2025-02",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": -13031679.7669,
+  "expected_high": -1997868.4131,
+  "actual": 1819538.07,
+  "expected": -7514774.09
+ },
+ {
+  "indicator_key": "profit_margin_pct",
+  "period": "2025-02",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": -114.4969,
+  "expected_high": -4.7199,
+  "actual": 14.1815,
+  "expected": -59.6084
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2025-02",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 3636222.2116,
+  "expected_high": 12186625.1005,
+  "actual": 12830400.0,
+  "expected": 6656821.8299
+ },
+ {
+  "indicator_key": "units_sold",
+  "period": "2025-02",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 0.0009,
+  "expected_high": 77.0831,
+  "actual": 201.0,
+  "expected": 0.2648
+ },
+ {
+  "indicator_key": "cash_in",
+  "period": "2025-03",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 41619286.3892,
+  "expected_high": 95508470.1647,
+  "actual": 12385440.0,
+  "expected": 63047556.4346
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2025-04",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 1119995.9587,
+  "expected_high": 2552492.7184,
+  "actual": 565307.85,
+  "expected": 1690793.1657
+ },
+ {
+  "indicator_key": "gross_margin_pct",
+  "period": "2025-04",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 82.254,
+  "expected_high": 87.6464,
+  "actual": 97.2789,
+  "expected": 84.9502
+ },
+ {
+  "indicator_key": "profit",
+  "period": "2025-04",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": -10979564.8687,
+  "expected_high": 7490934.5487,
+  "actual": 8638630.55,
+  "expected": -1744315.16
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2025-04",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 6518300.019,
+  "expected_high": 19473541.7639,
+  "actual": 20774880.0,
+  "expected": 11266516.2162
+ },
+ {
+  "indicator_key": "cash_in",
+  "period": "2025-05",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 9750830.1634,
+  "expected_high": 20418355.1602,
+  "actual": 20576160.0,
+  "expected": 14110135.1299
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2025-06",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 6113294.2734,
+  "expected_high": 18263579.6144,
+  "actual": 18727200.0,
+  "expected": 10566486.4865
+ },
+ {
+  "indicator_key": "profit",
+  "period": "2025-07",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": -1487934.187,
+  "expected_high": 20486413.707,
+  "actual": -2090119.78,
+  "expected": 9499239.76
+ },
+ {
+  "indicator_key": "revenue",
+  "period": "2025-07",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 13586088.9483,
+  "expected_high": 43961476.166,
+  "actual": 10368000.0,
+  "expected": 24438996.0
+ },
+ {
+  "indicator_key": "units_sold",
+  "period": "2025-07",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 20.4563,
+  "expected_high": 514212.8298,
+  "actual": 11.0,
+  "expected": 3243.2812
+ },
+ {
+  "indicator_key": "cash_in",
+  "period": "2025-08",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 11974087.9972,
+  "expected_high": 30476319.9776,
+  "actual": 11232000.0,
+  "expected": 19103040.0
+ },
+ {
+  "indicator_key": "cash_out",
+  "period": "2025-10",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 8610055.0743,
+  "expected_high": 14293558.3766,
+  "actual": 17687816.66,
+  "expected": 11093616.4
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2025-10",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 268038.6796,
+  "expected_high": 1087638.4646,
+  "actual": 1281604.96,
+  "expected": 539934.42
+ },
+ {
+  "indicator_key": "gross_margin_pct",
+  "period": "2025-10",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 91.4633,
+  "expected_high": 99.2602,
+  "actual": 88.311,
+  "expected": 95.3618
+ },
+ {
+  "indicator_key": "cash_out",
+  "period": "2025-12",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 8642582.3468,
+  "expected_high": 14347556.9242,
+  "actual": 14969323.91,
+  "expected": 11135526.13
+ },
+ {
+  "indicator_key": "cash_out",
+  "period": "2026-01",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 12484800.6056,
+  "expected_high": 16755937.4528,
+  "actual": 18299079.19,
+  "expected": 14463558.9693
+ },
+ {
+  "indicator_key": "cash_balance",
+  "period": "2026-09",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 0.0,
+  "expected_high": 1897549.4,
+  "actual": -3043183.24
+ },
+ {
+  "indicator_key": "cash_balance",
+  "period": "2026-10",
+  "direction": "down",
+  "severity": "high",
+  "expected_low": 0.0,
+  "expected_high": 0.0,
+  "actual": -8201239.02
+ },
+ {
+  "indicator_key": "cogs",
+  "period": "2026-10",
+  "direction": "up",
+  "severity": "low",
+  "expected_low": 300559.6874,
+  "expected_high": 1125201.2381,
+  "actual": 1353778.0,
+  "expected": 581541.17
+ },
+ {
+  "indicator_key": "gross_margin_pct",
+  "period": "2026-10",
+  "direction": "down",
+  "severity": "low",
+  "expected_low": 91.1705,
+  "expected_high": 100.5859,
+  "actual": 87.9099,
+  "expected": 95.8782
+ }
+]

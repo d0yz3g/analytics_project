@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/upload_preview.schema.json",
+  "title": "UploadPreview",
+  "description": "Предпросмотр файла перед загрузкой: столбцы, первые строки, предложенное сопоставление. Ничего не сохраняет. Владелец модуля: importer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sheets",
+    "sheet",
+    "columns",
+    "sample_rows",
+    "rows_estimate",
+    "suggested_mapping"
+  ],
+  "properties": {
+    "sheets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "sheet": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    },
+    "sample_rows": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "rows_estimate": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "suggested_mapping": {
+      "anyOf": [
+        {
+          "$ref": "column_mapping.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

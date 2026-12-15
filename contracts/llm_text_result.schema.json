@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/llm_text_result.schema.json",
+  "title": "LlmTextResult",
+  "description": "Ответ фасада языковой модели. used_fallback=true: текст из шаблона; false: текст модели (в интерфейсе помечается «подготовлено ИИ»). Фасад не отдаёт numbers_verified=false: при расхождении чисел подставляет шаблон. Владелец модуля: llm.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "text_ru",
+    "used_fallback",
+    "numbers_verified"
+  ],
+  "properties": {
+    "text_ru": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "used_fallback": {
+      "type": "boolean"
+    },
+    "numbers_verified": {
+      "type": "boolean"
+    }
+  }
+}

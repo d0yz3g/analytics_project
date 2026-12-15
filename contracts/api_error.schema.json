@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/api_error.schema.json",
+  "title": "ApiError",
+  "description": "Единый формат ошибки API. Владелец модуля: api.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "error"
+  ],
+  "properties": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message_ru"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "validation_error",
+            "unauthorized",
+            "not_found",
+            "conflict",
+            "email_taken",
+            "company_exists",
+            "profile_incomplete",
+            "not_enough_data",
+            "file_too_large",
+            "unsupported_file_type",
+            "file_unreadable",
+            "mapping_invalid",
+            "currency_locked",
+            "internal_error"
+          ]
+        },
+        "message_ru": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "details": {
+          "type": "object",
+          "description": "Подробности ошибки; набор ключей свободный, кроме описанных ниже.",
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Поле формы с ошибкой (v1.2.4): имя поля из тела запроса, для вложенных — через точку, например mapping.amount"
+            }
+          }
+        }
+      }
+    }
+  }
+}

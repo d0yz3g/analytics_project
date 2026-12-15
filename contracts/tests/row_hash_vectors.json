@@ -1,0 +1,87 @@
+{
+  "rule": "R11, контракты v1.1",
+  "separator": "\\x1f",
+  "vectors": [
+    {
+      "kind": "sales",
+      "note_ru": "все поля, лишние пробелы и регистр",
+      "row": {
+        "date": "2026-03-14",
+        "product": "  Торт  «Наполеон» ",
+        "quantity": 2,
+        "amount": 9000,
+        "customer": "Иванова А.",
+        "channel": "Instagram",
+        "unit_cost": 2100,
+        "order_id": "ЧЕК-00125"
+      },
+      "payload": "2026-03-14\u001fторт «наполеон»\u001f2.000\u001f9000.00\u001fиванова а.\u001finstagram\u001f2100.00\u001fчек-00125",
+      "row_hash_hex": "5f54fbf9f181c1c247af73ea5602013703af612914540ab73bb5d62d0b1acd12"
+    },
+    {
+      "kind": "sales",
+      "note_ru": "тот же хеш, что у вектора 1 после нормализации",
+      "row": {
+        "date": "2026-03-14",
+        "product": "торт «наполеон»",
+        "quantity": 2.0,
+        "amount": 9000.004,
+        "customer": "ИВАНОВА А.",
+        "channel": "instagram",
+        "unit_cost": 2100.0,
+        "order_id": "чек-00125"
+      },
+      "payload": "2026-03-14\u001fторт «наполеон»\u001f2.000\u001f9000.00\u001fиванова а.\u001finstagram\u001f2100.00\u001fчек-00125",
+      "row_hash_hex": "5f54fbf9f181c1c247af73ea5602013703af612914540ab73bb5d62d0b1acd12"
+    },
+    {
+      "kind": "sales",
+      "note_ru": "без необязательных полей",
+      "row": {
+        "date": "2026-03-14",
+        "product": "Торт «Наполеон»",
+        "quantity": 2,
+        "amount": 9000
+      },
+      "payload": "2026-03-14\u001fторт «наполеон»\u001f2.000\u001f9000.00\u001f\u001f\u001f\u001f",
+      "row_hash_hex": "f78c8fc45e2c7143f61f977f8dc754043f43dc245b9d5684fe9346ad88b197cf"
+    },
+    {
+      "kind": "sales",
+      "note_ru": "возврат",
+      "row": {
+        "date": "2026-03-15",
+        "product": "Возврат",
+        "quantity": -1,
+        "amount": -4500.5
+      },
+      "payload": "2026-03-15\u001fвозврат\u001f-1.000\u001f-4500.50\u001f\u001f\u001f\u001f",
+      "row_hash_hex": "d21444dbfc735847e32f80a213be6767cb411f187032911bfc54046c49326d0e"
+    },
+    {
+      "kind": "money",
+      "note_ru": "расход",
+      "row": {
+        "date": "2026-03-05",
+        "amount": 120000,
+        "direction": "out",
+        "category": "Аренда",
+        "counterparty": "ИП Сидоров"
+      },
+      "payload": "2026-03-05\u001f120000.00\u001fout\u001fаренда\u001fип сидоров",
+      "row_hash_hex": "26dc24ca0b4a93aa14b4fd560311b2d398c88ed756980444d3769a0597ec495e"
+    },
+    {
+      "kind": "money",
+      "note_ru": "приход без контрагента",
+      "row": {
+        "date": "2026-03-05",
+        "amount": 5.5,
+        "direction": "in",
+        "category": "Продажи"
+      },
+      "payload": "2026-03-05\u001f5.50\u001fin\u001fпродажи\u001f",
+      "row_hash_hex": "f9990c71cf89bf6a8d85b2148b5c82454dd4411344270f3f9173ac8826761bf6"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/common.schema.json",
+  "title": "Общие определения",
+  "description": "Типы, на которые ссылаются остальные контракты. Деньги: число в валюте компании. Проценты: число 0..100 (23.5 = 23,5 %). Версия 1.2.",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "datetime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period_ym": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "currency": {
+      "enum": [
+        "KZT",
+        "RUB",
+        "USD",
+        "EUR"
+      ]
+    },
+    "block": {
+      "enum": [
+        "customer_segments",
+        "value_propositions",
+        "channels",
+        "customer_relationships",
+        "revenue_streams",
+        "key_resources",
+        "key_activities",
+        "key_partners",
+        "cost_structure"
+      ]
+    },
+    "indicator_key": {
+      "enum": [
+        "revenue",
+        "cogs",
+        "gross_profit",
+        "gross_margin_pct",
+        "opex",
+        "tax",
+        "profit",
+        "profit_margin_pct",
+        "cost_to_revenue_pct",
+        "fixed_cost_share_pct",
+        "cash_in",
+        "cash_out",
+        "net_cash_flow",
+        "cash_balance",
+        "months_of_cash",
+        "revenue_volatility_pct",
+        "units_sold",
+        "sales_count",
+        "avg_check",
+        "top_product_share_pct",
+        "top_channel_share_pct",
+        "active_customers",
+        "new_customers",
+        "churned_customers",
+        "repeat_customer_share_pct",
+        "top_customer_share_pct",
+        "top3_customer_share_pct",
+        "top_supplier_share_pct",
+        "cogs_share_pct"
+      ]
+    },
+    "problem_type": {
+      "enum": [
+        "sales_drop",
+        "profit_drop",
+        "cash_gap",
+        "cost_growth"
+      ]
+    },
+    "direction_io": {
+      "enum": [
+        "in",
+        "out"
+      ]
+    },
+    "cost_class_in": {
+      "enum": [
+        "revenue",
+        "other_income",
+        "financing"
+      ]
+    },
+    "cost_class_out": {
+      "enum": [
+        "cogs",
+        "opex",
+        "tax",
+        "capex",
+        "financing"
+      ]
+    },
+    "cost_class": {
+      "enum": [
+        "revenue",
+        "other_income",
+        "financing",
+        "cogs",
+        "opex",
+        "tax",
+        "capex"
+      ]
+    },
+    "confidence3": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "upload_kind": {
+      "enum": [
+        "sales",
+        "money"
+      ]
+    },
+    "baseline_kind": {
+      "enum": [
+        "prev_period",
+        "same_period_last_year"
+      ]
+    },
+    "assessment_status": {
+      "enum": [
+        "confirmed",
+        "expected_change",
+        "not_significant",
+        "no_deterioration",
+        "insufficient_history"
+      ]
+    },
+    "severity3": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "hot_spot_dimension": {
+      "enum": [
+        "product",
+        "customer",
+        "channel",
+        "category",
+        "counterparty"
+      ]
+    },
+    "hot_spot_measure": {
+      "enum": [
+        "revenue",
+        "gross_profit",
+        "cost",
+        "inflow",
+        "unpaid"
+      ]
+    },
+    "forecast_base_method": {
+      "enum": [
+        "naive",
+        "seasonal_naive",
+        "seasonal_adj",
+        "holt_damped",
+        "holt_winters"
+      ]
+    },
+    "forecast_method": {
+      "description": "Метод прогноза. derived:<метод> — ряд получен из прогноза другого ряда этим методом (cash_balance = последний остаток + накопленный прогноз net_cash_flow).",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/forecast_base_method"
+        },
+        {
+          "type": "string",
+          "pattern": "^derived:(naive|seasonal_naive|seasonal_adj|holt_damped|holt_winters)$"
+        }
+      ]
+    },
+    "expected_scale": {
+      "enum": [
+        "log",
+        "diff"
+      ]
+    },
+    "better_direction": {
+      "anyOf": [
+        {
+          "enum": [
+            "up",
+            "down"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

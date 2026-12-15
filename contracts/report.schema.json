@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/report.schema.json",
+  "title": "Report",
+  "description": "Отчёт по результату диагностики (контракт v1, перенесён из backend/reporting Ч9 в v1.1). Каждое число в текстах прослеживается к факту из trace; каждый факт указывает путь во входе (Diagnosis или Diagnosis.assessment). Не хранится, строится по запросу. Владелец модуля: reporting.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_id",
+    "diagnosis_id",
+    "problem_type",
+    "period",
+    "baseline_period",
+    "currency",
+    "generator",
+    "title_ru",
+    "summary_ru",
+    "summary_fact_ids",
+    "status",
+    "key_numbers",
+    "sections",
+    "hypotheses",
+    "checks",
+    "charts",
+    "glossary",
+    "disclaimer_ru",
+    "trace",
+    "verification",
+    "created_at"
+  ],
+  "$defs": {
+    "factIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "paragraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text_ru",
+        "fact_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text_ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fact_ids": {
+          "$ref": "#/$defs/factIds"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "report_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "diagnosis_id": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "problem_type": {
+      "$ref": "common.schema.json#/$defs/problem_type"
+    },
+    "period": {
+      "$ref": "common.schema.json#/$defs/period_ym"
+    },
+    "baseline_period": {
+      "$ref": "common.schema.json#/$defs/period_ym"
+    },
+    "baseline_kind": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/baseline_kind"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "currency": {
+      "$ref": "common.schema.json#/$defs/currency"
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "version",
+        "used_assessment"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "template",
+            "llm"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "used_assessment": {
+          "type": "boolean"
+        }
+      }
+    },
+    "title_ru": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary_ru": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    },
+    "summary_fact_ids": {
+      "$ref": "#/$defs/factIds"
+    },
+    "status": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "label_ru",
+            "severity"
+          ],
+          "properties": {
+            "code": {
+              "$ref": "common.schema.json#/$defs/assessment_status"
+            },
+            "label_ru": {
+              "type": "string"
+            },
+            "severity": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/severity3"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "key_numbers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label_ru",
+          "value",
+          "unit",
+          "display_ru",
+          "fact_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label_ru": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "enum": [
+              "money",
+              "pct"
+            ]
+          },
+          "display_ru": {
+            "type": "string"
+          },
+          "fact_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "title_ru",
+          "paragraphs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "conclusion",
+              "status",
+              "breakdown",
+              "hot_spots",
+              "data_notes"
+            ]
+          },
+          "title_ru": {
+            "type": "string"
+          },
+          "paragraphs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/paragraph"
+            }
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "title_ru",
+          "text_ru",
+          "member",
+          "evidence_ru",
+          "confidence",
+          "confidence_ru",
+          "confidence_hint_ru",
+          "checks_ru",
+          "fact_ids",
+          "source"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^h_(sales_drop|profit_drop|cash_gap|cost_growth)_[a-z0-9_]+$"
+          },
+          "title_ru": {
+            "type": "string"
+          },
+          "text_ru": {
+            "type": "string"
+          },
+          "member": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_ru": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/$defs/confidence3"
+          },
+          "confidence_ru": {
+            "type": "string"
+          },
+          "confidence_hint_ru": {
+            "type": "string"
+          },
+          "checks_ru": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fact_ids": {
+            "$ref": "#/$defs/factIds"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text_ru",
+          "hypothesis_code",
+          "fact_ids"
+        ],
+        "properties": {
+          "text_ru": {
+            "type": "string"
+          },
+          "hypothesis_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fact_ids": {
+            "$ref": "#/$defs/factIds"
+          }
+        }
+      }
+    },
+    "charts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "title_ru",
+          "unit",
+          "currency",
+          "points"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "bar",
+              "waterfall",
+              "bar_horizontal"
+            ]
+          },
+          "title_ru": {
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "money",
+              "pct"
+            ]
+          },
+          "currency": {
+            "$ref": "common.schema.json#/$defs/currency"
+          },
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label_ru",
+                "value",
+                "fact_id"
+              ],
+              "properties": {
+                "label_ru": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "fact_id": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "disclaimer_ru": {
+      "type": "string"
+    },
+    "profile_card": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 800
+    },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fact_id",
+          "source",
+          "value",
+          "kind",
+          "displays",
+          "used_in"
+        ],
+        "properties": {
+          "fact_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(diagnosis|assessment)\\."
+          },
+          "value": {
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "money",
+              "pct",
+              "count",
+              "year",
+              "number",
+              "text_number"
+            ]
+          },
+          "displays": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "used_in": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "numbers_total",
+        "numbers_verified",
+        "unverified"
+      ],
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "numbers_total": {
+          "type": "integer"
+        },
+        "numbers_verified": {
+          "type": "integer"
+        },
+        "unverified": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    }
+  }
+}

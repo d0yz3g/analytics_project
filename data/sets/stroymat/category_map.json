@@ -1,0 +1,57 @@
+[
+  {
+    "direction": "in",
+    "category": "Выручка магазина",
+    "cost_class": "revenue"
+  },
+  {
+    "direction": "in",
+    "category": "Оплата от покупателей",
+    "cost_class": "revenue"
+  },
+  {
+    "direction": "out",
+    "category": "Закупка товара",
+    "cost_class": "cogs"
+  },
+  {
+    "direction": "out",
+    "category": "Аренда склада",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Зарплата",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Налоги и взносы с ФОТ",
+    "cost_class": "tax"
+  },
+  {
+    "direction": "out",
+    "category": "Доставка и ГСМ",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Коммунальные услуги",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Налог по упрощённой декларации",
+    "cost_class": "tax"
+  },
+  {
+    "direction": "out",
+    "category": "Покупка погрузчика",
+    "cost_class": "capex"
+  },
+  {
+    "direction": "out",
+    "category": "Вывод средств собственником",
+    "cost_class": "financing"
+  }
+]

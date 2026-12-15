@@ -1,0 +1,38 @@
+{
+  "company_id": "a91d20b7-ee20-5dd7-b2f9-272fedb47bbc",
+  "name": "ТОО «Пиксель Медиа» [условное]",
+  "industry": "Услуги: маркетинг и разработка сайтов",
+  "currency": "KZT",
+  "answers": {
+    "q01_customer_type": "b2b",
+    "q02_value_drivers": [
+      "custom",
+      "service"
+    ],
+    "q03_channels": [
+      "direct",
+      "partners"
+    ],
+    "q04_relationship": "contract",
+    "q05_revenue_model": [
+      "subscription",
+      "fees"
+    ],
+    "q06_key_resources": [
+      "staff",
+      "brand_tech"
+    ],
+    "q07_core_activity": "services",
+    "q08_supplier_dependency": "none",
+    "q09_top_costs": [
+      "payroll",
+      "rent",
+      "marketing"
+    ]
+  },
+  "card_text": "Агентство ведёт рекламу и разрабатывает сайты для компаний. Ценность: индивидуальные решения и сервис. Клиенты приходят напрямую и через партнёров, работа идёт по договорам: ежемесячное сопровождение по абонементу и разовые проекты. Ключевые ресурсы: команда и наработки. Зависимости от поставщиков нет. Основные расходы: зарплата, аренда офиса, продвижение.",
+  "card_source": "user",
+  "version": 1,
+  "updated_at": "2026-11-19T00:00:00+05:00",
+  "is_complete": true
+}

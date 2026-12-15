@@ -1,0 +1,22 @@
+{
+  "key": "revenue",
+  "base_period": "2026-03",
+  "method": "holt_winters",
+  "interval_level": 0.8,
+  "history_months": 30,
+  "points": [
+    {
+      "period": "2026-04",
+      "value": 2200000,
+      "low": 1900000,
+      "high": 2500000
+    }
+  ],
+  "backtest": {
+    "method": "holt_winters",
+    "mae": 180000,
+    "mae_naive": 260000,
+    "smape": 7.9
+  },
+  "beats_naive": true
+}

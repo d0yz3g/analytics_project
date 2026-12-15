@@ -1,0 +1,1771 @@
+{
+  "generator_version": "1.1.3",
+  "contract_version": "1.2.4",
+  "seed": 2026,
+  "date_range": {
+    "from": "2024-01-01",
+    "to": "2026-10-31"
+  },
+  "metric_definitions_source": "contracts/registries/indicator_registry.json (formula_ru), контракты v1.2.4",
+  "metric_definitions": {
+    "revenue": "Σ SaleRow.amount за месяц (возвраты с минусом).",
+    "cogs": "Σ quantity·unit_cost по SaleRow за месяц, если unit_cost заполнен у ≥ 95 % строк продаж компании; иначе Σ MoneyRow out с cost_class = cogs за месяц. Источник выбирается один раз на компанию по всей истории.",
+    "gross_profit": "revenue − cogs.",
+    "gross_margin_pct": "gross_profit / revenue × 100; при revenue ≤ 0 не рассчитывается.",
+    "opex": "Σ MoneyRow out с cost_class = opex за месяц.",
+    "tax": "Σ MoneyRow out с cost_class = tax за месяц.",
+    "profit": "revenue − cogs − opex − tax; capex и financing не входят.",
+    "profit_margin_pct": "profit / revenue × 100; при revenue ≤ 0 не рассчитывается.",
+    "cost_to_revenue_pct": "(cogs + opex + tax) / revenue × 100; при revenue ≤ 0 не рассчитывается.",
+    "fixed_cost_share_pct": "Σ за месяц по постоянным статьям / Σ MoneyRow out классов cogs и opex за месяц × 100. Окно — 12 месяцев до месяца включительно, но не раньше первого месяца данных; нужно не меньше 6 месяцев; если в месяце нет платежей cogs и opex, не рассчитывается. Месяц без платежей по статье считается нулём. Статья (category классов cogs и opex) постоянная, если CV ≤ 0,10 или CV ≤ 0,30 и |r| с revenue < 0,5, где CV = σ (n − 1) / среднее; статья со средним ≤ 0 не постоянная; если r не определён, условие |r| < 0,5 считается выполненным.",
+    "cash_in": "Σ MoneyRow in за месяц (все классы).",
+    "cash_out": "Σ MoneyRow out за месяц (все классы, включая capex и financing).",
+    "net_cash_flow": "cash_in − cash_out.",
+    "cash_balance": "opening_balance + нарастающий итог (in − out) по MoneyRow с даты opening_balance_date, на конец месяца; без opening_balance не рассчитывается (R12).",
+    "months_of_cash": "cash_balance / среднее за 3 последних месяца (включая текущий; в первые 2 месяца данных — по имеющимся месяцам) значения cash_out без capex и financing, то есть Σ MoneyRow out классов cogs, opex, tax; при отрицательном остатке = 0; при нулевом среднем не рассчитывается.",
+    "revenue_volatility_pct": "σ (n − 1) / среднее revenue × 100 (коэффициент вариации) за 12 последних месяцев включая текущий, но не раньше первого месяца данных; нужно не меньше 6 месяцев; при среднем ≤ 0 не рассчитывается.",
+    "units_sold": "Σ SaleRow.quantity за месяц (возвраты с минусом).",
+    "sales_count": "Число различных order_id за месяц, если order_id заполнен у ≥ 95 % строк продаж компании (строка без order_id считается отдельной продажей); иначе число строк SaleRow за месяц, включая возвраты.",
+    "avg_check": "revenue / sales_count; при sales_count = 0 не рассчитывается.",
+    "top_product_share_pct": "Выручка товара с наибольшей выручкой за месяц (не меньше 0) / revenue × 100; при revenue ≤ 0 не рассчитывается.",
+    "top_channel_share_pct": "Выручка канала с наибольшей выручкой за месяц (не меньше 0) / revenue × 100; строки без channel в выбор не входят; если channel пуст у всех строк месяца или revenue ≤ 0, не рассчитывается.",
+    "active_customers": "Число различных непустых SaleRow.customer за месяц; не рассчитывается, если customer пуст во всех строках продаж компании.",
+    "new_customers": "Число клиентов, чья первая покупка (amount > 0) за всю историю пришлась на этот месяц; в первом месяце данных не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании.",
+    "churned_customers": "Число клиентов, ушедших в этом месяце: последняя покупка (amount > 0) была 3 месяца назад, а за 3 полных месяца после неё покупок нет; в первые 3 месяца данных не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании.",
+    "repeat_customer_share_pct": "Доля активных клиентов месяца, покупавших (amount > 0) в каком-либо более раннем месяце, × 100; в первом месяце данных и при 0 активных клиентов не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании.",
+    "top_customer_share_pct": "Выручка крупнейшего клиента за месяц (не меньше 0) / revenue × 100; строки без customer в выбор не входят, их выручка остаётся в revenue; при revenue ≤ 0 не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании.",
+    "top3_customer_share_pct": "Сумма выручки трёх крупнейших клиентов за месяц (каждая не меньше 0) / revenue × 100; строки без customer в выбор не входят, их выручка остаётся в revenue; при revenue ≤ 0 не рассчитывается; не рассчитывается, если customer пуст во всех строках продаж компании.",
+    "top_supplier_share_pct": "Σ платежей крупнейшему контрагенту среди MoneyRow out с cost_class = cogs (платежи без counterparty в выбор не входят) / Σ всех MoneyRow out с cost_class = cogs за месяц, включая платежи без counterparty, × 100 (от платежей, не от себестоимости продаж); если counterparty пуст у всех таких платежей месяца, не рассчитывается.",
+    "cogs_share_pct": "cogs / revenue × 100; при revenue ≤ 0 не рассчитывается."
+  },
+  "metric_assumptions": {
+    "months_of_cash": "См. formula_ru (реестр v1.2.4).",
+    "fixed_cost_share_pct": "См. formula_ru (реестр v1.2.4).",
+    "revenue_volatility_pct": "См. formula_ru (реестр v1.2.4).",
+    "top_product_share_pct": "См. formula_ru (реестр v1.2.4).",
+    "top_channel_share_pct": "См. formula_ru (реестр v1.2.4).",
+    "top_customer_share_pct": "См. formula_ru (реестр v1.2.4).",
+    "top3_customer_share_pct": "См. formula_ru (реестр v1.2.4).",
+    "active_customers": "См. formula_ru (реестр v1.2.4). В CSV эталона «не рассчитывается» = пустая ячейка, не 0.",
+    "new_customers": "См. formula_ru (реестр v1.2.4).",
+    "repeat_customer_share_pct": "См. formula_ru (реестр v1.2.4). Активные клиенты месяца — как в active_customers (любая строка, включая возврат).",
+    "churned_customers": "См. formula_ru (реестр v1.2.4). Счёт эталона: клиент уходит в месяце t, если его последняя покупка (amount > 0) по состоянию на t была в t − 3.",
+    "top_supplier_share_pct": "См. formula_ru (реестр v1.2.4).",
+    "sales_count": "См. formula_ru и R18: строка без order_id при счёте по order_id — отдельная продажа."
+  },
+  "sets": [
+    {
+      "set_id": "coffee",
+      "title_ru": "Кофейня у дома",
+      "company_id": "919161e9-5788-554d-a71b-2e1d6483004a",
+      "industry": "Общепит: кофейня",
+      "currency": "KZT",
+      "opening_balance": 6000000.0,
+      "profile_answers": {
+        "q01_customer_type": "b2c",
+        "q02_value_drivers": [
+          "quality",
+          "speed"
+        ],
+        "q03_channels": [
+          "offline",
+          "partners"
+        ],
+        "q04_relationship": "repeat",
+        "q05_revenue_model": [
+          "sale"
+        ],
+        "q06_key_resources": [
+          "staff",
+          "equipment"
+        ],
+        "q07_core_activity": "services",
+        "q08_supplier_dependency": "several",
+        "q09_top_costs": [
+          "purchase",
+          "payroll",
+          "rent"
+        ]
+      },
+      "files": {
+        "company": "coffee/company.json",
+        "profile": "coffee/profile.json",
+        "category_map": "coffee/category_map.json",
+        "canonical_sales": "coffee/canonical/sales.csv",
+        "canonical_money": "coffee/canonical/money.csv",
+        "upload": [
+          {
+            "file": "coffee/upload/sales_2024.csv",
+            "kind": "sales",
+            "rows": 12470
+          },
+          {
+            "file": "coffee/upload/sales_2025.csv",
+            "kind": "sales",
+            "rows": 12487
+          },
+          {
+            "file": "coffee/upload/sales_2026.csv",
+            "kind": "sales",
+            "rows": 10340
+          },
+          {
+            "file": "coffee/upload/money_2024.csv",
+            "kind": "money",
+            "rows": 855
+          },
+          {
+            "file": "coffee/upload/money_2025.csv",
+            "kind": "money",
+            "rows": 859
+          },
+          {
+            "file": "coffee/upload/money_2026.csv",
+            "kind": "money",
+            "rows": 716
+          }
+        ],
+        "column_mapping": null,
+        "monthly_actual": "coffee/reference/monthly_actual.csv",
+        "monthly_without_problems": "coffee/reference/monthly_without_problems.csv"
+      },
+      "upload_format": {
+        "format": "csv",
+        "headers": "contract",
+        "split": "year"
+      },
+      "rows": {
+        "sales": 35297,
+        "money": 2430
+      },
+      "has_unit_cost": true,
+      "has_customer": false,
+      "has_order_id": false,
+      "bases_r18": {
+        "cogs_basis": "unit_cost",
+        "sales_count_basis": "rows",
+        "unit_cost_filled_share": 1.0,
+        "order_id_filled_share": 0.0,
+        "has_customer": false
+      },
+      "orders": null,
+      "problem_ids": [
+        "coffee_sales_drop_delivery"
+      ]
+    },
+    {
+      "set_id": "stroymat",
+      "title_ru": "Магазин и склад стройматериалов",
+      "company_id": "77e03a63-f30b-52c8-9416-5236ab452f22",
+      "industry": "Торговля: строительные материалы",
+      "currency": "KZT",
+      "opening_balance": 80000000.0,
+      "profile_answers": {
+        "q01_customer_type": "both",
+        "q02_value_drivers": [
+          "price",
+          "speed"
+        ],
+        "q03_channels": [
+          "offline",
+          "direct"
+        ],
+        "q04_relationship": "repeat",
+        "q05_revenue_model": [
+          "sale"
+        ],
+        "q06_key_resources": [
+          "stock",
+          "capital"
+        ],
+        "q07_core_activity": "trade",
+        "q08_supplier_dependency": "one",
+        "q09_top_costs": [
+          "purchase",
+          "payroll",
+          "logistics"
+        ]
+      },
+      "files": {
+        "company": "stroymat/company.json",
+        "profile": "stroymat/profile.json",
+        "category_map": "stroymat/category_map.json",
+        "canonical_sales": "stroymat/canonical/sales.csv",
+        "canonical_money": "stroymat/canonical/money.csv",
+        "upload": [
+          {
+            "file": "stroymat/upload/sales_2024.xlsx",
+            "kind": "sales",
+            "rows": 14790
+          },
+          {
+            "file": "stroymat/upload/sales_2025.xlsx",
+            "kind": "sales",
+            "rows": 15465
+          },
+          {
+            "file": "stroymat/upload/sales_2026.xlsx",
+            "kind": "sales",
+            "rows": 14794
+          },
+          {
+            "file": "stroymat/upload/money_2024.xlsx",
+            "kind": "money",
+            "rows": 3490
+          },
+          {
+            "file": "stroymat/upload/money_2025.xlsx",
+            "kind": "money",
+            "rows": 3751
+          },
+          {
+            "file": "stroymat/upload/money_2026.xlsx",
+            "kind": "money",
+            "rows": 3298
+          }
+        ],
+        "column_mapping": null,
+        "monthly_actual": "stroymat/reference/monthly_actual.csv",
+        "monthly_without_problems": "stroymat/reference/monthly_without_problems.csv"
+      },
+      "upload_format": {
+        "format": "xlsx",
+        "headers": "contract",
+        "split": "year"
+      },
+      "rows": {
+        "sales": 45049,
+        "money": 10539
+      },
+      "has_unit_cost": true,
+      "has_customer": true,
+      "has_order_id": true,
+      "bases_r18": {
+        "cogs_basis": "unit_cost",
+        "sales_count_basis": "order_id",
+        "unit_cost_filled_share": 1.0,
+        "order_id_filled_share": 1.0,
+        "has_customer": true
+      },
+      "orders": {
+        "prefix": {
+          "Магазин": "Ч-",
+          "Прямые продажи (менеджер)": "РН-",
+          "*": "З-"
+        },
+        "join_customer": 0.85,
+        "join_anon": 0.45,
+        "return_prefix": "ВЗ-",
+        "missing": {},
+        "start_no": 1,
+        "width": 7
+      },
+      "problem_ids": [
+        "stroymat_profit_drop_supplier_price"
+      ]
+    },
+    {
+      "set_id": "agency",
+      "title_ru": "Digital-агентство",
+      "company_id": "a91d20b7-ee20-5dd7-b2f9-272fedb47bbc",
+      "industry": "Услуги: маркетинг и разработка сайтов",
+      "currency": "KZT",
+      "opening_balance": 25800000.0,
+      "profile_answers": {
+        "q01_customer_type": "b2b",
+        "q02_value_drivers": [
+          "custom",
+          "service"
+        ],
+        "q03_channels": [
+          "direct",
+          "partners"
+        ],
+        "q04_relationship": "contract",
+        "q05_revenue_model": [
+          "subscription",
+          "fees"
+        ],
+        "q06_key_resources": [
+          "staff",
+          "brand_tech"
+        ],
+        "q07_core_activity": "services",
+        "q08_supplier_dependency": "none",
+        "q09_top_costs": [
+          "payroll",
+          "rent",
+          "marketing"
+        ]
+      },
+      "files": {
+        "company": "agency/company.json",
+        "profile": "agency/profile.json",
+        "category_map": "agency/category_map.json",
+        "canonical_sales": "agency/canonical/sales.csv",
+        "canonical_money": "agency/canonical/money.csv",
+        "upload": [
+          {
+            "file": "agency/upload/sales_all.csv",
+            "kind": "sales",
+            "rows": 430
+          },
+          {
+            "file": "agency/upload/money_all.csv",
+            "kind": "money",
+            "rows": 672
+          }
+        ],
+        "column_mapping": null,
+        "monthly_actual": "agency/reference/monthly_actual.csv",
+        "monthly_without_problems": "agency/reference/monthly_without_problems.csv"
+      },
+      "upload_format": {
+        "format": "csv",
+        "headers": "contract",
+        "split": "none"
+      },
+      "rows": {
+        "sales": 430,
+        "money": 672
+      },
+      "has_unit_cost": false,
+      "has_customer": true,
+      "has_order_id": true,
+      "bases_r18": {
+        "cogs_basis": "money_cogs",
+        "sales_count_basis": "order_id",
+        "unit_cost_filled_share": 0.0,
+        "order_id_filled_share": 1.0,
+        "has_customer": true
+      },
+      "orders": {
+        "prefix": {
+          "*": "СЧ-"
+        },
+        "join_customer": 1.0,
+        "join_anon": 0.0,
+        "return_prefix": "ВЗ-",
+        "missing": {},
+        "start_no": 1,
+        "width": 5
+      },
+      "problem_ids": [
+        "agency_cash_gap_client_nonpayment"
+      ]
+    },
+    {
+      "set_id": "mebel",
+      "title_ru": "Мебельный цех",
+      "company_id": "d7192399-7c77-573a-9f14-3202d4bdad9e",
+      "industry": "Производство мебели на заказ",
+      "currency": "KZT",
+      "opening_balance": 18000000.0,
+      "profile_answers": {
+        "q01_customer_type": "both",
+        "q02_value_drivers": [
+          "quality",
+          "custom"
+        ],
+        "q03_channels": [
+          "marketplace",
+          "social",
+          "offline"
+        ],
+        "q04_relationship": "one_time",
+        "q05_revenue_model": [
+          "sale"
+        ],
+        "q06_key_resources": [
+          "equipment",
+          "staff"
+        ],
+        "q07_core_activity": "production",
+        "q08_supplier_dependency": "several",
+        "q09_top_costs": [
+          "purchase",
+          "payroll",
+          "logistics"
+        ]
+      },
+      "files": {
+        "company": "mebel/company.json",
+        "profile": "mebel/profile.json",
+        "category_map": "mebel/category_map.json",
+        "canonical_sales": "mebel/canonical/sales.csv",
+        "canonical_money": "mebel/canonical/money.csv",
+        "upload": [
+          {
+            "file": "mebel/upload/sales_2024_H1.csv",
+            "kind": "sales",
+            "rows": 992
+          },
+          {
+            "file": "mebel/upload/sales_2024_H2.csv",
+            "kind": "sales",
+            "rows": 1003
+          },
+          {
+            "file": "mebel/upload/sales_2025_H1.csv",
+            "kind": "sales",
+            "rows": 1051
+          },
+          {
+            "file": "mebel/upload/sales_2025_H2.csv",
+            "kind": "sales",
+            "rows": 1188
+          },
+          {
+            "file": "mebel/upload/sales_2026_H1.csv",
+            "kind": "sales",
+            "rows": 1114
+          },
+          {
+            "file": "mebel/upload/sales_2026_H2.csv",
+            "kind": "sales",
+            "rows": 815
+          },
+          {
+            "file": "mebel/upload/money_2024_H1.csv",
+            "kind": "money",
+            "rows": 470
+          },
+          {
+            "file": "mebel/upload/money_2024_H2.csv",
+            "kind": "money",
+            "rows": 465
+          },
+          {
+            "file": "mebel/upload/money_2025_H1.csv",
+            "kind": "money",
+            "rows": 461
+          },
+          {
+            "file": "mebel/upload/money_2025_H2.csv",
+            "kind": "money",
+            "rows": 506
+          },
+          {
+            "file": "mebel/upload/money_2026_H1.csv",
+            "kind": "money",
+            "rows": 482
+          },
+          {
+            "file": "mebel/upload/money_2026_H2.csv",
+            "kind": "money",
+            "rows": 326
+          }
+        ],
+        "column_mapping": null,
+        "monthly_actual": "mebel/reference/monthly_actual.csv",
+        "monthly_without_problems": "mebel/reference/monthly_without_problems.csv"
+      },
+      "upload_format": {
+        "format": "csv",
+        "headers": "contract",
+        "split": "half_year"
+      },
+      "rows": {
+        "sales": 6163,
+        "money": 2710
+      },
+      "has_unit_cost": true,
+      "has_customer": true,
+      "has_order_id": true,
+      "bases_r18": {
+        "cogs_basis": "unit_cost",
+        "sales_count_basis": "order_id",
+        "unit_cost_filled_share": 1.0,
+        "order_id_filled_share": 0.9799,
+        "has_customer": true
+      },
+      "orders": {
+        "prefix": {
+          "Маркетплейс": "KM-",
+          "Instagram": "IG-",
+          "Шоурум": "ШР-",
+          "Прямой договор": "ДГ-",
+          "*": "З-"
+        },
+        "join_customer": 0.8,
+        "join_anon": 0.0,
+        "return_prefix": "ВЗ-",
+        "missing": {
+          "Шоурум": 0.1
+        },
+        "start_no": 1,
+        "width": 6
+      },
+      "problem_ids": [
+        "mebel_cost_growth_logistics"
+      ]
+    },
+    {
+      "set_id": "cosmetics",
+      "title_ru": "Интернет-магазин косметики",
+      "company_id": "0e1b8a93-5119-54cb-b219-5d1fa0b0386f",
+      "industry": "Электронная торговля: косметика",
+      "currency": "KZT",
+      "opening_balance": 9000000.0,
+      "profile_answers": {
+        "q01_customer_type": "b2c",
+        "q02_value_drivers": [
+          "price",
+          "uniqueness"
+        ],
+        "q03_channels": [
+          "site",
+          "marketplace",
+          "social"
+        ],
+        "q04_relationship": "repeat",
+        "q05_revenue_model": [
+          "sale"
+        ],
+        "q06_key_resources": [
+          "stock",
+          "brand_tech"
+        ],
+        "q07_core_activity": "trade",
+        "q08_supplier_dependency": "several",
+        "q09_top_costs": [
+          "purchase",
+          "marketing",
+          "logistics"
+        ]
+      },
+      "files": {
+        "company": "cosmetics/company.json",
+        "profile": "cosmetics/profile.json",
+        "category_map": "cosmetics/category_map.json",
+        "canonical_sales": "cosmetics/canonical/sales.csv",
+        "canonical_money": "cosmetics/canonical/money.csv",
+        "upload": [
+          {
+            "file": "cosmetics/upload/sales_2024.xlsx",
+            "kind": "sales",
+            "rows": 39658
+          },
+          {
+            "file": "cosmetics/upload/sales_2025.xlsx",
+            "kind": "sales",
+            "rows": 44075
+          },
+          {
+            "file": "cosmetics/upload/sales_2026.xlsx",
+            "kind": "sales",
+            "rows": 35691
+          },
+          {
+            "file": "cosmetics/upload/money_2024.xlsx",
+            "kind": "money",
+            "rows": 1083
+          },
+          {
+            "file": "cosmetics/upload/money_2025.xlsx",
+            "kind": "money",
+            "rows": 1086
+          },
+          {
+            "file": "cosmetics/upload/money_2026.xlsx",
+            "kind": "money",
+            "rows": 906
+          }
+        ],
+        "column_mapping": {
+          "sales": "cosmetics/upload/column_mapping_sales.json",
+          "money": "cosmetics/upload/column_mapping_money.json"
+        },
+        "monthly_actual": "cosmetics/reference/monthly_actual.csv",
+        "monthly_without_problems": "cosmetics/reference/monthly_without_problems.csv"
+      },
+      "upload_format": {
+        "format": "xlsx",
+        "headers": "ru",
+        "split": "year"
+      },
+      "rows": {
+        "sales": 119424,
+        "money": 3075
+      },
+      "has_unit_cost": true,
+      "has_customer": true,
+      "has_order_id": true,
+      "bases_r18": {
+        "cogs_basis": "unit_cost",
+        "sales_count_basis": "order_id",
+        "unit_cost_filled_share": 1.0,
+        "order_id_filled_share": 1.0,
+        "has_customer": true
+      },
+      "orders": {
+        "prefix": {
+          "Сайт": "GS-",
+          "Маркетплейс": "KM-",
+          "Instagram": "IG-",
+          "*": "Z-"
+        },
+        "join_customer": 1.0,
+        "join_anon": 0.0,
+        "return_prefix": "ВЗ-",
+        "missing": {},
+        "start_no": 1,
+        "width": 7
+      },
+      "problem_ids": [
+        "cosmetics_sales_drop_premium_mix"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "problem_id": "coffee_sales_drop_delivery",
+      "set_id": "coffee",
+      "company_id": "919161e9-5788-554d-a71b-2e1d6483004a",
+      "problem_type": "sales_drop",
+      "description_ru": "С 1 августа 2026 продажи через агрегатор доставки упали до 35% от обычного объёма (условно: кофейню понизили в выдаче агрегатора). Зал и навынос не затронуты, цены не менялись.",
+      "injected": {
+        "mechanism": "volume_thinning",
+        "start": "2026-08-01",
+        "end": null,
+        "where": {
+          "dimension": "channel",
+          "member": "Доставка (агрегатор)"
+        },
+        "magnitude": {
+          "keep_share": 0.35
+        }
+      },
+      "period": "2026-08",
+      "primary_baseline": {
+        "baseline_period": "2026-07",
+        "baseline_kind": "prev_period"
+      },
+      "expected": {
+        "anomaly": {
+          "indicator_key": "revenue",
+          "period": "2026-08",
+          "direction": "down"
+        },
+        "dominant_factor": "volume",
+        "acceptable_factors": [
+          "volume"
+        ],
+        "hot_spot": {
+          "dimension": "channel",
+          "member": "Доставка (агрегатор)"
+        }
+      },
+      "checks": [
+        {
+          "baseline_period": "2026-07",
+          "baseline_kind": "prev_period",
+          "headline": {
+            "metric": "revenue",
+            "value": 11538773.0,
+            "baseline_value": 13762639.0,
+            "change_abs": -2223866.0,
+            "change_pct": -16.16
+          },
+          "headline_without_problem": {
+            "value": 13416753.0,
+            "baseline_value": 13762639.0,
+            "change_abs": -345886.0,
+            "change_pct": -2.51
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "channel",
+              "member": "Доставка (агрегатор)",
+              "contribution_abs": -1937082.0,
+              "share_pct": 87.1,
+              "value": 1057304.0,
+              "baseline_value": 2994386.0
+            },
+            {
+              "dimension": "channel",
+              "member": "Зал",
+              "contribution_abs": -168889.0,
+              "share_pct": 7.59,
+              "value": 6350130.0,
+              "baseline_value": 6519019.0
+            },
+            {
+              "dimension": "channel",
+              "member": "Навынос",
+              "contribution_abs": -117895.0,
+              "share_pct": 5.3,
+              "value": 4131339.0,
+              "baseline_value": 4249234.0
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        },
+        {
+          "baseline_period": "2025-08",
+          "baseline_kind": "same_period_last_year",
+          "headline": {
+            "metric": "revenue",
+            "value": 11538773.0,
+            "baseline_value": 11837656.0,
+            "change_abs": -298883.0,
+            "change_pct": -2.52
+          },
+          "headline_without_problem": {
+            "value": 13416753.0,
+            "baseline_value": 11837656.0,
+            "change_abs": 1579097.0,
+            "change_pct": 13.34
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "channel",
+              "member": "Доставка (агрегатор)",
+              "contribution_abs": -1625238.0,
+              "share_pct": 543.77,
+              "value": 1057304.0,
+              "baseline_value": 2682542.0
+            },
+            {
+              "dimension": "channel",
+              "member": "Навынос",
+              "contribution_abs": 643833.0,
+              "share_pct": -215.41,
+              "value": 4131339.0,
+              "baseline_value": 3487506.0
+            },
+            {
+              "dimension": "channel",
+              "member": "Зал",
+              "contribution_abs": 682522.0,
+              "share_pct": -228.36,
+              "value": 6350130.0,
+              "baseline_value": 5667608.0
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        }
+      ],
+      "injected_effect_in_period": {
+        "metric": "revenue",
+        "actual": 11538773.0,
+        "without_problem": 13416753.0,
+        "effect_abs": -1877980.0
+      },
+      "signal_to_noise": {
+        "basis": "|эффект| / σ годовых разностей показателя (t - (t-12)) в истории до проблемы",
+        "noise_sd": 432568.58,
+        "effect_abs": -1877980.0,
+        "effect_pct": -14.0,
+        "z": 4.34,
+        "difficulty": "easy"
+      },
+      "supporting_metrics": {
+        "revenue": {
+          "period": 11538773.0,
+          "baseline": 13762639.0
+        },
+        "units_sold": {
+          "period": 7783.0,
+          "baseline": 9229.0
+        },
+        "sales_count": {
+          "period": 1031.0,
+          "baseline": 1100.0
+        },
+        "avg_check": {
+          "period": 11191.8264,
+          "baseline": 12511.49
+        },
+        "cogs": {
+          "period": 3478563.29,
+          "baseline": 4155912.99
+        },
+        "gross_margin_pct": {
+          "period": 69.8533,
+          "baseline": 69.8029
+        },
+        "opex": {
+          "period": 4272892.43,
+          "baseline": 4783748.97
+        },
+        "profit": {
+          "period": 3222211.53,
+          "baseline": 3027917.78
+        },
+        "cost_to_revenue_pct": {
+          "period": 72.0749,
+          "baseline": 77.999
+        },
+        "cash_in": {
+          "period": 11820349.0,
+          "baseline": 14171955.0
+        },
+        "cash_out": {
+          "period": 10989428.33,
+          "baseline": 13463742.25
+        },
+        "cash_balance": {
+          "period": 23198436.88,
+          "baseline": 22367516.21
+        },
+        "months_of_cash": {
+          "period": 2.441,
+          "baseline": 2.2726
+        }
+      }
+    },
+    {
+      "problem_id": "stroymat_profit_drop_supplier_price",
+      "set_id": "stroymat",
+      "company_id": "77e03a63-f30b-52c8-9416-5236ab452f22",
+      "problem_type": "profit_drop",
+      "description_ru": "С 1 июня 2026 завод «ЦементСнаб» поднял закупочные цены на 15% на цемент, смеси, клей и газоблок. Продажные цены не менялись, объём продаж не менялся: падает валовая маржа и прибыль.",
+      "injected": {
+        "mechanism": "unit_cost_increase",
+        "start": "2026-06-01",
+        "end": null,
+        "where": {
+          "dimension": "counterparty",
+          "member": "Завод «ЦементСнаб»",
+          "products": [
+            "Цемент М500, мешок 50 кг",
+            "Смесь штукатурная, мешок 30 кг",
+            "Клей плиточный, мешок 25 кг",
+            "Газоблок 600×300×200"
+          ]
+        },
+        "magnitude": {
+          "unit_cost_factor": 1.15
+        }
+      },
+      "period": "2026-06",
+      "primary_baseline": {
+        "baseline_period": "2026-05",
+        "baseline_kind": "prev_period"
+      },
+      "expected": {
+        "anomaly": {
+          "indicator_key": "profit",
+          "period": "2026-06",
+          "direction": "down"
+        },
+        "dominant_factor": "cogs",
+        "acceptable_factors": [
+          "cogs"
+        ],
+        "hot_spot": {
+          "dimension": "counterparty",
+          "member": "Завод «ЦементСнаб»"
+        }
+      },
+      "checks": [
+        {
+          "baseline_period": "2026-05",
+          "baseline_kind": "prev_period",
+          "headline": {
+            "metric": "profit",
+            "value": 16506406.21,
+            "baseline_value": 25055634.48,
+            "change_abs": -8549228.27,
+            "change_pct": -34.12
+          },
+          "headline_without_problem": {
+            "value": 25980705.71,
+            "baseline_value": 25055634.48,
+            "change_abs": 925071.23,
+            "change_pct": 3.69
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "counterparty",
+              "member": "Завод «ЦементСнаб»",
+              "contribution_abs": 7861964.5,
+              "share_pct": 86.49,
+              "value": 71043930.48,
+              "baseline_value": 63181965.98
+            },
+            {
+              "dimension": "counterparty",
+              "member": "ТОО «МеталлТорг»",
+              "contribution_abs": 1477846.02,
+              "share_pct": 16.26,
+              "value": 18168310.42,
+              "baseline_value": 16690464.4
+            },
+            {
+              "dimension": "counterparty",
+              "member": "Кирпичный завод «Керамика»",
+              "contribution_abs": 305036.25,
+              "share_pct": 3.36,
+              "value": 6652139.1,
+              "baseline_value": 6347102.85
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        },
+        {
+          "baseline_period": "2025-06",
+          "baseline_kind": "same_period_last_year",
+          "headline": {
+            "metric": "profit",
+            "value": 16506406.21,
+            "baseline_value": 24296071.35,
+            "change_abs": -7789665.14,
+            "change_pct": -32.06
+          },
+          "headline_without_problem": {
+            "value": 25980705.71,
+            "baseline_value": 24296071.35,
+            "change_abs": 1684634.36,
+            "change_pct": 6.93
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "counterparty",
+              "member": "Завод «ЦементСнаб»",
+              "contribution_abs": 13490978.42,
+              "share_pct": 82.74,
+              "value": 71043930.48,
+              "baseline_value": 57552952.06
+            },
+            {
+              "dimension": "counterparty",
+              "member": "ТОО «ОтделкаОпт»",
+              "contribution_abs": 2101133.28,
+              "share_pct": 12.89,
+              "value": 20499001.13,
+              "baseline_value": 18397867.85
+            },
+            {
+              "dimension": "counterparty",
+              "member": "ТОО «МеталлТорг»",
+              "contribution_abs": 1270478.29,
+              "share_pct": 7.79,
+              "value": 18168310.42,
+              "baseline_value": 16897832.13
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        }
+      ],
+      "injected_effect_in_period": {
+        "metric": "profit",
+        "actual": 16506406.21,
+        "without_problem": 25980705.71,
+        "effect_abs": -9474299.5
+      },
+      "signal_to_noise": {
+        "basis": "|эффект| / σ годовых разностей показателя (t - (t-12)) в истории до проблемы",
+        "noise_sd": 2772529.73,
+        "effect_abs": -9474299.5,
+        "effect_pct": -36.47,
+        "z": 3.42,
+        "difficulty": "easy"
+      },
+      "supporting_metrics": {
+        "revenue": {
+          "period": 151930860.0,
+          "baseline": 149383909.0
+        },
+        "units_sold": {
+          "period": 141819.5,
+          "baseline": 135843.0
+        },
+        "sales_count": {
+          "period": 1083.0,
+          "baseline": 1026.0
+        },
+        "avg_check": {
+          "period": 140287.036,
+          "baseline": 145598.3519
+        },
+        "cogs": {
+          "period": 121877588.1,
+          "baseline": 110410932.62
+        },
+        "gross_margin_pct": {
+          "period": 19.7809,
+          "baseline": 26.0891
+        },
+        "opex": {
+          "period": 12203120.39,
+          "baseline": 12563222.55
+        },
+        "profit": {
+          "period": 16506406.21,
+          "baseline": 25055634.48
+        },
+        "cost_to_revenue_pct": {
+          "period": 89.1356,
+          "baseline": 83.2274
+        },
+        "cash_in": {
+          "period": 146223727.0,
+          "baseline": 142597898.0
+        },
+        "cash_out": {
+          "period": 143181454.76,
+          "baseline": 134649153.13
+        },
+        "cash_balance": {
+          "period": 74926101.08,
+          "baseline": 71883828.84
+        },
+        "months_of_cash": {
+          "period": 0.6028,
+          "baseline": 0.6703
+        }
+      }
+    },
+    {
+      "problem_id": "agency_cash_gap_client_nonpayment",
+      "set_id": "agency",
+      "company_id": "a91d20b7-ee20-5dd7-b2f9-272fedb47bbc",
+      "problem_type": "cash_gap",
+      "description_ru": "Крупнейший клиент (около 30% выручки) с актов апреля 2026 перестал платить вовремя: оплаты сдвинуты на 150 дней и в горизонт данных не попадают. Работы и акты продолжаются, выручка по продажам не падает, а деньги заканчиваются.",
+      "injected": {
+        "mechanism": "payment_delay",
+        "start": "2026-04-30",
+        "end": null,
+        "where": {
+          "dimension": "counterparty",
+          "member": "ТОО «Альфа Ритейл Групп»"
+        },
+        "magnitude": {
+          "extra_delay_days": 150
+        }
+      },
+      "period": "2026-09",
+      "primary_baseline": {
+        "baseline_period": "2025-09",
+        "baseline_kind": "same_period_last_year"
+      },
+      "expected": {
+        "anomaly": {
+          "indicator_key": "cash_balance",
+          "period": "2026-09",
+          "direction": "down"
+        },
+        "dominant_factor": "inflow",
+        "acceptable_factors": [
+          "inflow"
+        ],
+        "hot_spot": {
+          "dimension": "counterparty",
+          "member": "ТОО «Альфа Ритейл Групп»"
+        }
+      },
+      "checks": [
+        {
+          "baseline_period": "2025-09",
+          "baseline_kind": "same_period_last_year",
+          "headline": {
+            "metric": "cash_balance",
+            "value": -3043183.24,
+            "baseline_value": 22005044.27,
+            "change_abs": -25048227.51,
+            "change_pct": -113.83
+          },
+          "headline_without_problem": {
+            "value": 10487056.76,
+            "baseline_value": 22005044.27,
+            "change_abs": -11517987.51,
+            "change_pct": -52.34
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "counterparty",
+              "member": "ТОО «Альфа Ритейл Групп»",
+              "contribution_abs": -3132000.0,
+              "share_pct": 40.19,
+              "value": 0.0,
+              "baseline_value": 3132000.0
+            },
+            {
+              "dimension": "counterparty",
+              "member": "ИП «Студия красоты Айым»",
+              "contribution_abs": -2203200.0,
+              "share_pct": 28.27,
+              "value": 349920.0,
+              "baseline_value": 2553120.0
+            },
+            {
+              "dimension": "counterparty",
+              "member": "ТОО «Автоцентр Восток»",
+              "contribution_abs": -2185920.0,
+              "share_pct": 28.05,
+              "value": 1283040.0,
+              "baseline_value": 3468960.0
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        },
+        {
+          "baseline_period": "2026-08",
+          "baseline_kind": "prev_period",
+          "headline": {
+            "metric": "cash_balance",
+            "value": -3043183.24,
+            "baseline_value": 1897549.4,
+            "change_abs": -4940732.64,
+            "change_pct": -260.37
+          },
+          "headline_without_problem": {
+            "value": 10487056.76,
+            "baseline_value": 15427789.4,
+            "change_abs": -4940732.64,
+            "change_pct": -32.02
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "counterparty",
+              "member": "ТОО «Автоцентр Восток»",
+              "contribution_abs": -1889595.0,
+              "share_pct": 50.31,
+              "value": 1283040.0,
+              "baseline_value": 3172635.0
+            },
+            {
+              "dimension": "counterparty",
+              "member": "ТОО «Строй-Инвест»",
+              "contribution_abs": -1866240.0,
+              "share_pct": 49.69,
+              "value": 0.0,
+              "baseline_value": 1866240.0
+            },
+            {
+              "dimension": "counterparty",
+              "member": "ИП «Цветочная лавка»",
+              "contribution_abs": 0.0,
+              "share_pct": -0.0,
+              "value": 408240.0,
+              "baseline_value": 408240.0
+            }
+          ],
+          "injected_member_rank": null,
+          "injected_member_is_top1": false
+        }
+      ],
+      "injected_effect_in_period": {
+        "metric": "cash_balance",
+        "actual": -3043183.24,
+        "without_problem": 10487056.76,
+        "effect_abs": -13530240.0
+      },
+      "signal_to_noise": {
+        "basis": "эффект / σ месячного чистого потока без проблемы",
+        "noise_sd": 4524196.18,
+        "effect_abs": -13530240.0,
+        "z": 2.99,
+        "difficulty": "medium"
+      },
+      "supporting_metrics": {
+        "revenue": {
+          "period": 14108816.0,
+          "baseline": 10368000.0
+        },
+        "units_sold": {
+          "period": 219.0,
+          "baseline": 11.0
+        },
+        "sales_count": {
+          "period": 13.0,
+          "baseline": 11.0
+        },
+        "avg_check": {
+          "period": 1085293.5385,
+          "baseline": 942545.4545
+        },
+        "cogs": {
+          "period": 581541.17,
+          "baseline": 539934.42
+        },
+        "gross_margin_pct": {
+          "period": 95.8782,
+          "baseline": 94.7923
+        },
+        "opex": {
+          "period": 9532855.13,
+          "baseline": 8908415.06
+        },
+        "profit": {
+          "period": 2286323.36,
+          "baseline": -644675.33
+        },
+        "cost_to_revenue_pct": {
+          "period": 83.7951,
+          "baseline": 106.2179
+        },
+        "cash_in": {
+          "period": 6881760.0,
+          "baseline": 14675040.0
+        },
+        "cash_out": {
+          "period": 11822492.64,
+          "baseline": 11012675.33
+        },
+        "cash_balance": {
+          "period": -3043183.24,
+          "baseline": 22005044.27
+        },
+        "months_of_cash": {
+          "period": 0.0,
+          "baseline": 1.9099
+        }
+      }
+    },
+    {
+      "problem_id": "mebel_cost_growth_logistics",
+      "set_id": "mebel",
+      "company_id": "d7192399-7c77-573a-9f14-3202d4bdad9e",
+      "problem_type": "cost_growth",
+      "description_ru": "С мая 2026 транспортная компания подняла тарифы: расходы на логистику выросли на 80%; одновременно реклама на маркетплейсе подорожала на 50%. Выручка и объёмы не менялись.",
+      "injected": {
+        "mechanism": "category_cost_scaling",
+        "start": "2026-05-01",
+        "end": null,
+        "where": {
+          "dimension": "category",
+          "member": "Логистика и доставка",
+          "secondary": {
+            "category": "Реклама на маркетплейсе"
+          }
+        },
+        "magnitude": {
+          "Логистика и доставка": 1.8,
+          "Реклама на маркетплейсе": 1.5
+        }
+      },
+      "period": "2026-05",
+      "primary_baseline": {
+        "baseline_period": "2026-04",
+        "baseline_kind": "prev_period"
+      },
+      "expected": {
+        "anomaly": {
+          "indicator_key": "opex",
+          "period": "2026-05",
+          "direction": "up"
+        },
+        "dominant_factor": "category_growth",
+        "acceptable_factors": [
+          "category_growth",
+          "opex"
+        ],
+        "hot_spot": {
+          "dimension": "category",
+          "member": "Логистика и доставка"
+        }
+      },
+      "checks": [
+        {
+          "baseline_period": "2026-04",
+          "baseline_kind": "prev_period",
+          "headline": {
+            "metric": "opex",
+            "value": 21989652.59,
+            "baseline_value": 19799890.4,
+            "change_abs": 2189762.19,
+            "change_pct": 11.06
+          },
+          "headline_without_problem": {
+            "value": 18633378.95,
+            "baseline_value": 19799890.4,
+            "change_abs": -1166511.45,
+            "change_pct": -5.89
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "category",
+              "member": "Логистика и доставка",
+              "contribution_abs": 1713104.93,
+              "share_pct": 78.23,
+              "value": 5653418.15,
+              "baseline_value": 3940313.22
+            },
+            {
+              "dimension": "category",
+              "member": "Реклама на маркетплейсе",
+              "contribution_abs": 1083331.37,
+              "share_pct": 49.47,
+              "value": 2530930.04,
+              "baseline_value": 1447598.67
+            },
+            {
+              "dimension": "category",
+              "member": "Таргетированная реклама",
+              "contribution_abs": 442362.1,
+              "share_pct": 20.2,
+              "value": 884607.95,
+              "baseline_value": 442245.85
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        },
+        {
+          "baseline_period": "2025-05",
+          "baseline_kind": "same_period_last_year",
+          "headline": {
+            "metric": "opex",
+            "value": 21989652.59,
+            "baseline_value": 17820286.63,
+            "change_abs": 4169365.96,
+            "change_pct": 23.4
+          },
+          "headline_without_problem": {
+            "value": 18633378.95,
+            "baseline_value": 17820286.63,
+            "change_abs": 813092.32,
+            "change_pct": 4.56
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "category",
+              "member": "Логистика и доставка",
+              "contribution_abs": 2192100.72,
+              "share_pct": 52.58,
+              "value": 5653418.15,
+              "baseline_value": 3461317.43
+            },
+            {
+              "dimension": "category",
+              "member": "Реклама на маркетплейсе",
+              "contribution_abs": 899737.1,
+              "share_pct": 21.58,
+              "value": 2530930.04,
+              "baseline_value": 1631192.94
+            },
+            {
+              "dimension": "category",
+              "member": "Зарплата",
+              "contribution_abs": 525186.8,
+              "share_pct": 12.6,
+              "value": 8098136.62,
+              "baseline_value": 7572949.82
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        }
+      ],
+      "injected_effect_in_period": {
+        "metric": "opex",
+        "actual": 21989652.59,
+        "without_problem": 18633378.95,
+        "effect_abs": 3356273.64
+      },
+      "signal_to_noise": {
+        "basis": "|эффект| / σ годовых разностей показателя (t - (t-12)) в истории до проблемы",
+        "noise_sd": 986891.92,
+        "effect_abs": 3356273.64,
+        "effect_pct": 18.01,
+        "z": 3.4,
+        "difficulty": "easy"
+      },
+      "supporting_metrics": {
+        "revenue": {
+          "period": 45220076.0,
+          "baseline": 65195169.0
+        },
+        "units_sold": {
+          "period": 323.0,
+          "baseline": 346.0
+        },
+        "sales_count": {
+          "period": 170.0,
+          "baseline": 216.0
+        },
+        "avg_check": {
+          "period": 266000.4471,
+          "baseline": 301829.4861
+        },
+        "cogs": {
+          "period": 23756939.48,
+          "baseline": 34022297.02
+        },
+        "gross_margin_pct": {
+          "period": 47.4637,
+          "baseline": 47.8147
+        },
+        "opex": {
+          "period": 21989652.59,
+          "baseline": 19799890.4
+        },
+        "profit": {
+          "period": -2260126.64,
+          "baseline": 5285772.43
+        },
+        "cost_to_revenue_pct": {
+          "period": 104.9981,
+          "baseline": 91.8924
+        },
+        "cash_in": {
+          "period": 44951028.0,
+          "baseline": 65564965.0
+        },
+        "cash_out": {
+          "period": 47967583.2,
+          "baseline": 60582575.82
+        },
+        "cash_balance": {
+          "period": 39894476.32,
+          "baseline": 42911031.52
+        },
+        "months_of_cash": {
+          "period": 0.7292,
+          "baseline": 0.8315
+        }
+      }
+    },
+    {
+      "problem_id": "cosmetics_sales_drop_premium_mix",
+      "set_id": "cosmetics",
+      "company_id": "0e1b8a93-5119-54cb-b219-5d1fa0b0386f",
+      "problem_type": "sales_drop",
+      "description_ru": "С сентября 2026 продажи двух премиальных товаров упали до 30% от обычного (условно: конкурент демпингует), а дешёвые позиции выросли на 25%. Проданных единиц даже больше, заказов меньше примерно на 14% (ушли заказы премиальных товаров), а выручка упала почти на треть и средний чек примерно на 20%: проблема в структуре продаж.",
+      "injected": {
+        "mechanism": "mix_shift",
+        "start": "2026-09-01",
+        "end": null,
+        "where": {
+          "dimension": "product",
+          "member": "Сыворотка с витамином C, премиум",
+          "premium": [
+            "Сыворотка с витамином C, премиум",
+            "Крем ночной, премиум"
+          ],
+          "cheap": [
+            "Маска тканевая",
+            "Бальзам для губ",
+            "Крем для рук"
+          ]
+        },
+        "magnitude": {
+          "premium_keep_share": 0.3,
+          "cheap_extra": 0.25
+        }
+      },
+      "period": "2026-09",
+      "primary_baseline": {
+        "baseline_period": "2026-08",
+        "baseline_kind": "prev_period"
+      },
+      "expected": {
+        "anomaly": {
+          "indicator_key": "revenue",
+          "period": "2026-09",
+          "direction": "down"
+        },
+        "dominant_factor": "mix",
+        "acceptable_factors": [
+          "mix",
+          "avg_check"
+        ],
+        "hot_spot": {
+          "dimension": "product",
+          "member": "Сыворотка с витамином C, премиум"
+        }
+      },
+      "checks": [
+        {
+          "baseline_period": "2026-08",
+          "baseline_kind": "prev_period",
+          "headline": {
+            "metric": "revenue",
+            "value": 20727965.0,
+            "baseline_value": 30989818.0,
+            "change_abs": -10261853.0,
+            "change_pct": -33.11
+          },
+          "headline_without_problem": {
+            "value": 30360560.0,
+            "baseline_value": 30989818.0,
+            "change_abs": -629258.0,
+            "change_pct": -2.03
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "product",
+              "member": "Сыворотка с витамином C, премиум",
+              "contribution_abs": -5841925.0,
+              "share_pct": 56.93,
+              "value": 2535175.0,
+              "baseline_value": 8377100.0
+            },
+            {
+              "dimension": "product",
+              "member": "Крем ночной, премиум",
+              "contribution_abs": -4330350.0,
+              "share_pct": 42.2,
+              "value": 1828370.0,
+              "baseline_value": 6158720.0
+            },
+            {
+              "dimension": "product",
+              "member": "Солнцезащитный крем SPF50",
+              "contribution_abs": -2128665.0,
+              "share_pct": 20.74,
+              "value": 1677130.0,
+              "baseline_value": 3805795.0
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        },
+        {
+          "baseline_period": "2025-09",
+          "baseline_kind": "same_period_last_year",
+          "headline": {
+            "metric": "revenue",
+            "value": 20727965.0,
+            "baseline_value": 25827444.0,
+            "change_abs": -5099479.0,
+            "change_pct": -19.74
+          },
+          "headline_without_problem": {
+            "value": 30360560.0,
+            "baseline_value": 25827444.0,
+            "change_abs": 4533116.0,
+            "change_pct": 17.55
+          },
+          "top_hot_spots": [
+            {
+              "dimension": "product",
+              "member": "Сыворотка с витамином C, премиум",
+              "contribution_abs": -4853969.0,
+              "share_pct": 95.19,
+              "value": 2535175.0,
+              "baseline_value": 7389144.0
+            },
+            {
+              "dimension": "product",
+              "member": "Крем ночной, премиум",
+              "contribution_abs": -4034410.0,
+              "share_pct": 79.11,
+              "value": 1828370.0,
+              "baseline_value": 5862780.0
+            },
+            {
+              "dimension": "product",
+              "member": "Патчи для глаз",
+              "contribution_abs": -18776.0,
+              "share_pct": 0.37,
+              "value": 1713328.0,
+              "baseline_value": 1732104.0
+            }
+          ],
+          "injected_member_rank": 1,
+          "injected_member_is_top1": true
+        }
+      ],
+      "injected_effect_in_period": {
+        "metric": "revenue",
+        "actual": 20727965.0,
+        "without_problem": 30360560.0,
+        "effect_abs": -9632595.0
+      },
+      "signal_to_noise": {
+        "basis": "|эффект| / σ годовых разностей показателя (t - (t-12)) в истории до проблемы",
+        "noise_sd": 1816980.91,
+        "effect_abs": -9632595.0,
+        "effect_pct": -31.73,
+        "z": 5.3,
+        "difficulty": "easy"
+      },
+      "supporting_metrics": {
+        "revenue": {
+          "period": 20727965.0,
+          "baseline": 30989818.0
+        },
+        "units_sold": {
+          "period": 6199.0,
+          "baseline": 5585.0
+        },
+        "sales_count": {
+          "period": 3100.0,
+          "baseline": 3597.0
+        },
+        "avg_check": {
+          "period": 6686.4403,
+          "baseline": 8615.4623
+        },
+        "cogs": {
+          "period": 9011838.2,
+          "baseline": 14002519.33
+        },
+        "gross_margin_pct": {
+          "period": 56.5233,
+          "baseline": 54.8157
+        },
+        "opex": {
+          "period": 8095732.25,
+          "baseline": 8404432.61
+        },
+        "profit": {
+          "period": 2981658.2,
+          "baseline": 7916997.76
+        },
+        "cost_to_revenue_pct": {
+          "period": 85.6153,
+          "baseline": 74.4529
+        },
+        "cash_in": {
+          "period": 24106026.0,
+          "baseline": 29611225.0
+        },
+        "cash_out": {
+          "period": 22307841.59,
+          "baseline": 27966240.43
+        },
+        "cash_balance": {
+          "period": 55955053.85,
+          "baseline": 54156869.44
+        },
+        "months_of_cash": {
+          "period": 2.5198,
+          "baseline": 2.2792
+        }
+      }
+    }
+  ],
+  "normal_events": [
+    {
+      "code": "summer_cold_drinks",
+      "period": "2026-07",
+      "text_ru": "Летом горячие напитки проседают, холодные растут; это сезонность, а не проблема.",
+      "set_id": "coffee"
+    },
+    {
+      "code": "price_revision",
+      "period": "2026-01",
+      "text_ru": "Плановое повышение цен на 6% с 1 января каждого года; рост среднего чека в январе ожидаем.",
+      "set_id": "coffee"
+    },
+    {
+      "code": "winter_low_season",
+      "period": "2026-01",
+      "text_ru": "Зимой продажи стройматериалов падают почти вдвое к лету; к тому же месяцу прошлого года падения нет.",
+      "set_id": "stroymat"
+    },
+    {
+      "code": "capex_loader",
+      "period": "2025-04",
+      "text_ru": "Разовая покупка погрузчика (capex) в апреле 2025; это не рост операционных расходов.",
+      "set_id": "stroymat"
+    },
+    {
+      "code": "returns",
+      "period": null,
+      "text_ru": "Около 1% розничных продаж это возвраты: отрицательные quantity и amount, допустимы по контракту; у возврата свой номер заказа (ВЗ-).",
+      "set_id": "stroymat"
+    },
+    {
+      "code": "bonus_december",
+      "period": "2025-12",
+      "text_ru": "Годовая премия команде в декабре: разовый рост зарплатных выплат.",
+      "set_id": "agency"
+    },
+    {
+      "code": "quarterly_dividends",
+      "period": null,
+      "text_ru": "Собственник ежеквартально выводит дивиденды (financing), это не операционный расход.",
+      "set_id": "agency"
+    },
+    {
+      "code": "capex_cnc",
+      "period": "2026-03",
+      "text_ru": "Покупка станка ЧПУ за 9,5 млн (capex) в марте 2026 с кредитом банка: это не рост операционных расходов.",
+      "set_id": "mebel"
+    },
+    {
+      "code": "loan",
+      "period": "2026-03",
+      "text_ru": "Кредит 6 млн (financing in) и ежемесячные погашения с апреля 2026.",
+      "set_id": "mebel"
+    },
+    {
+      "code": "december_peak",
+      "period": "2025-12",
+      "text_ru": "Предновогодний пик в декабре и провал в январе: сезонность.",
+      "set_id": "cosmetics"
+    },
+    {
+      "code": "march_8",
+      "period": "2026-03",
+      "text_ru": "Всплеск продаж к 8 марта: сезонность.",
+      "set_id": "cosmetics"
+    },
+    {
+      "code": "sunscreen_summer",
+      "period": "2026-07",
+      "text_ru": "Солнцезащитный крем продаётся летом.",
+      "set_id": "cosmetics"
+    }
+  ],
+  "importer_cases": [
+    {
+      "case_id": "coffee_dirty_sales_2026_09",
+      "file": "coffee/dirty/sales_2026-09_dirty.csv",
+      "kind": "sales",
+      "format": {
+        "encoding": "UTF-8 с BOM",
+        "delimiter": ";",
+        "decimal": ",",
+        "date_format": "DD.MM.YYYY",
+        "thousands_separator": "неразрывный пробел (U+00A0)",
+        "headers": [
+          "Дата",
+          "Товар",
+          "Кол-во",
+          "Сумма, ₸",
+          "Клиент",
+          "Канал",
+          "Себестоимость ед."
+        ]
+      },
+      "column_mapping": {
+        "Дата": "date",
+        "Товар": "product",
+        "Кол-во": "quantity",
+        "Сумма, ₸": "amount",
+        "Клиент": "customer",
+        "Канал": "channel",
+        "Себестоимость ед.": "unit_cost"
+      },
+      "expected": {
+        "rows_total": 1003,
+        "rows_dropped": 15,
+        "rows_loaded": 988,
+        "dropped_by_reason": {
+          "empty_product": 5,
+          "invalid_date": 3,
+          "non_numeric_quantity": 4,
+          "empty_amount": 3
+        },
+        "fixed_by_reason": {
+          "spaces_around_text": 15,
+          "thousands_separator_in_amount": 30
+        },
+        "exact_duplicates_inside_file": 5,
+        "loaded_amount_sum": 11439563.0,
+        "loaded_quantity_sum": 7791.0,
+        "period_from": "2026-09",
+        "period_to": "2026-09"
+      },
+      "rules_ru": [
+        "Строка без товара, с несуществующей датой, нечисловым количеством или пустой суммой отбрасывается и попадает в issues.",
+        "Пробелы по краям текста обрезаются, разделитель тысяч и десятичная запятая распознаются: такие строки загружаются.",
+        "Точные дубли внутри одного файла сохраняются (dup_idx = 0, 1, ...).",
+        "Пустые строки файла не считаются строками данных [допущение].",
+        "Повторная загрузка того же файла не увеличивает число строк в базе (FR-11)."
+      ]
+    }
+  ]
+}

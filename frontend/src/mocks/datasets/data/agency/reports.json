@@ -1,0 +1,1326 @@
+[
+ {
+  "schema_version": "1.0",
+  "report_id": "e1fdc660-9872-5a4f-8124-3cc7261b62a7",
+  "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+  "problem_type": "cash_gap",
+  "period": "2026-09",
+  "baseline_period": "2025-09",
+  "baseline_kind": "same_period_last_year",
+  "currency": "KZT",
+  "generator": {
+   "mode": "template",
+   "version": "1.1.0",
+   "used_assessment": true
+  },
+  "title_ru": "Нехватка денег: сентябрь 2026 (сравнение с сентябрём 2025)",
+  "summary_ru": "В сентябре 2026 остаток денег снизился на 25,0 млн ₸ (−113,8 %) по сравнению с сентябрём 2025. Это больше обычных колебаний показателя: ухудшение подтверждено. Главный фактор ухудшения — «поступления денег»: на него приходится 61,3 % отклонения движения денег от ожидаемого (всего за двенадцать месяцев денег меньше ожидаемого на 30,9 млн ₸). Сильнее всего изменение заметно в разрезе «клиенты»: «ТОО «Альфа Ритейл Групп»» — недополучено 16,8 млн ₸ (90,5 % всех недоплат).",
+  "summary_fact_ids": [
+   "period.year",
+   "headline.change_abs",
+   "headline.change_pct",
+   "baseline.year",
+   "dec.inflow.pct",
+   "dec.target",
+   "hs.0.abs",
+   "hs.0.share"
+  ],
+  "status": {
+   "code": "confirmed",
+   "label_ru": "Ухудшение подтверждено",
+   "severity": "high"
+  },
+  "key_numbers": [
+   {
+    "id": "baseline_value",
+    "label_ru": "Остаток денег, сентябрь 2025",
+    "value": 22005044.27,
+    "unit": "money",
+    "display_ru": "22 005 044 ₸",
+    "fact_id": "a.base_value"
+   },
+   {
+    "id": "value",
+    "label_ru": "Остаток денег, сентябрь 2026",
+    "value": -3043183.24,
+    "unit": "money",
+    "display_ru": "−3 043 183 ₸",
+    "fact_id": "a.value"
+   },
+   {
+    "id": "change_abs",
+    "label_ru": "Изменение",
+    "value": -25048227.51,
+    "unit": "money",
+    "display_ru": "−25 048 228 ₸",
+    "fact_id": "headline.change_abs"
+   },
+   {
+    "id": "change_pct",
+    "label_ru": "Изменение, %",
+    "value": -113.83,
+    "unit": "pct",
+    "display_ru": "−113,8 %",
+    "fact_id": "headline.change_pct"
+   },
+   {
+    "id": "decomposition_target",
+    "label_ru": "Движение денег: отклонение от ожидаемого",
+    "value": -30923215.4,
+    "unit": "money",
+    "display_ru": "−30 923 215 ₸",
+    "fact_id": "dec.target"
+   }
+  ],
+  "sections": [
+   {
+    "id": "conclusion",
+    "kind": "conclusion",
+    "title_ru": "Главный вывод",
+    "paragraphs": [
+     {
+      "id": "conclusion.0",
+      "text_ru": "В сентябре 2026 остаток денег снизился на 25,0 млн ₸ (−113,8 %) по сравнению с сентябрём 2025.",
+      "fact_ids": [
+       "period.year",
+       "headline.change_abs",
+       "headline.change_pct",
+       "baseline.year"
+      ]
+     },
+     {
+      "id": "conclusion.status",
+      "text_ru": "Это больше обычных колебаний показателя: ухудшение подтверждено.",
+      "fact_ids": []
+     },
+     {
+      "id": "conclusion.1",
+      "text_ru": "Главный фактор ухудшения — «поступления денег»: на него приходится 61,3 % отклонения движения денег от ожидаемого (всего за двенадцать месяцев денег меньше ожидаемого на 30,9 млн ₸).",
+      "fact_ids": [
+       "dec.inflow.pct",
+       "dec.target"
+      ]
+     },
+     {
+      "id": "conclusion.2",
+      "text_ru": "Сильнее всего изменение заметно в разрезе «клиенты»: «ТОО «Альфа Ритейл Групп»» — недополучено 16,8 млн ₸ (90,5 % всех недоплат).",
+      "fact_ids": [
+       "hs.0.abs",
+       "hs.0.share"
+      ]
+     },
+     {
+      "id": "conclusion.3",
+      "text_ru": "Первая гипотеза для проверки: клиент задерживает оплату (уверенность высокая). Остальные гипотезы и шаги проверки — ниже.",
+      "fact_ids": []
+     }
+    ]
+   },
+   {
+    "id": "status",
+    "kind": "status",
+    "title_ru": "Насколько это необычно",
+    "paragraphs": [
+     {
+      "id": "status.0",
+      "text_ru": "Это больше обычных колебаний показателя, поэтому ухудшение считается подтверждённым. Серьёзность: высокая.",
+      "fact_ids": []
+     },
+     {
+      "id": "status.1",
+      "text_ru": "Остаток денег на конец сентября 2026: −3 043 183 ₸; на конец сентября 2025: 22 005 044 ₸. Остаток отрицательный: платежей больше, чем было денег.",
+      "fact_ids": [
+       "period.year",
+       "a.value",
+       "baseline.year",
+       "a.base_value"
+      ]
+     },
+     {
+      "id": "status.profile",
+      "text_ru": "По ответам анкеты дополнительно проверен разрез «клиенты».",
+      "fact_ids": []
+     }
+    ]
+   },
+   {
+    "id": "breakdown",
+    "kind": "breakdown",
+    "title_ru": "Из чего сложилось изменение",
+    "paragraphs": [
+     {
+      "id": "breakdown.intro",
+      "text_ru": "Из чего сложилось отклонение движения денег от ожидаемого: за двенадцать месяцев денег меньше ожидаемого на 30 923 215 ₸. Доли факторов посчитаны от этой суммы, а не от изменения остатка.",
+      "fact_ids": [
+       "dec.target"
+      ]
+     },
+     {
+      "id": "breakdown.0",
+      "text_ru": "Поступления денег — денег меньше на 18 966 574 ₸ (61,3 % отклонения движения денег от ожидаемого).",
+      "fact_ids": [
+       "dec.inflow.abs",
+       "dec.inflow.pct"
+      ]
+     },
+     {
+      "id": "breakdown.1",
+      "text_ru": "Обычные выплаты — денег меньше на 956 642 ₸ (3,1 % отклонения движения денег от ожидаемого).",
+      "fact_ids": [
+       "dec.outflow.abs",
+       "dec.outflow.pct"
+      ]
+     },
+     {
+      "id": "breakdown.2",
+      "text_ru": "Крупные и разовые платежи — денег меньше на 11 000 000 ₸ (35,6 % отклонения движения денег от ожидаемого).",
+      "fact_ids": [
+       "dec.large_payments.abs",
+       "dec.large_payments.pct"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hot_spots",
+    "kind": "hot_spots",
+    "title_ru": "Где именно",
+    "paragraphs": [
+     {
+      "id": "hot_spots.customer",
+      "text_ru": "Клиенты — недополученная оплата: «ТОО «Альфа Ритейл Групп»» — недополучено 16 780 151 ₸ (90,5 % всех недоплат; ожидалась оплата 20 162 711 ₸, фактически оплачено 3 382 560 ₸); «ТОО «Логистик Про»» — недополучено 1 891 395 ₸ (10,2 % всех недоплат; ожидалась оплата 6 090 435 ₸, фактически оплачено 4 199 040 ₸); «ТОО «Строй-Инвест»» — недополучено 933 120 ₸ (5,0 % всех недоплат; ожидалась оплата 5 598 720 ₸, фактически оплачено 4 665 600 ₸).",
+      "fact_ids": [
+       "hs.0.abs",
+       "hs.0.share",
+       "hs.0.base",
+       "hs.0.value",
+       "hs.1.abs",
+       "hs.1.share",
+       "hs.1.base",
+       "hs.1.value",
+       "hs.2.abs",
+       "hs.2.share",
+       "hs.2.base",
+       "hs.2.value"
+      ]
+     },
+     {
+      "id": "hot_spots.category",
+      "text_ru": "Статьи — выплаты: «Дивиденды собственнику» — выплаты выросли на 11 000 000 ₸ (48,7 % изменения в разрезе; годом раньше 12 000 000 ₸, за последние двенадцать месяцев 23 000 000 ₸); «Зарплата» — выплаты выросли на 7 512 492 ₸ (33,3 % изменения в разрезе; годом раньше 91 232 769 ₸, за последние двенадцать месяцев 98 745 261 ₸); «Подрядчики» — выплаты выросли на 1 081 633 ₸ (4,8 % изменения в разрезе; годом раньше 7 813 010 ₸, за последние двенадцать месяцев 8 894 643 ₸).",
+      "fact_ids": [
+       "hs.3.abs",
+       "hs.3.share",
+       "hs.3.base",
+       "hs.3.value",
+       "hs.4.abs",
+       "hs.4.share",
+       "hs.4.base",
+       "hs.4.value",
+       "hs.5.abs",
+       "hs.5.share",
+       "hs.5.base",
+       "hs.5.value"
+      ]
+     },
+     {
+      "id": "hot_spots.counterparty",
+      "text_ru": "Контрагенты — поступления: «ТОО «Альфа Ритейл Групп»» — поступления снизились на 13 980 320 ₸ (годом раньше 36 656 000 ₸, за последние двенадцать месяцев 22 675 680 ₸); «ТОО «Логистик Про»» — поступления снизились на 5 532 904 ₸ (78,1 % изменения в разрезе; годом раньше 14 955 360 ₸, за последние двенадцать месяцев 9 422 456 ₸); «ИП «Студия красоты Айым»» — поступления снизились на 3 878 031 ₸ (54,7 % изменения в разрезе; годом раньше 10 272 000 ₸, за последние двенадцать месяцев 6 393 969 ₸).",
+      "fact_ids": [
+       "hs.6.abs",
+       "hs.6.base",
+       "hs.6.value",
+       "hs.7.abs",
+       "hs.7.share",
+       "hs.7.base",
+       "hs.7.value",
+       "hs.8.abs",
+       "hs.8.share",
+       "hs.8.base",
+       "hs.8.value"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "data",
+    "kind": "data_notes",
+    "title_ru": "О данных",
+    "paragraphs": [
+     {
+      "id": "data.rows",
+      "text_ru": "В расчёте использовано строк данных: 1 102.",
+      "fact_ids": [
+       "dq.rows_used"
+      ]
+     },
+     {
+      "id": "data.note.0",
+      "text_ru": "Окно 12 месяцев: ожидание = прошлогоднее окно, приведённое к объёму продаж, без поправки на тренд последних месяцев; отклонение в оценке совпадает с суммой разложения",
+      "fact_ids": [
+       "note.0#1"
+      ]
+     }
+    ]
+   }
+  ],
+  "hypotheses": [
+   {
+    "code": "h_cash_gap_receivables_delay",
+    "title_ru": "Клиент задерживает оплату",
+    "text_ru": "Возможно, клиент «ТОО «Альфа Ритейл Групп»» задерживает оплату: продажи ему есть, а денег от него поступило меньше обычного.",
+    "member": "ТОО «Альфа Ритейл Групп»",
+    "evidence_ru": [
+     "Клиенту «ТОО «Альфа Ритейл Групп»» за 6 мес. продано на 20 295 360, оплачено 3 382 560; при обычной доле оплаты 99,3 % ожидалось 20 162 711",
+     "Недополучено от клиента: 16 780 151 (85,6 % всех недоплат)",
+     "Анкета: для бизнеса с вашими ответами эту причину стоит проверить в первую очередь."
+    ],
+    "confidence": "high",
+    "confidence_ru": "высокая",
+    "confidence_hint_ru": "несколько доводов из данных указывают на эту причину",
+    "checks_ru": [
+     "Сверьте с этим клиентом акты и оплаты. Уточните сроки оплаты по неоплаченным счетам."
+    ],
+    "fact_ids": [
+     "hyp.0.ev.0#1",
+     "hyp.0.ev.0#2",
+     "hyp.0.ev.0#3",
+     "hyp.0.ev.0#4",
+     "hyp.0.ev.0#5",
+     "hyp.0.ev.1#1",
+     "hyp.0.ev.1#2"
+    ],
+    "source": "diagnosis.hypotheses[0]"
+   },
+   {
+    "code": "h_cash_gap_inflow_lag",
+    "title_ru": "Оплаты отстают от продаж",
+    "text_ru": "Деньги поступают хуже, чем идут продажи: возможно, растёт долг клиентов перед вами.",
+    "member": null,
+    "evidence_ru": [
+     "Поступления: 156 153 600 → 149 067 160 (−4,5 %), продажи: 157 785 600 → 169 789 896 (+7,6 %)",
+     "Вклад поступлений в ухудшение потока: 61,3 %",
+     "Анкета: для бизнеса с вашими ответами эту причину стоит проверить в первую очередь."
+    ],
+    "confidence": "high",
+    "confidence_ru": "высокая",
+    "confidence_hint_ru": "несколько доводов из данных указывают на эту причину",
+    "checks_ru": [
+     "Составьте список неоплаченных счетов по клиентам. Проверьте условия отсрочки в договорах."
+    ],
+    "fact_ids": [
+     "hyp.1.ev.0#1",
+     "hyp.1.ev.0#2",
+     "hyp.1.ev.0#3",
+     "hyp.1.ev.0#4",
+     "hyp.1.ev.0#5",
+     "hyp.1.ev.0#6",
+     "hyp.1.ev.1#1"
+    ],
+    "source": "diagnosis.hypotheses[1]"
+   },
+   {
+    "code": "h_cash_gap_large_payments",
+    "title_ru": "Крупные или разовые платежи",
+    "text_ru": "Заметную часть денег забрали крупные или разовые платежи: оборудование, кредит, выплаты собственнику, необычно большие счета.",
+    "member": null,
+    "evidence_ru": [
+     "Крупные и разовые платежи: 12 000 000 → 23 000 000 (35,6 % ухудшения)",
+     "В том числе кредиты и выплаты собственнику 23 000 000 против 12 000 000"
+    ],
+    "confidence": "medium",
+    "confidence_ru": "средняя",
+    "confidence_hint_ru": "есть доводы из данных, но их стоит проверить",
+    "checks_ru": [
+     "Проверьте график крупных платежей на ближайшие месяцы. Решите, какие из них можно перенести."
+    ],
+    "fact_ids": [
+     "hyp.2.ev.0#1",
+     "hyp.2.ev.0#2",
+     "hyp.2.ev.0#3",
+     "hyp.2.ev.1#1",
+     "hyp.2.ev.1#2"
+    ],
+    "source": "diagnosis.hypotheses[2]"
+   }
+  ],
+  "checks": [
+   {
+    "text_ru": "Сверьте с этим клиентом акты и оплаты. Уточните сроки оплаты по неоплаченным счетам.",
+    "hypothesis_code": "h_cash_gap_receivables_delay",
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Составьте список неоплаченных счетов по клиентам. Проверьте условия отсрочки в договорах.",
+    "hypothesis_code": "h_cash_gap_inflow_lag",
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Проверьте график крупных платежей на ближайшие месяцы. Решите, какие из них можно перенести.",
+    "hypothesis_code": "h_cash_gap_large_payments",
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Составьте список ожидаемых поступлений и платежей на ближайший месяц.",
+    "hypothesis_code": null,
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Проверьте, какие платежи можно перенести без штрафов.",
+    "hypothesis_code": null,
+    "fact_ids": []
+   }
+  ],
+  "charts": [
+   {
+    "id": "headline",
+    "kind": "bar",
+    "title_ru": "Остаток денег: было и стало",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Сентябрь 2025",
+      "value": 22005044.27,
+      "fact_id": "a.base_value"
+     },
+     {
+      "label_ru": "Сентябрь 2026",
+      "value": -3043183.24,
+      "fact_id": "a.value"
+     }
+    ]
+   },
+   {
+    "id": "decomposition",
+    "kind": "bar",
+    "title_ru": "Отклонение движения денег от ожидаемого",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Поступления денег",
+      "value": -18966573.78,
+      "fact_id": "dec.inflow.abs"
+     },
+     {
+      "label_ru": "Обычные выплаты",
+      "value": -956641.63,
+      "fact_id": "dec.outflow.abs"
+     },
+     {
+      "label_ru": "Крупные и разовые платежи",
+      "value": -11000000.0,
+      "fact_id": "dec.large_payments.abs"
+     }
+    ]
+   },
+   {
+    "id": "hot_spots_customer",
+    "kind": "bar_horizontal",
+    "title_ru": "Где изменение: клиенты — недополученная оплата",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "ТОО «Альфа Ритейл Групп»",
+      "value": -16780150.59,
+      "fact_id": "hs.0.abs"
+     },
+     {
+      "label_ru": "ТОО «Логистик Про»",
+      "value": -1891394.75,
+      "fact_id": "hs.1.abs"
+     },
+     {
+      "label_ru": "ТОО «Строй-Инвест»",
+      "value": -933120.0,
+      "fact_id": "hs.2.abs"
+     }
+    ]
+   },
+   {
+    "id": "hot_spots_category",
+    "kind": "bar_horizontal",
+    "title_ru": "Где изменение: статьи — выплаты",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Дивиденды собственнику",
+      "value": 11000000.0,
+      "fact_id": "hs.3.abs"
+     },
+     {
+      "label_ru": "Зарплата",
+      "value": 7512491.76,
+      "fact_id": "hs.4.abs"
+     },
+     {
+      "label_ru": "Подрядчики",
+      "value": 1081632.55,
+      "fact_id": "hs.5.abs"
+     }
+    ]
+   },
+   {
+    "id": "hot_spots_counterparty",
+    "kind": "bar_horizontal",
+    "title_ru": "Где изменение: контрагенты — поступления",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "ТОО «Альфа Ритейл Групп»",
+      "value": -13980320.0,
+      "fact_id": "hs.6.abs"
+     },
+     {
+      "label_ru": "ТОО «Логистик Про»",
+      "value": -5532904.0,
+      "fact_id": "hs.7.abs"
+     },
+     {
+      "label_ru": "ИП «Студия красоты Айым»",
+      "value": -3878031.0,
+      "fact_id": "hs.8.abs"
+     }
+    ]
+   }
+  ],
+  "glossary": [
+   "Поступления — деньги, которые пришли от клиентов и из других источников.",
+   "Обычные выплаты — регулярные платежи, приведённые к объёму продаж.",
+   "Крупные и разовые платежи — оборудование, кредиты, выплаты собственнику, необычно большие счета."
+  ],
+  "disclaimer_ru": "Отчёт показывает, где и насколько изменился показатель. Возможные причины — это гипотезы, а не установленный факт: система не утверждает, почему так произошло. Решение принимайте после проверки.",
+  "profile_card": null,
+  "created_at": "2026-11-23T00:00:00Z",
+  "trace": [
+   {
+    "fact_id": "headline.change_abs",
+    "source": "diagnosis.headline.change_abs",
+    "value": -25048227.51,
+    "kind": "money",
+    "displays": [
+     "25,0 млн ₸",
+     "−25 048 228 ₸"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "key.change_abs"
+    ]
+   },
+   {
+    "fact_id": "headline.change_pct",
+    "source": "diagnosis.headline.change_pct",
+    "value": -113.83,
+    "kind": "pct",
+    "displays": [
+     "−113,8 %"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "key.change_pct"
+    ]
+   },
+   {
+    "fact_id": "period.year",
+    "source": "diagnosis.period",
+    "value": 2026.0,
+    "kind": "year",
+    "displays": [
+     "2026"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "status.1",
+     "key.value"
+    ]
+   },
+   {
+    "fact_id": "baseline.year",
+    "source": "diagnosis.baseline_period",
+    "value": 2025.0,
+    "kind": "year",
+    "displays": [
+     "2025"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "status.1",
+     "key.baseline_value"
+    ]
+   },
+   {
+    "fact_id": "dec.target",
+    "source": "diagnosis.decomposition_target",
+    "value": -30923215.4,
+    "kind": "money",
+    "displays": [
+     "30,9 млн ₸",
+     "30 923 215 ₸",
+     "−30 923 215 ₸"
+    ],
+    "used_in": [
+     "conclusion.1",
+     "breakdown.intro",
+     "key.decomposition_target"
+    ]
+   },
+   {
+    "fact_id": "dec.inflow.abs",
+    "source": "diagnosis.decomposition[0].contribution_abs",
+    "value": -18966573.78,
+    "kind": "money",
+    "displays": [
+     "18 966 574 ₸"
+    ],
+    "used_in": [
+     "breakdown.0",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "dec.inflow.pct",
+    "source": "diagnosis.decomposition[0].contribution_pct",
+    "value": 61.33,
+    "kind": "pct",
+    "displays": [
+     "61,3 %"
+    ],
+    "used_in": [
+     "conclusion.1",
+     "breakdown.0"
+    ]
+   },
+   {
+    "fact_id": "dec.outflow.abs",
+    "source": "diagnosis.decomposition[1].contribution_abs",
+    "value": -956641.63,
+    "kind": "money",
+    "displays": [
+     "956 642 ₸"
+    ],
+    "used_in": [
+     "breakdown.1",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "dec.outflow.pct",
+    "source": "diagnosis.decomposition[1].contribution_pct",
+    "value": 3.09,
+    "kind": "pct",
+    "displays": [
+     "3,1 %"
+    ],
+    "used_in": [
+     "breakdown.1"
+    ]
+   },
+   {
+    "fact_id": "dec.large_payments.abs",
+    "source": "diagnosis.decomposition[2].contribution_abs",
+    "value": -11000000.0,
+    "kind": "money",
+    "displays": [
+     "11 000 000 ₸"
+    ],
+    "used_in": [
+     "breakdown.2",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "dec.large_payments.pct",
+    "source": "diagnosis.decomposition[2].contribution_pct",
+    "value": 35.57,
+    "kind": "pct",
+    "displays": [
+     "35,6 %"
+    ],
+    "used_in": [
+     "breakdown.2"
+    ]
+   },
+   {
+    "fact_id": "hs.0.abs",
+    "source": "diagnosis.hot_spots[0].contribution_abs",
+    "value": -16780150.59,
+    "kind": "money",
+    "displays": [
+     "16,8 млн ₸",
+     "16 780 151 ₸"
+    ],
+    "used_in": [
+     "conclusion.2",
+     "hot_spots.customer",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.0.share",
+    "source": "diagnosis.hot_spots[0].share_pct",
+    "value": 90.54,
+    "kind": "pct",
+    "displays": [
+     "90,5 %"
+    ],
+    "used_in": [
+     "conclusion.2",
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.1.abs",
+    "source": "diagnosis.hot_spots[1].contribution_abs",
+    "value": -1891394.75,
+    "kind": "money",
+    "displays": [
+     "1 891 395 ₸"
+    ],
+    "used_in": [
+     "hot_spots.customer",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.1.share",
+    "source": "diagnosis.hot_spots[1].share_pct",
+    "value": 10.21,
+    "kind": "pct",
+    "displays": [
+     "10,2 %"
+    ],
+    "used_in": [
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.2.abs",
+    "source": "diagnosis.hot_spots[2].contribution_abs",
+    "value": -933120.0,
+    "kind": "money",
+    "displays": [
+     "933 120 ₸"
+    ],
+    "used_in": [
+     "hot_spots.customer",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.2.share",
+    "source": "diagnosis.hot_spots[2].share_pct",
+    "value": 5.03,
+    "kind": "pct",
+    "displays": [
+     "5,0 %"
+    ],
+    "used_in": [
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.3.abs",
+    "source": "diagnosis.hot_spots[3].contribution_abs",
+    "value": 11000000.0,
+    "kind": "money",
+    "displays": [
+     "11 000 000 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.3.share",
+    "source": "diagnosis.hot_spots[3].share_pct",
+    "value": 48.73,
+    "kind": "pct",
+    "displays": [
+     "48,7 %"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.4.abs",
+    "source": "diagnosis.hot_spots[4].contribution_abs",
+    "value": 7512491.76,
+    "kind": "money",
+    "displays": [
+     "7 512 492 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.4.share",
+    "source": "diagnosis.hot_spots[4].share_pct",
+    "value": 33.28,
+    "kind": "pct",
+    "displays": [
+     "33,3 %"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.5.abs",
+    "source": "diagnosis.hot_spots[5].contribution_abs",
+    "value": 1081632.55,
+    "kind": "money",
+    "displays": [
+     "1 081 633 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.5.share",
+    "source": "diagnosis.hot_spots[5].share_pct",
+    "value": 4.79,
+    "kind": "pct",
+    "displays": [
+     "4,8 %"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.6.abs",
+    "source": "diagnosis.hot_spots[6].contribution_abs",
+    "value": -13980320.0,
+    "kind": "money",
+    "displays": [
+     "13 980 320 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.7.abs",
+    "source": "diagnosis.hot_spots[7].contribution_abs",
+    "value": -5532904.0,
+    "kind": "money",
+    "displays": [
+     "5 532 904 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.7.share",
+    "source": "diagnosis.hot_spots[7].share_pct",
+    "value": 78.08,
+    "kind": "pct",
+    "displays": [
+     "78,1 %"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.8.abs",
+    "source": "diagnosis.hot_spots[8].contribution_abs",
+    "value": -3878031.0,
+    "kind": "money",
+    "displays": [
+     "3 878 031 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.8.share",
+    "source": "diagnosis.hot_spots[8].share_pct",
+    "value": 54.72,
+    "kind": "pct",
+    "displays": [
+     "54,7 %"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "dq.rows_used",
+    "source": "diagnosis.data_quality.rows_used",
+    "value": 1102.0,
+    "kind": "count",
+    "displays": [
+     "1 102"
+    ],
+    "used_in": [
+     "data.rows"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#1",
+    "source": "diagnosis.hypotheses[0].evidence[0]#1",
+    "value": 6.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#2",
+    "source": "diagnosis.hypotheses[0].evidence[0]#2",
+    "value": 20295360.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#3",
+    "source": "diagnosis.hypotheses[0].evidence[0]#3",
+    "value": 3382560.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#4",
+    "source": "diagnosis.hypotheses[0].evidence[0]#4",
+    "value": 99.3,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#5",
+    "source": "diagnosis.hypotheses[0].evidence[0]#5",
+    "value": 20162711.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.1#1",
+    "source": "diagnosis.hypotheses[0].evidence[1]#1",
+    "value": 16780151.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.1#2",
+    "source": "diagnosis.hypotheses[0].evidence[1]#2",
+    "value": 85.6,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#1",
+    "source": "diagnosis.hypotheses[1].evidence[0]#1",
+    "value": 156153600.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#2",
+    "source": "diagnosis.hypotheses[1].evidence[0]#2",
+    "value": 149067160.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#3",
+    "source": "diagnosis.hypotheses[1].evidence[0]#3",
+    "value": -4.5,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#4",
+    "source": "diagnosis.hypotheses[1].evidence[0]#4",
+    "value": 157785600.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#5",
+    "source": "diagnosis.hypotheses[1].evidence[0]#5",
+    "value": 169789896.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#6",
+    "source": "diagnosis.hypotheses[1].evidence[0]#6",
+    "value": 7.6,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.1#1",
+    "source": "diagnosis.hypotheses[1].evidence[1]#1",
+    "value": 61.3,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.0#1",
+    "source": "diagnosis.hypotheses[2].evidence[0]#1",
+    "value": 12000000.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.0#2",
+    "source": "diagnosis.hypotheses[2].evidence[0]#2",
+    "value": 23000000.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.0#3",
+    "source": "diagnosis.hypotheses[2].evidence[0]#3",
+    "value": 35.6,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.1#1",
+    "source": "diagnosis.hypotheses[2].evidence[1]#1",
+    "value": 23000000.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.1#2",
+    "source": "diagnosis.hypotheses[2].evidence[1]#2",
+    "value": 12000000.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "note.0#1",
+    "source": "diagnosis.data_quality.notes[0]#1",
+    "value": 12.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "data.note.0"
+    ]
+   },
+   {
+    "fact_id": "a.value",
+    "source": "diagnosis.assessment.headline_value",
+    "value": -3043183.24,
+    "kind": "money",
+    "displays": [
+     "−3 043 183 ₸"
+    ],
+    "used_in": [
+     "status.1",
+     "key.value",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "a.base_value",
+    "source": "diagnosis.assessment.headline_baseline_value",
+    "value": 22005044.27,
+    "kind": "money",
+    "displays": [
+     "22 005 044 ₸"
+    ],
+    "used_in": [
+     "status.1",
+     "key.baseline_value",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.0.value",
+    "source": "diagnosis.assessment.hot_spots_detail[0].value",
+    "value": 3382560.0,
+    "kind": "money",
+    "displays": [
+     "3 382 560 ₸"
+    ],
+    "used_in": [
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.0.base",
+    "source": "diagnosis.assessment.hot_spots_detail[0].baseline_value",
+    "value": 20162710.59,
+    "kind": "money",
+    "displays": [
+     "20 162 711 ₸"
+    ],
+    "used_in": [
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.1.value",
+    "source": "diagnosis.assessment.hot_spots_detail[1].value",
+    "value": 4199040.0,
+    "kind": "money",
+    "displays": [
+     "4 199 040 ₸"
+    ],
+    "used_in": [
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.1.base",
+    "source": "diagnosis.assessment.hot_spots_detail[1].baseline_value",
+    "value": 6090434.75,
+    "kind": "money",
+    "displays": [
+     "6 090 435 ₸"
+    ],
+    "used_in": [
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.2.value",
+    "source": "diagnosis.assessment.hot_spots_detail[2].value",
+    "value": 4665600.0,
+    "kind": "money",
+    "displays": [
+     "4 665 600 ₸"
+    ],
+    "used_in": [
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.2.base",
+    "source": "diagnosis.assessment.hot_spots_detail[2].baseline_value",
+    "value": 5598720.0,
+    "kind": "money",
+    "displays": [
+     "5 598 720 ₸"
+    ],
+    "used_in": [
+     "hot_spots.customer"
+    ]
+   },
+   {
+    "fact_id": "hs.3.value",
+    "source": "diagnosis.assessment.hot_spots_detail[3].value",
+    "value": 23000000.0,
+    "kind": "money",
+    "displays": [
+     "23 000 000 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.3.base",
+    "source": "diagnosis.assessment.hot_spots_detail[3].baseline_value",
+    "value": 12000000.0,
+    "kind": "money",
+    "displays": [
+     "12 000 000 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.4.value",
+    "source": "diagnosis.assessment.hot_spots_detail[4].value",
+    "value": 98745261.06,
+    "kind": "money",
+    "displays": [
+     "98 745 261 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.4.base",
+    "source": "diagnosis.assessment.hot_spots_detail[4].baseline_value",
+    "value": 91232769.3,
+    "kind": "money",
+    "displays": [
+     "91 232 769 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.5.value",
+    "source": "diagnosis.assessment.hot_spots_detail[5].value",
+    "value": 8894642.88,
+    "kind": "money",
+    "displays": [
+     "8 894 643 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.5.base",
+    "source": "diagnosis.assessment.hot_spots_detail[5].baseline_value",
+    "value": 7813010.33,
+    "kind": "money",
+    "displays": [
+     "7 813 010 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.6.value",
+    "source": "diagnosis.assessment.hot_spots_detail[6].value",
+    "value": 22675680.0,
+    "kind": "money",
+    "displays": [
+     "22 675 680 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.6.base",
+    "source": "diagnosis.assessment.hot_spots_detail[6].baseline_value",
+    "value": 36656000.0,
+    "kind": "money",
+    "displays": [
+     "36 656 000 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.7.value",
+    "source": "diagnosis.assessment.hot_spots_detail[7].value",
+    "value": 9422456.0,
+    "kind": "money",
+    "displays": [
+     "9 422 456 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.7.base",
+    "source": "diagnosis.assessment.hot_spots_detail[7].baseline_value",
+    "value": 14955360.0,
+    "kind": "money",
+    "displays": [
+     "14 955 360 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.8.value",
+    "source": "diagnosis.assessment.hot_spots_detail[8].value",
+    "value": 6393969.0,
+    "kind": "money",
+    "displays": [
+     "6 393 969 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.8.base",
+    "source": "diagnosis.assessment.hot_spots_detail[8].baseline_value",
+    "value": 10272000.0,
+    "kind": "money",
+    "displays": [
+     "10 272 000 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   }
+  ],
+  "verification": {
+   "ok": true,
+   "numbers_total": 108,
+   "numbers_verified": 108,
+   "unverified": []
+  }
+ }
+]

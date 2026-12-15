@@ -1,0 +1,47 @@
+[
+  {
+    "direction": "in",
+    "category": "Оплата от клиентов",
+    "cost_class": "revenue"
+  },
+  {
+    "direction": "out",
+    "category": "Зарплата",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Налоги и взносы с ФОТ",
+    "cost_class": "tax"
+  },
+  {
+    "direction": "out",
+    "category": "Аренда офиса",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Подписки на сервисы",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Продвижение агентства",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Подрядчики",
+    "cost_class": "cogs"
+  },
+  {
+    "direction": "out",
+    "category": "Налог по упрощённой декларации",
+    "cost_class": "tax"
+  },
+  {
+    "direction": "out",
+    "category": "Дивиденды собственнику",
+    "cost_class": "financing"
+  }
+]

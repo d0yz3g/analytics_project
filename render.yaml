@@ -1,0 +1,31 @@
+# Render Blueprint (Часть Ч14): один бесплатный Web Service из deploy/Dockerfile, база — Neon (вне Render).
+# Создаётся в Render: New → Blueprint → репозиторий. Значения с sync: false Render спросит один раз при создании.
+# Спецификация: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: pulse
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    # Проверка без обращения к базе (index.html): проверки Render идут каждые несколько секунд и не должны
+    # держать Neon проснувшимся. Сервер слушает порт только после миграций, значит база была доступна при старте.
+    # Состояние базы — вручную: GET /api/v1/health.
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL          # строка подключения Neon БЕЗ -pooler (Direct connection), с sslmode=require
+        sync: false
+      - key: JWT_SECRET            # случайные 256 бит (base64, 44 символа) — создаёт Render
+        generateValue: true
+      # GROQ_API_KEY (необязательный) — НЕ здесь: добавляется вручную в Environment, только если ключ есть.
+      # Без переменной тексты строятся шаблонами; значение-заглушку (например, пробел) Ч19 принял бы за ключ.
+      - key: PULSE_ENV
+        value: prod
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: JOB_WORKERS           # 0,1 CPU: загрузки по одной, меньше пик памяти
+        value: "1"
+      - key: MAX_UPLOAD_MB
+        value: "20"

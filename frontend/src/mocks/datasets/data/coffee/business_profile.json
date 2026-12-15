@@ -1,0 +1,37 @@
+{
+ "company_id": "919161e9-5788-554d-a71b-2e1d6483004a",
+ "name": "Кофейня «Утро» [условная]",
+ "industry": "Общепит: кофейня",
+ "currency": "KZT",
+ "answers": {
+  "q01_customer_type": "b2c",
+  "q02_value_drivers": [
+   "quality",
+   "speed"
+  ],
+  "q03_channels": [
+   "offline",
+   "partners"
+  ],
+  "q04_relationship": "repeat",
+  "q05_revenue_model": [
+   "sale"
+  ],
+  "q06_key_resources": [
+   "staff",
+   "equipment"
+  ],
+  "q07_core_activity": "services",
+  "q08_supplier_dependency": "several",
+  "q09_top_costs": [
+   "purchase",
+   "payroll",
+   "rent"
+  ]
+ },
+ "card_text": "Кофейня в жилом квартале: напитки и выпечка для жителей района. Ценность для гостя: качество кофе и скорость обслуживания. Продажи в зале, навынос и через агрегатор доставки. Гости возвращаются регулярно, разовых контрактов нет. Выручка от продажи напитков и еды. Ключевые ресурсы: бариста и кофейное оборудование. Несколько поставщиков (обжарщик, молоко, выпечка, упаковка). Основные расходы: закупки, зарплата, аренда.",
+ "card_source": "user",
+ "version": 1,
+ "updated_at": "2026-11-19T00:00:00+05:00",
+ "is_complete": true
+}

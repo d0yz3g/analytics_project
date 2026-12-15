@@ -1,0 +1,14 @@
+{
+  "diagnosis_id": "11111111-1111-4111-8111-111111111111",
+  "problem_type": "sales_drop",
+  "period": "2026-03",
+  "baseline_kind": "prev_period",
+  "trigger": "auto",
+  "headline": {
+    "metric": "revenue",
+    "change_abs": -420000,
+    "change_pct": -17.5
+  },
+  "decomposition_target": -420000,
+  "created_at": "2026-03-31T10:00:00Z"
+}

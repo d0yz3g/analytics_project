@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/sale_row.schema.json",
+  "title": "SaleRow",
+  "description": "Очищенная строка продаж на выходе импорта. Необязательные поля опускаются, если значения нет. company_id и upload_id добавляет слой БД. Владелец модуля: importer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "date",
+    "product",
+    "quantity",
+    "amount"
+  ],
+  "properties": {
+    "date": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "quantity": {
+      "type": "number",
+      "not": {
+        "const": 0
+      },
+      "description": "Отрицательное значение допустимо (возврат) [допущение]"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Сумма продажи в валюте компании; отрицательная для возврата"
+    },
+    "customer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "unit_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "order_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Номер чека или заказа (v1.1). Нужен для sales_count и avg_check."
+    }
+  }
+}

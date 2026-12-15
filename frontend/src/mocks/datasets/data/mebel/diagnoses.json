@@ -1,0 +1,174 @@
+[
+ {
+  "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+  "problem_type": "cost_growth",
+  "period": "2026-05",
+  "baseline_period": "2026-04",
+  "baseline_kind": "prev_period",
+  "trigger": "manual",
+  "anomaly_id": null,
+  "profile_version": 1,
+  "headline": {
+   "metric": "opex",
+   "change_abs": 2189762.19,
+   "change_pct": 11.06
+  },
+  "decomposition": [
+   {
+    "factor": "category_growth",
+    "contribution_abs": 4066552.51,
+    "contribution_pct": 185.71
+   },
+   {
+    "factor": "revenue",
+    "contribution_abs": -1876790.32,
+    "contribution_pct": -85.71
+   }
+  ],
+  "decomposition_target": 2189762.19,
+  "hot_spots": [
+   {
+    "dimension": "category",
+    "member": "Логистика и доставка",
+    "contribution_abs": 1713104.93,
+    "share_pct": 78.23,
+    "measure": "cost"
+   },
+   {
+    "dimension": "category",
+    "member": "Реклама на маркетплейсе",
+    "contribution_abs": 1083331.37,
+    "share_pct": 49.47,
+    "measure": "cost"
+   },
+   {
+    "dimension": "category",
+    "member": "Таргетированная реклама",
+    "contribution_abs": 442362.1,
+    "share_pct": 20.2,
+    "measure": "cost"
+   },
+   {
+    "dimension": "counterparty",
+    "member": "ТК «Быстрый путь»",
+    "contribution_abs": 1713104.93,
+    "share_pct": 78.23,
+    "measure": "cost"
+   },
+   {
+    "dimension": "counterparty",
+    "member": "Маркетплейс «Kaspi-Маркет» [условный]",
+    "contribution_abs": 538724.81,
+    "share_pct": 24.6,
+    "measure": "cost"
+   },
+   {
+    "dimension": "counterparty",
+    "member": "Рекламный кабинет соцсети",
+    "contribution_abs": 442362.1,
+    "share_pct": 20.2,
+    "measure": "cost"
+   }
+  ],
+  "hypotheses": [
+   {
+    "code": "h_cost_growth_logistics_cost_growth",
+    "text_ru": "Возможно, выросли тарифы на доставку: статья «Логистика и доставка» выросла сильнее продаж.",
+    "evidence": [
+     "Статья «Логистика и доставка»: 3 940 313 → 5 653 418 (+43,5 %)",
+     "Выручка за то же время: -30,6 %; связь статьи с выручкой по истории β = 0,93",
+     "Доля статьи в росте сверх объёма продаж: 60,6 %",
+     "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет low)"
+    ],
+    "confidence": "high"
+   },
+   {
+    "code": "h_cost_growth_supplier_tariff",
+    "text_ru": "Возможно, поднял цены контрагент «ТК «Быстрый путь»»: на него приходится основная часть роста.",
+    "evidence": [
+     "Платежи контрагенту «ТК «Быстрый путь»»: 3 940 313 → 5 653 418",
+     "Доля в росте сверх объёма продаж: 62,0 %",
+     "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет medium)"
+    ],
+    "confidence": "high"
+   },
+   {
+    "code": "h_cost_growth_marketing_cost_growth",
+    "text_ru": "Статья «Реклама на маркетплейсе» выросла сильнее продаж: возможно, реклама подорожала или стала приводить меньше покупателей.",
+    "evidence": [
+     "Статья «Реклама на маркетплейсе»: 1 447 599 → 2 530 930 (+74,8 %)",
+     "Выручка за то же время: -30,6 %; связь статьи с выручкой по истории β = 0,72",
+     "Доля статьи в росте сверх объёма продаж: 30,0 %"
+    ],
+    "confidence": "medium"
+   }
+  ],
+  "data_quality": {
+   "rows_used": 8873,
+   "rows_dropped": 0,
+   "notes": [
+    "Сезонная модель не выбрана (мало истории или без неё разброс меньше): ожидание = база, приведённая к объёму продаж"
+   ]
+  },
+  "assessment": {
+   "status": "confirmed",
+   "severity": "medium",
+   "headline_value": 21989652.59,
+   "headline_baseline_value": 19799890.4,
+   "expected": {
+    "expected": 17923100.08,
+    "sigma": 0.047979,
+    "z": 4.2619,
+    "method": "activity:none",
+    "scale": "log",
+    "dev_abs": 4066552.51,
+    "dev_pct": 22.6889
+   },
+   "profile_dimensions": [
+    "counterparty"
+   ],
+   "hot_spots_detail": [
+    {
+     "dimension": "category",
+     "member": "Логистика и доставка",
+     "value": 5653418.15,
+     "baseline_value": 3940313.22
+    },
+    {
+     "dimension": "category",
+     "member": "Реклама на маркетплейсе",
+     "value": 2530930.04,
+     "baseline_value": 1447598.67
+    },
+    {
+     "dimension": "category",
+     "member": "Таргетированная реклама",
+     "value": 884607.95,
+     "baseline_value": 442245.85
+    },
+    {
+     "dimension": "counterparty",
+     "member": "ТК «Быстрый путь»",
+     "value": 5653418.15,
+     "baseline_value": 3940313.22
+    },
+    {
+     "dimension": "counterparty",
+     "member": "Маркетплейс «Kaspi-Маркет» [условный]",
+     "value": 4600816.16,
+     "baseline_value": 4062091.35
+    },
+    {
+     "dimension": "counterparty",
+     "member": "Рекламный кабинет соцсети",
+     "value": 884607.95,
+     "baseline_value": 442245.85
+    }
+   ]
+  },
+  "summary_ru": null,
+  "llm_used_fallback": null,
+  "llm_numbers_verified": null,
+  "created_at": "2026-11-23T00:00:00Z"
+ }
+]

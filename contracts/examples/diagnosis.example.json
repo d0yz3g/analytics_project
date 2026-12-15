@@ -1,0 +1,88 @@
+{
+  "diagnosis_id": "11111111-1111-4111-8111-111111111111",
+  "problem_type": "sales_drop",
+  "period": "2026-03",
+  "baseline_period": "2026-02",
+  "baseline_kind": "prev_period",
+  "trigger": "manual",
+  "anomaly_id": null,
+  "profile_version": 1,
+  "headline": {
+    "metric": "revenue",
+    "change_abs": -420000,
+    "change_pct": -17.5
+  },
+  "decomposition": [
+    {
+      "factor": "volume",
+      "contribution_abs": -300000,
+      "contribution_pct": 71.43
+    },
+    {
+      "factor": "avg_check",
+      "contribution_abs": -90000,
+      "contribution_pct": 21.43
+    },
+    {
+      "factor": "mix",
+      "contribution_abs": -30000,
+      "contribution_pct": 7.14
+    }
+  ],
+  "decomposition_target": -420000,
+  "hot_spots": [
+    {
+      "dimension": "product",
+      "member": "Торт «Наполеон»",
+      "contribution_abs": -210000,
+      "share_pct": 50.0,
+      "measure": "revenue"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "h_sales_drop_price_increase_before_drop",
+      "text_ru": "Возможно, покупатели отреагировали на повышение цен.",
+      "evidence": [
+        "Средний чек вырос на 9 %",
+        "Количество продаж упало на 14 %"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "data_quality": {
+    "rows_used": 5230,
+    "rows_dropped": 12,
+    "notes": []
+  },
+  "assessment": {
+    "status": "confirmed",
+    "severity": "medium",
+    "headline_value": 2100000,
+    "headline_baseline_value": 2520000,
+    "expected": {
+      "expected": 2480000,
+      "sigma": 0.05,
+      "z": -3.3,
+      "method": "seasonal",
+      "scale": "log",
+      "dev_abs": -380000,
+      "dev_pct": -15.32
+    },
+    "profile_dimensions": [
+      "customer"
+    ],
+    "hot_spots_detail": [
+      {
+        "dimension": "product",
+        "member": "Торт «Наполеон»",
+        "value": 390000,
+        "baseline_value": 600000
+      }
+    ]
+  },
+  "summary_ru": "Выручка снизилась на 17,5 %, главным образом из-за меньшего числа продаж.",
+  "llm_used_fallback": true,
+  "llm_numbers_verified": true,
+  "created_at": "2026-03-31T10:00:00Z"
+}

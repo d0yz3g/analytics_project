@@ -1,0 +1,11 @@
+{
+  "key": "revenue",
+  "period": "2026-03",
+  "value": 2100000,
+  "prev_value": 2520000,
+  "change_abs": -420000,
+  "change_pct": -16.67,
+  "yoy_value": null,
+  "yoy_change_pct": null,
+  "period_complete": true
+}

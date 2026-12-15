@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+rootdir: /home/claude/r2/repo
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 17 items
+
+backend/triz/tests/test_triz.py::test_principles_40 PASSED               [  5%]
+backend/triz/tests/test_triz.py::test_library_valid PASSED               [ 11%]
+backend/triz/tests/test_triz.py::test_library_rejects_bad_items PASSED   [ 17%]
+backend/triz/tests/test_triz.py::test_contracts_copy_matches_bundled SKIPPED [ 23%]
+backend/triz/tests/test_triz.py::test_contract_example_pair_in_library PASSED [ 29%]
+backend/triz/tests/test_triz.py::test_schema_and_r8_on_all_snapshots PASSED [ 35%]
+backend/triz/tests/test_triz.py::test_rules_on_all_snapshots PASSED      [ 41%]
+backend/triz/tests/test_triz.py::test_deterministic PASSED               [ 47%]
+backend/triz/tests/test_triz.py::test_numbers_only_from_snapshot PASSED  [ 52%]
+backend/triz/tests/test_triz.py::test_llm_facts_match_contract PASSED    [ 58%]
+backend/triz/tests/test_triz.py::test_no_contradictions_gives_empty_list PASSED [ 64%]
+backend/triz/tests/test_triz.py::test_axis_without_score_gives_no_hypothesis PASSED [ 70%]
+backend/triz/tests/test_triz.py::test_confidence_rules PASSED            [ 76%]
+backend/triz/tests/test_triz.py::test_limit_and_one_per_weak_axis PASSED [ 82%]
+backend/triz/tests/test_triz.py::test_weak_driver_in_text PASSED         [ 88%]
+backend/triz/tests/test_triz.py::test_fixed_cost_growth_condition PASSED [ 94%]
+backend/triz/tests/test_triz.py::test_condition_pair_only_with_growth_on_data PASSED [100%]
+
+======================== 16 passed, 1 skipped in 2.65s =========================

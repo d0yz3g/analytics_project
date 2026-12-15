@@ -1,0 +1,656 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/diagnosis.schema.json",
+  "title": "Diagnosis",
+  "description": "Результат диагностики: где и насколько ухудшился показатель и какие есть гипотезы причин. Система не утверждает причину. Названия в member реальные (внутренний контракт), псевдонимы подставляет только слой llm. v1.1: assessment, hot_spots.measure, фактор tax; v1.2: decomposition_target, assessment.expected.scale; v1.2.4: описание hot_spots_detail. Владелец модуля: diagnosis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "diagnosis_id",
+    "problem_type",
+    "period",
+    "baseline_period",
+    "baseline_kind",
+    "trigger",
+    "anomaly_id",
+    "profile_version",
+    "headline",
+    "decomposition",
+    "decomposition_target",
+    "hot_spots",
+    "hypotheses",
+    "data_quality",
+    "assessment",
+    "summary_ru",
+    "llm_used_fallback",
+    "llm_numbers_verified",
+    "created_at"
+  ],
+  "properties": {
+    "diagnosis_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "problem_type": {
+      "$ref": "common.schema.json#/$defs/problem_type"
+    },
+    "period": {
+      "$ref": "common.schema.json#/$defs/period_ym"
+    },
+    "baseline_period": {
+      "$ref": "common.schema.json#/$defs/period_ym"
+    },
+    "baseline_kind": {
+      "$ref": "common.schema.json#/$defs/baseline_kind"
+    },
+    "trigger": {
+      "enum": [
+        "auto",
+        "manual"
+      ]
+    },
+    "anomaly_id": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "profile_version": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "headline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "change_abs",
+        "change_pct"
+      ],
+      "properties": {
+        "metric": {
+          "$ref": "common.schema.json#/$defs/indicator_key"
+        },
+        "change_abs": {
+          "type": "number"
+        },
+        "change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "decomposition": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "factor",
+          "contribution_abs",
+          "contribution_pct"
+        ],
+        "properties": {
+          "factor": {
+            "enum": [
+              "volume",
+              "avg_check",
+              "mix",
+              "revenue",
+              "cogs",
+              "opex",
+              "tax",
+              "inflow",
+              "outflow",
+              "large_payments",
+              "category_growth"
+            ]
+          },
+          "contribution_abs": {
+            "type": "number"
+          },
+          "contribution_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "decomposition_target": {
+      "type": "number",
+      "description": "Сумма, к которой сводится decomposition (v1.2, R4): headline.change_abs для sales_drop, profit_drop и cost_growth; отклонение чистого потока окна от ожидаемого для cash_gap"
+    },
+    "hot_spots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension",
+          "member",
+          "contribution_abs",
+          "share_pct",
+          "measure"
+        ],
+        "properties": {
+          "dimension": {
+            "$ref": "common.schema.json#/$defs/hot_spot_dimension"
+          },
+          "member": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "contribution_abs": {
+            "type": "number"
+          },
+          "share_pct": {
+            "type": "number"
+          },
+          "measure": {
+            "$ref": "common.schema.json#/$defs/hot_spot_measure",
+            "description": "Что означает contribution_abs в этом разрезе (v1.1): revenue — изменение выручки; gross_profit — валовой прибыли; cost — выплат или расходов; inflow — поступлений; unpaid — недополученной оплаты (отрицательная сумма = недоплата)."
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "text_ru",
+          "evidence",
+          "confidence"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^h_(sales_drop|profit_drop|cash_gap|cost_growth)_[a-z0-9_]{1,60}$"
+          },
+          "text_ru": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/$defs/confidence3"
+          }
+        }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rows_used",
+        "rows_dropped",
+        "notes"
+      ],
+      "properties": {
+        "rows_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rows_dropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "summary_ru": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "llm_used_fallback": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "llm_numbers_verified": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "assessment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/assessment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Оценка значимости ухудшения (v1.1). null: оценка не строилась."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "problem_type": {
+            "const": "sales_drop"
+          }
+        },
+        "required": [
+          "problem_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decomposition": {
+            "items": {
+              "properties": {
+                "factor": {
+                  "enum": [
+                    "volume",
+                    "avg_check",
+                    "mix"
+                  ]
+                }
+              }
+            }
+          },
+          "hot_spots": {
+            "items": {
+              "properties": {
+                "measure": {
+                  "enum": [
+                    "revenue"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "problem_type": {
+            "const": "profit_drop"
+          }
+        },
+        "required": [
+          "problem_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decomposition": {
+            "items": {
+              "properties": {
+                "factor": {
+                  "enum": [
+                    "revenue",
+                    "cogs",
+                    "opex",
+                    "tax"
+                  ]
+                }
+              }
+            }
+          },
+          "hot_spots": {
+            "items": {
+              "properties": {
+                "measure": {
+                  "enum": [
+                    "gross_profit",
+                    "cost"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "problem_type": {
+            "const": "cash_gap"
+          }
+        },
+        "required": [
+          "problem_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decomposition": {
+            "items": {
+              "properties": {
+                "factor": {
+                  "enum": [
+                    "inflow",
+                    "outflow",
+                    "large_payments"
+                  ]
+                }
+              }
+            }
+          },
+          "hot_spots": {
+            "items": {
+              "properties": {
+                "measure": {
+                  "enum": [
+                    "inflow",
+                    "cost",
+                    "unpaid"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "problem_type": {
+            "const": "cost_growth"
+          }
+        },
+        "required": [
+          "problem_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decomposition": {
+            "items": {
+              "properties": {
+                "factor": {
+                  "enum": [
+                    "category_growth",
+                    "revenue"
+                  ]
+                }
+              }
+            }
+          },
+          "hot_spots": {
+            "items": {
+              "properties": {
+                "measure": {
+                  "enum": [
+                    "cost"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "summary_ru": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "summary_ru"
+        ]
+      },
+      "then": {
+        "properties": {
+          "llm_used_fallback": {
+            "type": "null"
+          },
+          "llm_numbers_verified": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "llm_used_fallback": {
+            "type": "boolean"
+          },
+          "llm_numbers_verified": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "severity",
+        "headline_value",
+        "headline_baseline_value",
+        "expected",
+        "profile_dimensions",
+        "hot_spots_detail"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "common.schema.json#/$defs/assessment_status"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/severity3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "headline_value": {
+          "type": "number"
+        },
+        "headline_baseline_value": {
+          "type": "number"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expected"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile_dimensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/hot_spot_dimension"
+          },
+          "description": "Разрезы, добавленные профилем (анкетой)"
+        },
+        "hot_spots_detail": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dimension",
+              "member",
+              "value",
+              "baseline_value"
+            ],
+            "properties": {
+              "dimension": {
+                "$ref": "common.schema.json#/$defs/hot_spot_dimension"
+              },
+              "member": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "value": {
+                "type": "number",
+                "description": "В периоде (окне); для unpaid — фактическая оплата"
+              },
+              "baseline_value": {
+                "type": "number",
+                "description": "В базе; для unpaid — ожидаемая оплата"
+              }
+            }
+          },
+          "description": "Значения участника, из которых получен contribution_abs (v1.2.4): contribution_abs = value − baseline_value. Смысл по hot_spots[].measure того же участника: revenue — выручка в периоде и в базе; gross_profit — валовая прибыль в периоде и в базе; cost — выплаты или расходы в периоде и в базе; inflow — поступления от контрагента в периоде и в базе; unpaid — value: фактическая оплата клиента, baseline_value: ожидаемая оплата (продажи клиенту × его обычная доля оплаты). Для cash_gap с окном 12 месяцев (same_period_last_year) это суммы за окно и за такое же окно годом раньше."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "confirmed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "$ref": "common.schema.json#/$defs/severity3"
+              },
+              "expected": {
+                "$ref": "#/$defs/expected"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected",
+        "sigma",
+        "z",
+        "method",
+        "scale",
+        "dev_abs",
+        "dev_pct"
+      ],
+      "properties": {
+        "expected": {
+          "type": "number"
+        },
+        "sigma": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "z": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "type": "string",
+          "pattern": "^(activity:)?(none|seasonal|drift)$"
+        },
+        "scale": {
+          "$ref": "common.schema.json#/$defs/expected_scale",
+          "description": "Шкала модели (v1.2): log — sigma и z в логарифмах (положительные ряды), diff — в единицах показателя (прибыль, поток)"
+        },
+        "dev_abs": {
+          "type": "number"
+        },
+        "dev_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

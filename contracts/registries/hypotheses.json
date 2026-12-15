@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "description_ru": "Библиотека гипотез диагностики (модуль backend/diagnosis). Гипотеза: возможная причина с доводами из данных, не утверждение. code — полный код гипотезы в контракте Diagnosis. profile_codes: коды boost_hypothesis из impact_rules.json Части Ч5, которые поднимают уверенность. Тексты title_ru, text_ru, check_ru ведёт Ч8, отчёт Ч9 берёт их отсюда. В текстах нет цифр; единственная подстановка {member} — только в text_ru. Diagnosis.hypotheses[].text_ru = text_ru после подстановки {member}. check_ru — шаги проверки одной строкой.",
+  "hypotheses": [
+    {
+      "code": "h_sales_drop_seasonality",
+      "problem_type": "sales_drop",
+      "title_ru": "Обычный спад для этого времени",
+      "text_ru": "Падение похоже на обычное для этого времени: по истории продаж такое изменение ожидалось.",
+      "profile_codes": [],
+      "check_ru": "Сравните этот месяц с тем же месяцем прошлого года. Вспомните, что обычно происходит в этот сезон: отпуска, праздники, погода."
+    },
+    {
+      "code": "h_sales_drop_channel_drop",
+      "problem_type": "sales_drop",
+      "title_ru": "Просел один канал продаж",
+      "text_ru": "Возможно, причина в канале «{member}»: на него приходится основная часть падения.",
+      "profile_codes": [
+        "partner_orders_drop",
+        "marketplace_rules_change",
+        "site_traffic_drop",
+        "ad_reach_decline",
+        "footfall_drop",
+        "sales_staff_change"
+      ],
+      "check_ru": "Проверьте, не менялись ли условия этого канала: комиссия, правила, выдача, договор с партнёром. Посмотрите, были ли в этом канале сбои: недоступность, долгая доставка, жалобы."
+    },
+    {
+      "code": "h_sales_drop_demand_volume",
+      "problem_type": "sales_drop",
+      "title_ru": "Продано меньше единиц",
+      "text_ru": "Возможно, снизился спрос: выручка упала в основном потому, что продано меньше единиц.",
+      "profile_codes": [
+        "footfall_drop",
+        "site_traffic_drop",
+        "customer_churn",
+        "brand_or_tech_issue",
+        "delivery_delays",
+        "equipment_downtime",
+        "order_pipeline_gap",
+        "staff_shortage"
+      ],
+      "check_ru": "Сравните поток покупателей или обращений в этом месяце и в месяце сравнения. Проверьте, не уменьшилась ли реклама и не появился ли рядом конкурент."
+    },
+    {
+      "code": "h_sales_drop_price_increase_before_drop",
+      "problem_type": "sales_drop",
+      "title_ru": "Спрос упал после повышения цен",
+      "text_ru": "Возможно, покупатели отреагировали на повышение цен.",
+      "profile_codes": [
+        "price_increase_before_drop"
+      ],
+      "check_ru": "Посмотрите, когда и на какие товары менялись цены. Сравните свои цены с ценами конкурентов."
+    },
+    {
+      "code": "h_sales_drop_price_cut",
+      "problem_type": "sales_drop",
+      "title_ru": "Цены снизились",
+      "text_ru": "Цены за единицу снизились; возможно, это скидки или давление конкурентов.",
+      "profile_codes": [
+        "competitor_price_pressure",
+        "marketplace_price_competition"
+      ],
+      "check_ru": "Проверьте, какие скидки и акции действовали в этом месяце. Сравните цены с конкурентами."
+    },
+    {
+      "code": "h_sales_drop_premium_shift",
+      "problem_type": "sales_drop",
+      "title_ru": "Покупают более дешёвые товары",
+      "text_ru": "Возможно, покупатели перешли с дорогих товаров на дешёвые: выручка упала в основном из-за того, что изменился набор покупок.",
+      "profile_codes": [
+        "competitor_price_pressure",
+        "marketplace_price_competition",
+        "brand_weakening",
+        "quality_decline"
+      ],
+      "check_ru": "Проверьте, были ли дорогие товары в наличии весь месяц. Сравните цены на дорогие позиции с конкурентами."
+    },
+    {
+      "code": "h_sales_drop_product_drop",
+      "problem_type": "sales_drop",
+      "title_ru": "Просел конкретный товар",
+      "text_ru": "Возможно, проблема в товаре «{member}»: на него приходится большая часть падения.",
+      "profile_codes": [
+        "quality_decline",
+        "stock_shortage",
+        "supplier_disruption",
+        "equipment_downtime"
+      ],
+      "check_ru": "Проверьте наличие этого товара на складе и на витрине. Посмотрите отзывы и жалобы на него, сравните его цену с конкурентами."
+    },
+    {
+      "code": "h_sales_drop_product_absent",
+      "problem_type": "sales_drop",
+      "title_ru": "Товар пропал из продаж",
+      "text_ru": "Товар «{member}» продавался все последние месяцы, а в этом периоде продаж нет; возможно, его не было в наличии.",
+      "profile_codes": [
+        "stock_shortage",
+        "supplier_disruption"
+      ],
+      "check_ru": "Проверьте остатки и поставки этого товара. Уточните у поставщика сроки следующей поставки."
+    },
+    {
+      "code": "h_sales_drop_key_customer_loss",
+      "problem_type": "sales_drop",
+      "title_ru": "Перестал покупать крупный клиент",
+      "text_ru": "Возможно, перестал покупать крупный клиент «{member}».",
+      "profile_codes": [
+        "key_customer_loss",
+        "contract_not_renewed",
+        "order_pipeline_gap"
+      ],
+      "check_ru": "Свяжитесь с этим клиентом и уточните планы закупок. Проверьте срок действия договора с ним."
+    },
+    {
+      "code": "h_sales_drop_customer_churn",
+      "problem_type": "sales_drop",
+      "title_ru": "Уходят постоянные клиенты",
+      "text_ru": "Возможно, часть постоянных клиентов перестала покупать.",
+      "profile_codes": [
+        "customer_churn",
+        "service_decline"
+      ],
+      "check_ru": "Посмотрите отзывы и жалобы за последние месяцы. Свяжитесь с несколькими ушедшими клиентами и спросите о причинах."
+    },
+    {
+      "code": "h_sales_drop_low_new_customer_flow",
+      "problem_type": "sales_drop",
+      "title_ru": "Меньше новых клиентов",
+      "text_ru": "Возможно, уменьшился приток новых клиентов.",
+      "profile_codes": [
+        "low_new_customer_flow",
+        "ad_reach_decline"
+      ],
+      "check_ru": "Проверьте, не уменьшились ли рекламный бюджет и охват. Сравните источники новых клиентов с прошлыми месяцами."
+    },
+    {
+      "code": "h_profit_drop_seasonality",
+      "problem_type": "profit_drop",
+      "title_ru": "Обычное для этого времени снижение прибыли",
+      "text_ru": "Снижение прибыли похоже на обычное для этого времени: по истории такое изменение ожидалось.",
+      "profile_codes": [],
+      "check_ru": "Сравните прибыль с тем же месяцем прошлого года."
+    },
+    {
+      "code": "h_profit_drop_purchase_price_growth",
+      "problem_type": "profit_drop",
+      "title_ru": "Подорожала себестоимость",
+      "text_ru": "Возможно, выросли закупочные цены: товар стал обходиться дороже, а цены продажи не поднялись настолько же.",
+      "profile_codes": [
+        "purchase_price_growth"
+      ],
+      "check_ru": "Сравните закупочные цены в последних счетах с прошлыми. Решите, можно ли поднять цену продажи или найти другого поставщика."
+    },
+    {
+      "code": "h_profit_drop_supplier_price",
+      "problem_type": "profit_drop",
+      "title_ru": "Поставщик поднял цены",
+      "text_ru": "Возможно, поднял цены поставщик «{member}»: на него приходится основная часть роста закупок.",
+      "profile_codes": [
+        "purchase_price_growth",
+        "supplier_disruption"
+      ],
+      "check_ru": "Запросите у этого поставщика действующий прайс и сравните с прошлым. Запросите цены у других поставщиков."
+    },
+    {
+      "code": "h_profit_drop_revenue_decline",
+      "problem_type": "profit_drop",
+      "title_ru": "Снизилась выручка",
+      "text_ru": "Прибыль снизилась в основном из-за выручки.",
+      "profile_codes": [],
+      "check_ru": "Запустите диагностику «Упали продажи» за этот же период."
+    },
+    {
+      "code": "h_profit_drop_opex_growth",
+      "problem_type": "profit_drop",
+      "title_ru": "Выросли операционные расходы",
+      "text_ru": "Прибыль снизилась в основном из-за роста операционных расходов.",
+      "profile_codes": [
+        "staff_shortage",
+        "marketing_inefficiency"
+      ],
+      "check_ru": "Запустите диагностику «Растут расходы» за этот же период."
+    },
+    {
+      "code": "h_profit_drop_price_cut",
+      "problem_type": "profit_drop",
+      "title_ru": "Снизились цены продажи",
+      "text_ru": "Возможно, снизились цены продажи (скидки): за те же товары выручка стала меньше.",
+      "profile_codes": [],
+      "check_ru": "Проверьте, какие скидки и акции действовали в этом месяце."
+    },
+    {
+      "code": "h_profit_drop_tax_growth",
+      "problem_type": "profit_drop",
+      "title_ru": "Выросли налоги",
+      "text_ru": "Заметная часть снижения прибыли приходится на налоги.",
+      "profile_codes": [],
+      "check_ru": "Проверьте начисления налогов за период с бухгалтером."
+    },
+    {
+      "code": "h_cash_gap_seasonality",
+      "problem_type": "cash_gap",
+      "title_ru": "Обычное движение денег",
+      "text_ru": "Изменение денег похоже на обычное для такого объёма продаж и сезона.",
+      "profile_codes": [],
+      "check_ru": "Сравните движение денег с тем же периодом прошлого года."
+    },
+    {
+      "code": "h_cash_gap_receivables_delay",
+      "problem_type": "cash_gap",
+      "title_ru": "Клиент задерживает оплату",
+      "text_ru": "Возможно, клиент «{member}» задерживает оплату: продажи ему есть, а денег от него поступило меньше обычного.",
+      "profile_codes": [
+        "receivables_delay"
+      ],
+      "check_ru": "Сверьте с этим клиентом акты и оплаты. Уточните сроки оплаты по неоплаченным счетам."
+    },
+    {
+      "code": "h_cash_gap_inflow_lag",
+      "problem_type": "cash_gap",
+      "title_ru": "Оплаты отстают от продаж",
+      "text_ru": "Деньги поступают хуже, чем идут продажи: возможно, растёт долг клиентов перед вами.",
+      "profile_codes": [
+        "receivables_delay",
+        "working_capital_shortage"
+      ],
+      "check_ru": "Составьте список неоплаченных счетов по клиентам. Проверьте условия отсрочки в договорах."
+    },
+    {
+      "code": "h_cash_gap_sales_decline",
+      "problem_type": "cash_gap",
+      "title_ru": "Снизились продажи",
+      "text_ru": "Денег меньше в основном потому, что снизились продажи.",
+      "profile_codes": [],
+      "check_ru": "Запустите диагностику «Упали продажи» за этот же период."
+    },
+    {
+      "code": "h_cash_gap_large_payments",
+      "problem_type": "cash_gap",
+      "title_ru": "Крупные или разовые платежи",
+      "text_ru": "Заметную часть денег забрали крупные или разовые платежи: оборудование, кредит, выплаты собственнику, необычно большие счета.",
+      "profile_codes": [],
+      "check_ru": "Проверьте график крупных платежей на ближайшие месяцы. Решите, какие из них можно перенести."
+    },
+    {
+      "code": "h_cash_gap_outflow_growth",
+      "problem_type": "cash_gap",
+      "title_ru": "Выплаты растут быстрее продаж",
+      "text_ru": "Обычные выплаты растут быстрее продаж.",
+      "profile_codes": [
+        "working_capital_shortage"
+      ],
+      "check_ru": "Запустите диагностику «Растут расходы» за этот же период."
+    },
+    {
+      "code": "h_cash_gap_supplier_prepayment",
+      "problem_type": "cash_gap",
+      "title_ru": "Деньги ушли в закупки",
+      "text_ru": "Возможно, деньги ушли в закупки впрок или в предоплату поставщикам: оплачено закупок больше, чем обычно для такого объёма продаж.",
+      "profile_codes": [
+        "supplier_prepayment_cash_gap",
+        "working_capital_shortage"
+      ],
+      "check_ru": "Проверьте остатки на складе. Проверьте, какие предоплаты поставщикам ещё не закрыты поставкой."
+    },
+    {
+      "code": "h_cost_growth_seasonality",
+      "problem_type": "cost_growth",
+      "title_ru": "Обычный рост расходов",
+      "text_ru": "Рост расходов соответствует изменению продаж и обычной динамике по истории.",
+      "profile_codes": [],
+      "check_ru": "Сравните расходы с тем же месяцем прошлого года."
+    },
+    {
+      "code": "h_cost_growth_logistics_cost_growth",
+      "problem_type": "cost_growth",
+      "title_ru": "Подорожала доставка",
+      "text_ru": "Возможно, выросли тарифы на доставку: статья «{member}» выросла сильнее продаж.",
+      "profile_codes": [
+        "logistics_cost_growth"
+      ],
+      "check_ru": "Сравните тарифы перевозчика в последних счетах с прошлыми. Запросите цены у других перевозчиков."
+    },
+    {
+      "code": "h_cost_growth_payroll_growth",
+      "problem_type": "cost_growth",
+      "title_ru": "Выросли расходы на персонал",
+      "text_ru": "Статья «{member}» выросла сильнее продаж: возможны повышение ставок, премии или новые сотрудники.",
+      "profile_codes": [
+        "payroll_growth"
+      ],
+      "check_ru": "Проверьте штатное расписание и начисленные премии."
+    },
+    {
+      "code": "h_cost_growth_rent_increase",
+      "problem_type": "cost_growth",
+      "title_ru": "Выросла аренда",
+      "text_ru": "Статья «{member}» выросла: возможно, арендодатель поднял ставку или добавилось помещение.",
+      "profile_codes": [
+        "rent_increase"
+      ],
+      "check_ru": "Проверьте договор аренды и последние счета арендодателя."
+    },
+    {
+      "code": "h_cost_growth_marketing_cost_growth",
+      "problem_type": "cost_growth",
+      "title_ru": "Реклама подорожала или стала работать хуже",
+      "text_ru": "Статья «{member}» выросла сильнее продаж: возможно, реклама подорожала или стала приводить меньше покупателей.",
+      "profile_codes": [
+        "marketing_inefficiency"
+      ],
+      "check_ru": "Сравните, сколько стоило привлечь одного покупателя раньше и сейчас. Найдите кампании, которые не приводят продаж."
+    },
+    {
+      "code": "h_cost_growth_purchase_price_growth",
+      "problem_type": "cost_growth",
+      "title_ru": "Подорожали закупки",
+      "text_ru": "Статья «{member}» выросла сильнее продаж: возможно, выросли закупочные цены.",
+      "profile_codes": [
+        "purchase_price_growth"
+      ],
+      "check_ru": "Сравните закупочные цены в последних счетах с прошлыми."
+    },
+    {
+      "code": "h_cost_growth_tax_burden_change",
+      "problem_type": "cost_growth",
+      "title_ru": "Выросли налоги и сборы",
+      "text_ru": "Статья «{member}» выросла: возможно, изменилась налоговая нагрузка.",
+      "profile_codes": [
+        "tax_burden_change"
+      ],
+      "check_ru": "Проверьте начисления с бухгалтером."
+    },
+    {
+      "code": "h_cost_growth_category_spike",
+      "problem_type": "cost_growth",
+      "title_ru": "Резкий рост статьи",
+      "text_ru": "Статья «{member}» выросла сильнее, чем объясняет изменение продаж.",
+      "profile_codes": [],
+      "check_ru": "Откройте счета по этой статье за этот месяц и найдите крупные позиции."
+    },
+    {
+      "code": "h_cost_growth_supplier_tariff",
+      "problem_type": "cost_growth",
+      "title_ru": "Подрядчик поднял цены",
+      "text_ru": "Возможно, поднял цены контрагент «{member}»: на него приходится основная часть роста.",
+      "profile_codes": [
+        "logistics_cost_growth",
+        "purchase_price_growth"
+      ],
+      "check_ru": "Запросите у этого контрагента действующие условия. Сравните с предложениями других подрядчиков."
+    },
+    {
+      "code": "h_cost_growth_new_expense",
+      "problem_type": "cost_growth",
+      "title_ru": "Новая статья расходов",
+      "text_ru": "Появилась новая статья расходов «{member}».",
+      "profile_codes": [],
+      "check_ru": "Проверьте, разовая это выплата или постоянная."
+    },
+    {
+      "code": "h_cost_growth_volume_growth",
+      "problem_type": "cost_growth",
+      "title_ru": "Расходы растут вместе с продажами",
+      "text_ru": "Большая часть роста расходов объясняется ростом продаж: это переменные расходы.",
+      "profile_codes": [],
+      "check_ru": "Проверьте маржу: не растут ли расходы быстрее выручки."
+    }
+  ]
+}

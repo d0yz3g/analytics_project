@@ -1,0 +1,196 @@
+{
+  "version": "1.0",
+  "owner": "wheel",
+  "description_ru": "Коды драйверов колеса баланса (WheelSnapshot.axes[].drivers[].code). Формат кода: d_<ось>_<показатель>; d_<ось>_profile — признак из анкеты. template_ru — шаблон text_ru: {value} — значение показателя, {answer} — подписи ответов.",
+  "items": [
+    {
+      "code": "d_customer_segments_top_customer_share",
+      "block": "customer_segments",
+      "kind": "data",
+      "metric": "top_customer_share",
+      "template_ru": "Крупнейший клиент дал {value} % выручки (в среднем за 3 месяца)"
+    },
+    {
+      "code": "d_customer_segments_top3_customer_share",
+      "block": "customer_segments",
+      "kind": "data",
+      "metric": "top3_customer_share",
+      "template_ru": "Три крупнейших клиента дали {value} % выручки (в среднем за 3 месяца)"
+    },
+    {
+      "code": "d_customer_segments_profile",
+      "block": "customer_segments",
+      "kind": "profile",
+      "metric": null,
+      "template_ru": "По анкете клиенты: {answer}"
+    },
+    {
+      "code": "d_value_propositions_avg_check_yoy",
+      "block": "value_propositions",
+      "kind": "data",
+      "metric": "avg_check_yoy",
+      "template_ru": "Средний чек изменился на {value} % к тому же месяцу прошлого года"
+    },
+    {
+      "code": "d_value_propositions_top_product_share",
+      "block": "value_propositions",
+      "kind": "data",
+      "metric": "top_product_share",
+      "template_ru": "Главный товар дал {value} % выручки (в среднем за 3 месяца)"
+    },
+    {
+      "code": "d_value_propositions_profile",
+      "block": "value_propositions",
+      "kind": "profile",
+      "metric": null,
+      "template_ru": "По анкете вас выбирают за: {answer}"
+    },
+    {
+      "code": "d_channels_top_channel_share",
+      "block": "channels",
+      "kind": "data",
+      "metric": "top_channel_share",
+      "template_ru": "Главный канал дал {value} % выручки (в среднем за 3 месяца)"
+    },
+    {
+      "code": "d_channels_channel_shock",
+      "block": "channels",
+      "kind": "data",
+      "metric": "channel_shock",
+      "template_ru": "Самый просевший крупный канал: {value} п. п. относительно динамики всей выручки (к тому же месяцу прошлого года)"
+    },
+    {
+      "code": "d_channels_profile",
+      "block": "channels",
+      "kind": "profile",
+      "metric": null,
+      "template_ru": "По анкете каналы продаж: {answer}"
+    },
+    {
+      "code": "d_customer_relationships_repeat_customer_share",
+      "block": "customer_relationships",
+      "kind": "data",
+      "metric": "repeat_customer_share",
+      "template_ru": "Повторные клиенты составили {value} % активных (в среднем за 3 месяца)"
+    },
+    {
+      "code": "d_customer_relationships_active_customers_12m_yoy",
+      "block": "customer_relationships",
+      "kind": "data",
+      "metric": "active_customers_12m_yoy",
+      "template_ru": "Число клиентов за 12 месяцев изменилось на {value} % к предыдущим 12 месяцам"
+    },
+    {
+      "code": "d_customer_relationships_profile",
+      "block": "customer_relationships",
+      "kind": "profile",
+      "metric": null,
+      "template_ru": "По анкете клиенты покупают: {answer}"
+    },
+    {
+      "code": "d_revenue_streams_revenue_yoy",
+      "block": "revenue_streams",
+      "kind": "data",
+      "metric": "revenue_yoy",
+      "template_ru": "Выручка изменилась на {value} % к тому же месяцу прошлого года"
+    },
+    {
+      "code": "d_revenue_streams_collection_ratio",
+      "block": "revenue_streams",
+      "kind": "data",
+      "metric": "collection_ratio",
+      "template_ru": "Деньгами поступило {value} % выручки по продажам (за 3 месяца)"
+    },
+    {
+      "code": "d_revenue_streams_revenue_volatility",
+      "block": "revenue_streams",
+      "kind": "data",
+      "metric": "revenue_volatility",
+      "template_ru": "Колебания выручки за 12 месяцев: {value} % от среднего"
+    },
+    {
+      "code": "d_revenue_streams_profile",
+      "block": "revenue_streams",
+      "kind": "profile",
+      "metric": null,
+      "template_ru": "По анкете источники дохода: {answer}"
+    },
+    {
+      "code": "d_key_resources_months_of_cash",
+      "block": "key_resources",
+      "kind": "data",
+      "metric": "months_of_cash",
+      "template_ru": "Денег хватит на {value} мес. расходов"
+    },
+    {
+      "code": "d_key_resources_months_of_cash_yoy",
+      "block": "key_resources",
+      "kind": "data",
+      "metric": "months_of_cash_yoy",
+      "template_ru": "Запас денег изменился на {value} мес. к тому же месяцу прошлого года"
+    },
+    {
+      "code": "d_key_resources_profile",
+      "block": "key_resources",
+      "kind": "profile",
+      "metric": null,
+      "template_ru": "По анкете критично для работы: {answer}"
+    },
+    {
+      "code": "d_key_activities_cogs_share_yoy",
+      "block": "key_activities",
+      "kind": "data",
+      "metric": "cogs_share_yoy",
+      "template_ru": "Доля себестоимости в выручке изменилась на {value} п. п. к тому же месяцу прошлого года"
+    },
+    {
+      "code": "d_key_partners_supplier_dependency",
+      "block": "key_partners",
+      "kind": "data",
+      "metric": "supplier_dependency",
+      "template_ru": "Крупнейшему поставщику ушло {value} % выручки (за 3 месяца)"
+    },
+    {
+      "code": "d_key_partners_supplier_payments_vs_revenue",
+      "block": "key_partners",
+      "kind": "data",
+      "metric": "supplier_payments_vs_revenue",
+      "template_ru": "Платежи крупнейшему поставщику обогнали рост выручки на {value} п. п. (6 месяцев к тем же месяцам прошлого года)"
+    },
+    {
+      "code": "d_key_partners_profile",
+      "block": "key_partners",
+      "kind": "profile",
+      "metric": null,
+      "template_ru": "По анкете зависимость от поставщиков: {answer}"
+    },
+    {
+      "code": "d_cost_structure_profit_margin",
+      "block": "cost_structure",
+      "kind": "data",
+      "metric": "profit_margin",
+      "template_ru": "Прибыль составила {value} % выручки (в среднем за 3 месяца)"
+    },
+    {
+      "code": "d_cost_structure_cost_to_revenue_yoy",
+      "block": "cost_structure",
+      "kind": "data",
+      "metric": "cost_to_revenue_yoy",
+      "template_ru": "Расходы к выручке изменились на {value} п. п. к тому же месяцу прошлого года"
+    },
+    {
+      "code": "d_cost_structure_fixed_cost_share",
+      "block": "cost_structure",
+      "kind": "data",
+      "metric": "fixed_cost_share",
+      "template_ru": "Постоянные расходы составили {value} % расходов (в среднем за 3 месяца)"
+    },
+    {
+      "code": "d_cost_structure_profile",
+      "block": "cost_structure",
+      "kind": "profile",
+      "metric": null,
+      "template_ru": "По анкете крупнейшие расходы: {answer}"
+    }
+  ]
+}

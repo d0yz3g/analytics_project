@@ -1,0 +1,15 @@
+{
+  "kind": "sales",
+  "mapping": {
+    "date": "Дата",
+    "product": "Товар",
+    "quantity": "Количество",
+    "amount": "Сумма",
+    "customer": "Покупатель",
+    "channel": "Канал продаж",
+    "unit_cost": "Себестоимость за единицу",
+    "order_id": "Номер заказа"
+  },
+  "header_row": 1,
+  "sheet": "Продажи"
+}

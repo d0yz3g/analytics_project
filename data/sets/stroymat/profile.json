@@ -1,0 +1,37 @@
+{
+  "company_id": "77e03a63-f30b-52c8-9416-5236ab452f22",
+  "name": "ТОО «СтройДом-Сервис» [условное]",
+  "industry": "Торговля: строительные материалы",
+  "currency": "KZT",
+  "answers": {
+    "q01_customer_type": "both",
+    "q02_value_drivers": [
+      "price",
+      "speed"
+    ],
+    "q03_channels": [
+      "offline",
+      "direct"
+    ],
+    "q04_relationship": "repeat",
+    "q05_revenue_model": [
+      "sale"
+    ],
+    "q06_key_resources": [
+      "stock",
+      "capital"
+    ],
+    "q07_core_activity": "trade",
+    "q08_supplier_dependency": "one",
+    "q09_top_costs": [
+      "purchase",
+      "payroll",
+      "logistics"
+    ]
+  },
+  "card_text": "Магазин и склад стройматериалов: продажи частным покупателям в магазине и строительным компаниям через менеджеров с отсрочкой платежа. Ценность: низкая цена и быстрая отгрузка. Клиенты возвращаются повторно. Выручка от продажи товара. Ключевые ресурсы: складской запас и оборотные деньги. Сильная зависимость от одного поставщика цемента и сухих смесей. Основные расходы: закупки, зарплата, логистика.",
+  "card_source": "user",
+  "version": 1,
+  "updated_at": "2026-11-19T00:00:00+05:00",
+  "is_complete": true
+}

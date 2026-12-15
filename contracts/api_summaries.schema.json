@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/api_summaries.schema.json",
+  "title": "Краткие ответы API",
+  "description": "Краткие представления для списков. Владелец модуля: api.",
+  "$defs": {
+    "ProfileVersionSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "card_source",
+        "is_complete",
+        "updated_at"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "card_source": {
+          "enum": [
+            "template",
+            "llm",
+            "user"
+          ]
+        },
+        "is_complete": {
+          "type": "boolean"
+        },
+        "updated_at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        }
+      }
+    },
+    "CardProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "card_text",
+        "card_source"
+      ],
+      "properties": {
+        "card_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "card_source": {
+          "enum": [
+            "template",
+            "llm"
+          ]
+        }
+      }
+    },
+    "DiagnosisSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diagnosis_id",
+        "problem_type",
+        "period",
+        "baseline_kind",
+        "trigger",
+        "headline",
+        "created_at"
+      ],
+      "properties": {
+        "diagnosis_id": {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        "problem_type": {
+          "$ref": "common.schema.json#/$defs/problem_type"
+        },
+        "period": {
+          "$ref": "common.schema.json#/$defs/period_ym"
+        },
+        "baseline_kind": {
+          "$ref": "common.schema.json#/$defs/baseline_kind"
+        },
+        "trigger": {
+          "enum": [
+            "auto",
+            "manual"
+          ]
+        },
+        "headline": {
+          "$ref": "diagnosis.schema.json#/properties/headline"
+        },
+        "decomposition_target": {
+          "type": "number",
+          "description": "Сумма, к которой сводится разложение (v1.2.5), как Diagnosis.decomposition_target. Для cash_gap в списке отчётов показывается она, а не headline (R4)."
+        },
+        "created_at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/assessment_status"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "WheelSnapshotSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "kind",
+        "period",
+        "created_at"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        "kind": {
+          "enum": [
+            "preliminary",
+            "full"
+          ]
+        },
+        "period": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/period_ym"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        }
+      }
+    }
+  }
+}

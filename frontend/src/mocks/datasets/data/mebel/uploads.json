@@ -1,0 +1,689 @@
+[
+ {
+  "upload_id": "cf7ba6cb-27c8-4efe-b5a0-99703285d6c1",
+  "kind": "sales",
+  "filename": "sales_2024_H1.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 992,
+  "rows_loaded": 992,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "order_id",
+    "count": 28,
+    "example_rows": [
+     3,
+     34,
+     44,
+     97,
+     164
+    ],
+    "message_ru": "В столбце «order_id» пустых значений: 28 (3%)."
+   },
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "quantity",
+    "count": 6,
+    "example_rows": [
+     299,
+     362,
+     400,
+     491,
+     535
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «quantity»: 6 строк. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   },
+   {
+    "code": "exact_duplicates",
+    "severity": "warning",
+    "column": null,
+    "count": 1,
+    "example_rows": [
+     922
+    ],
+    "message_ru": "1 строка полностью совпадают с другими строками файла. Они сохранены (одинаковые продажи бывают), но если это двойной ввод, удалите повторы в файле и загрузите его снова."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2024-06",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:22Z",
+  "finished_at": "2026-12-09T08:54:22Z",
+  "summary_ru": "Загружено 992 из 992 строк. Период: 2024-01 — 2024-06. Предупреждений: 3.",
+  "exact_duplicate_rows": 1
+ },
+ {
+  "upload_id": "a94ac39a-33f9-467b-83ad-e9ca958dd898",
+  "kind": "sales",
+  "filename": "sales_2024_H2.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 1003,
+  "rows_loaded": 1003,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "order_id",
+    "count": 22,
+    "example_rows": [
+     3,
+     30,
+     98,
+     152,
+     216
+    ],
+    "message_ru": "В столбце «order_id» пустых значений: 22 (2%)."
+   },
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "quantity",
+    "count": 2,
+    "example_rows": [
+     331,
+     1001
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «quantity»: 2 строки. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   }
+  ],
+  "period_from": "2024-07",
+  "period_to": "2024-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:22Z",
+  "finished_at": "2026-12-09T08:54:22Z",
+  "summary_ru": "Загружено 1003 из 1003 строк. Период: 2024-07 — 2024-12. Предупреждений: 2.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "3d1eb4e7-7a5a-4a7d-a846-7a393009d0c5",
+  "kind": "sales",
+  "filename": "sales_2025_H1.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 1051,
+  "rows_loaded": 1051,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "order_id",
+    "count": 20,
+    "example_rows": [
+     19,
+     50,
+     70,
+     163,
+     167
+    ],
+    "message_ru": "В столбце «order_id» пустых значений: 20 (2%)."
+   },
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "quantity",
+    "count": 4,
+    "example_rows": [
+     383,
+     458,
+     470,
+     997
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «quantity»: 4 строки. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   }
+  ],
+  "period_from": "2025-01",
+  "period_to": "2025-06",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:22Z",
+  "finished_at": "2026-12-09T08:54:22Z",
+  "summary_ru": "Загружено 1051 из 1051 строки. Период: 2025-01 — 2025-06. Предупреждений: 2.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "aa4b282c-4503-4898-a4c4-733716df34f1",
+  "kind": "sales",
+  "filename": "sales_2025_H2.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 1188,
+  "rows_loaded": 1188,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "order_id",
+    "count": 18,
+    "example_rows": [
+     58,
+     346,
+     394,
+     396,
+     440
+    ],
+    "message_ru": "В столбце «order_id» пустых значений: 18 (2%)."
+   },
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "quantity",
+    "count": 11,
+    "example_rows": [
+     52,
+     191,
+     192,
+     377,
+     398
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «quantity»: 11 строк. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   }
+  ],
+  "period_from": "2025-07",
+  "period_to": "2025-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:22Z",
+  "finished_at": "2026-12-09T08:54:22Z",
+  "summary_ru": "Загружено 1188 из 1188 строк. Период: 2025-07 — 2025-12. Предупреждений: 2.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "683ec3c5-6674-46cf-8152-a6ee4b957ce9",
+  "kind": "sales",
+  "filename": "sales_2026_H1.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 1114,
+  "rows_loaded": 1114,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "order_id",
+    "count": 20,
+    "example_rows": [
+     346,
+     404,
+     448,
+     492,
+     513
+    ],
+    "message_ru": "В столбце «order_id» пустых значений: 20 (2%)."
+   },
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "quantity",
+    "count": 7,
+    "example_rows": [
+     322,
+     491,
+     576,
+     704,
+     814
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «quantity»: 7 строк. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   }
+  ],
+  "period_from": "2026-01",
+  "period_to": "2026-06",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:22Z",
+  "finished_at": "2026-12-09T08:54:23Z",
+  "summary_ru": "Загружено 1114 из 1114 строк. Период: 2026-01 — 2026-06. Предупреждений: 2.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "14628a67-f506-4726-92cb-233cccb0614f",
+  "kind": "sales",
+  "filename": "sales_2026_H2.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 815,
+  "rows_loaded": 815,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "order_id",
+    "count": 16,
+    "example_rows": [
+     19,
+     63,
+     195,
+     449,
+     465
+    ],
+    "message_ru": "В столбце «order_id» пустых значений: 16 (2%)."
+   },
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "quantity",
+    "count": 2,
+    "example_rows": [
+     270,
+     737
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «quantity»: 2 строки. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   }
+  ],
+  "period_from": "2026-07",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:23Z",
+  "finished_at": "2026-12-09T08:54:23Z",
+  "summary_ru": "Загружено 815 из 815 строк. Период: 2026-07 — 2026-10. Предупреждений: 2.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "72ee8140-fa5f-4bb4-b702-0db44fcbeabe",
+  "kind": "money",
+  "filename": "money_2024_H1.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 470,
+  "rows_loaded": 470,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 183,
+    "example_rows": [
+     5,
+     6,
+     7,
+     8,
+     13
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 183 (39%)."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2024-06",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:23Z",
+  "finished_at": "2026-12-09T08:54:23Z",
+  "summary_ru": "Загружено 470 из 470 строк. Период: 2024-01 — 2024-06. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "abde4e28-a1f9-4a02-8c60-4c1512feb78f",
+  "kind": "money",
+  "filename": "money_2024_H2.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 465,
+  "rows_loaded": 465,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 181,
+    "example_rows": [
+     3,
+     8,
+     10,
+     11,
+     13
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 181 (39%)."
+   }
+  ],
+  "period_from": "2024-07",
+  "period_to": "2024-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:23Z",
+  "finished_at": "2026-12-09T08:54:23Z",
+  "summary_ru": "Загружено 465 из 465 строк. Период: 2024-07 — 2024-12. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "fc522a45-3b2d-4fdc-bd1d-cfeea7eca5b8",
+  "kind": "money",
+  "filename": "money_2025_H1.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 461,
+  "rows_loaded": 461,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 177,
+    "example_rows": [
+     2,
+     6,
+     7,
+     10,
+     14
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 177 (38%)."
+   }
+  ],
+  "period_from": "2025-01",
+  "period_to": "2025-06",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:23Z",
+  "finished_at": "2026-12-09T08:54:23Z",
+  "summary_ru": "Загружено 461 из 461 строки. Период: 2025-01 — 2025-06. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "91e699a1-66db-4e5a-b4ab-6af52fb88764",
+  "kind": "money",
+  "filename": "money_2025_H2.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 506,
+  "rows_loaded": 506,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 183,
+    "example_rows": [
+     4,
+     10,
+     11,
+     14,
+     18
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 183 (36%)."
+   }
+  ],
+  "period_from": "2025-07",
+  "period_to": "2025-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:23Z",
+  "finished_at": "2026-12-09T08:54:23Z",
+  "summary_ru": "Загружено 506 из 506 строк. Период: 2025-07 — 2025-12. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "dd6c4be5-9a5e-422f-b171-5e780024e9d2",
+  "kind": "money",
+  "filename": "money_2026_H1.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 482,
+  "rows_loaded": 482,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 186,
+    "example_rows": [
+     2,
+     6,
+     10,
+     11,
+     13
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 186 (39%)."
+   }
+  ],
+  "period_from": "2026-01",
+  "period_to": "2026-06",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:23Z",
+  "finished_at": "2026-12-09T08:54:23Z",
+  "summary_ru": "Загружено 482 из 482 строк. Период: 2026-01 — 2026-06. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "aeabe09e-5d19-4a4b-ac83-24a038625c86",
+  "kind": "money",
+  "filename": "money_2026_H2.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 326,
+  "rows_loaded": 326,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 126,
+    "example_rows": [
+     4,
+     9,
+     11,
+     14,
+     16
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 126 (39%)."
+   }
+  ],
+  "period_from": "2026-07",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:23Z",
+  "finished_at": "2026-12-09T08:54:23Z",
+  "summary_ru": "Загружено 326 из 326 строк. Период: 2026-07 — 2026-10. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ }
+]

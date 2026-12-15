@@ -1,0 +1,8 @@
+{
+  "name": "pulse-ch12-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Ч12: фронтенд Ч11 в режиме http против бэкенда — основные экраны в Chrome",
+  "scripts": { "e2e": "node run_frontend_http.mjs ../../../data/sets/agency ./shots" },
+  "dependencies": { "playwright-core": "^1.50.0" }
+}

@@ -1,0 +1,154 @@
+erDiagram
+  app_user ||--o| company : "владеет"
+  company ||--o{ profile_version : "версии профиля"
+  company ||--o{ upload : "загрузки"
+  company ||--o{ category_map : "классы категорий"
+  upload ||--o{ sale_row : "содержит"
+  upload ||--o{ money_row : "содержит"
+  company ||--o{ indicator : "показатели"
+  indicator_registry ||--o{ indicator : "определяет"
+  indicator_registry ||--o{ anomaly : "по показателю"
+  company ||--o{ forecast : "прогнозы"
+  indicator_registry ||--o{ forecast : "по показателю"
+  company ||--o{ anomaly : "отклонения"
+  anomaly |o--o{ diagnosis : "запускает"
+  company ||--o{ diagnosis : "диагностики"
+  profile_version |o--o{ diagnosis : "учтён в"
+  company ||--o{ wheel_snapshot : "снимки колеса"
+  profile_version ||--o{ wheel_snapshot : "основа"
+  wheel_snapshot ||--|{ wheel_axis : "9 осей"
+  wheel_snapshot ||--o{ triz_hypothesis : "порождает"
+  company ||--o{ llm_call_log : "журнал ИИ"
+
+  app_user {
+    uuid user_id PK
+    text email UK
+    text password_hash
+  }
+  company {
+    uuid company_id PK
+    uuid owner_user_id FK
+    text name
+    text industry
+    text currency
+    money opening_balance
+    date opening_balance_date
+  }
+  profile_version {
+    uuid company_id PK
+    int version PK
+    jsonb answers
+    varchar card_text
+    text card_source
+  }
+  upload {
+    uuid upload_id PK
+    uuid company_id FK
+    text kind
+    text status
+    int rows_loaded
+    int rows_dropped
+    jsonb issues
+  }
+  sale_row {
+    bigint row_id PK
+    uuid upload_id FK
+    date sale_date
+    text product
+    numeric quantity
+    money amount
+    text customer
+    text channel
+    money unit_cost
+    varchar order_id
+    bytea row_hash
+  }
+  money_row {
+    bigint row_id PK
+    uuid upload_id FK
+    date money_date
+    money amount
+    text direction
+    text category
+    text counterparty
+    text cost_class
+  }
+  category_map {
+    uuid company_id PK
+    text direction PK
+    text category PK
+    text cost_class
+  }
+  indicator_registry {
+    text key PK
+    text module
+    text unit
+    text better
+  }
+  indicator {
+    uuid company_id PK
+    text key PK
+    char period PK
+    numeric value
+    numeric yoy_change_pct
+  }
+  anomaly {
+    uuid anomaly_id PK
+    uuid company_id FK
+    text indicator_key FK
+    char period
+    text severity
+  }
+  forecast {
+    uuid company_id PK, FK
+    text key PK, FK
+    jsonb body
+    timestamptz computed_at
+  }
+  diagnosis {
+    uuid diagnosis_id PK
+    uuid company_id FK
+    text problem_type
+    char period
+    char baseline_period
+    text baseline_kind
+    text trigger
+    uuid anomaly_id FK
+    int profile_version FK
+    jsonb assessment
+    numeric decomposition_target
+  }
+  wheel_snapshot {
+    uuid snapshot_id PK
+    uuid company_id FK
+    char period "NULL у preliminary"
+    text kind
+    int profile_version FK
+    jsonb assessment
+    numeric decomposition_target
+  }
+  wheel_axis {
+    uuid snapshot_id PK
+    text block PK
+    numeric score
+    text source
+    numeric data_score
+    numeric profile_score
+    jsonb mismatch
+    text none_reason_ru
+  }
+  triz_hypothesis {
+    uuid triz_id PK
+    uuid snapshot_id FK
+    text pair_code
+    text axis_a
+    text axis_b
+    jsonb principles
+  }
+  llm_call_log {
+    uuid call_id PK
+    uuid company_id FK
+    text task
+    bool used_fallback
+    bool numbers_verified
+  }

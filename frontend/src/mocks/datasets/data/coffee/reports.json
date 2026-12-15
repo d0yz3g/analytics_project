@@ -1,0 +1,887 @@
+[
+ {
+  "schema_version": "1.0",
+  "report_id": "d7315cdf-e847-52ee-abee-7cb30c765439",
+  "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+  "problem_type": "sales_drop",
+  "period": "2026-08",
+  "baseline_period": "2026-07",
+  "baseline_kind": "prev_period",
+  "currency": "KZT",
+  "generator": {
+   "mode": "template",
+   "version": "1.1.0",
+   "used_assessment": true
+  },
+  "title_ru": "Снижение продаж: август 2026 (сравнение с июлем 2026)",
+  "summary_ru": "В августе 2026 выручка снизилась на 2,2 млн ₸ (−16,2 %) по сравнению с июлем 2026. Это больше обычных колебаний показателя: ухудшение подтверждено. Главный фактор падения — «объём продаж»: на него приходится 97,0 % падения. Сильнее всего изменение заметно в разрезе «каналы продаж»: «Доставка (агрегатор)» — выручка снизилась на 1,9 млн ₸ (87,1 % изменения в этом разрезе).",
+  "summary_fact_ids": [
+   "period.year",
+   "headline.change_abs",
+   "headline.change_pct",
+   "baseline.year",
+   "dec.volume.pct",
+   "hs.0.abs",
+   "hs.0.share"
+  ],
+  "status": {
+   "code": "confirmed",
+   "label_ru": "Ухудшение подтверждено",
+   "severity": "low"
+  },
+  "key_numbers": [
+   {
+    "id": "baseline_value",
+    "label_ru": "Выручка, июль 2026",
+    "value": 13762639.0,
+    "unit": "money",
+    "display_ru": "13 762 639 ₸",
+    "fact_id": "a.base_value"
+   },
+   {
+    "id": "value",
+    "label_ru": "Выручка, август 2026",
+    "value": 11538773.0,
+    "unit": "money",
+    "display_ru": "11 538 773 ₸",
+    "fact_id": "a.value"
+   },
+   {
+    "id": "change_abs",
+    "label_ru": "Изменение",
+    "value": -2223866.0,
+    "unit": "money",
+    "display_ru": "−2 223 866 ₸",
+    "fact_id": "headline.change_abs"
+   },
+   {
+    "id": "change_pct",
+    "label_ru": "Изменение, %",
+    "value": -16.16,
+    "unit": "pct",
+    "display_ru": "−16,2 %",
+    "fact_id": "headline.change_pct"
+   },
+   {
+    "id": "expected",
+    "label_ru": "Ожидалось (уровень прошлого месяца)",
+    "value": 13762639.0,
+    "unit": "money",
+    "display_ru": "13 762 639 ₸",
+    "fact_id": "a.expected"
+   }
+  ],
+  "sections": [
+   {
+    "id": "conclusion",
+    "kind": "conclusion",
+    "title_ru": "Главный вывод",
+    "paragraphs": [
+     {
+      "id": "conclusion.0",
+      "text_ru": "В августе 2026 выручка снизилась на 2,2 млн ₸ (−16,2 %) по сравнению с июлем 2026.",
+      "fact_ids": [
+       "period.year",
+       "headline.change_abs",
+       "headline.change_pct",
+       "baseline.year"
+      ]
+     },
+     {
+      "id": "conclusion.status",
+      "text_ru": "Это больше обычных колебаний показателя: ухудшение подтверждено.",
+      "fact_ids": []
+     },
+     {
+      "id": "conclusion.1",
+      "text_ru": "Главный фактор падения — «объём продаж»: на него приходится 97,0 % падения.",
+      "fact_ids": [
+       "dec.volume.pct"
+      ]
+     },
+     {
+      "id": "conclusion.2",
+      "text_ru": "Сильнее всего изменение заметно в разрезе «каналы продаж»: «Доставка (агрегатор)» — выручка снизилась на 1,9 млн ₸ (87,1 % изменения в этом разрезе).",
+      "fact_ids": [
+       "hs.0.abs",
+       "hs.0.share"
+      ]
+     },
+     {
+      "id": "conclusion.3",
+      "text_ru": "Первая гипотеза для проверки: просел один канал продаж (уверенность высокая). Остальные гипотезы и шаги проверки — ниже.",
+      "fact_ids": []
+     }
+    ]
+   },
+   {
+    "id": "status",
+    "kind": "status",
+    "title_ru": "Насколько это необычно",
+    "paragraphs": [
+     {
+      "id": "status.0",
+      "text_ru": "Ожидался уровень прошлого месяца — около 13,8 млн ₸, а выручка составила 11,5 млн ₸. Обычный разброс показателя — около ±5,7 %. Это больше обычных колебаний показателя, поэтому ухудшение считается подтверждённым. Серьёзность: низкая.",
+      "fact_ids": [
+       "a.expected",
+       "a.value",
+       "a.sigma_pct"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "breakdown",
+    "kind": "breakdown",
+    "title_ru": "Из чего сложилось изменение",
+    "paragraphs": [
+     {
+      "id": "breakdown.intro",
+      "text_ru": "Из чего сложилось изменение выручки:",
+      "fact_ids": []
+     },
+     {
+      "id": "breakdown.0",
+      "text_ru": "Объём продаж — выручка меньше на 2 156 331 ₸ (97,0 % падения).",
+      "fact_ids": [
+       "dec.volume.abs",
+       "dec.volume.pct"
+      ]
+     },
+     {
+      "id": "breakdown.1",
+      "text_ru": "Цены — без изменений.",
+      "fact_ids": []
+     },
+     {
+      "id": "breakdown.2",
+      "text_ru": "Структура продаж — выручка меньше на 67 535 ₸ (3,0 % падения).",
+      "fact_ids": [
+       "dec.mix.abs",
+       "dec.mix.pct"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hot_spots",
+    "kind": "hot_spots",
+    "title_ru": "Где именно",
+    "paragraphs": [
+     {
+      "id": "hot_spots.channel",
+      "text_ru": "Каналы продаж — выручка: «Доставка (агрегатор)» — выручка снизилась на 1 937 082 ₸ (87,1 % изменения в разрезе; в июле 2026 — 2 994 386 ₸, в августе 2026 — 1 057 304 ₸).",
+      "fact_ids": [
+       "hs.0.abs",
+       "hs.0.share",
+       "baseline.year",
+       "hs.0.base",
+       "period.year",
+       "hs.0.value"
+      ]
+     },
+     {
+      "id": "hot_spots.product",
+      "text_ru": "Товары — выручка: «Капучино» — выручка снизилась на 292 200 ₸ (13,1 % изменения в разрезе; в июле 2026 — 2 239 713 ₸, в августе 2026 — 1 947 513 ₸); «Сэндвич с курицей» — выручка снизилась на 283 955 ₸ (12,8 % изменения в разрезе; в июле 2026 — 1 287 405 ₸, в августе 2026 — 1 003 450 ₸); «Латте» — выручка снизилась на 218 647 ₸ (9,8 % изменения в разрезе; в июле 2026 — 2 013 440 ₸, в августе 2026 — 1 794 793 ₸).",
+      "fact_ids": [
+       "hs.1.abs",
+       "hs.1.share",
+       "baseline.year",
+       "hs.1.base",
+       "period.year",
+       "hs.1.value",
+       "hs.2.abs",
+       "hs.2.share",
+       "hs.2.base",
+       "hs.2.value",
+       "hs.3.abs",
+       "hs.3.share",
+       "hs.3.base",
+       "hs.3.value"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "data",
+    "kind": "data_notes",
+    "title_ru": "О данных",
+    "paragraphs": [
+     {
+      "id": "data.rows",
+      "text_ru": "В расчёте использовано строк данных: 37 727.",
+      "fact_ids": [
+       "dq.rows_used"
+      ]
+     },
+     {
+      "id": "data.note.0",
+      "text_ru": "Разрез «клиенты» не построен: в файле это поле заполнено слишком редко.",
+      "fact_ids": []
+     }
+    ]
+   }
+  ],
+  "hypotheses": [
+   {
+    "code": "h_sales_drop_channel_drop",
+    "title_ru": "Просел один канал продаж",
+    "text_ru": "Возможно, причина в канале «Доставка (агрегатор)»: на него приходится основная часть падения.",
+    "member": "Доставка (агрегатор)",
+    "evidence_ru": [
+     "Выручка канала «Доставка (агрегатор)»: 2 994 386 → 1 057 304 (−64,7 %)",
+     "Доля канала в падении: 100,0 %, доля канала в выручке базы: 21,8 %",
+     "Анкета: для бизнеса с вашими ответами эту причину стоит проверить в первую очередь."
+    ],
+    "confidence": "high",
+    "confidence_ru": "высокая",
+    "confidence_hint_ru": "несколько доводов из данных указывают на эту причину",
+    "checks_ru": [
+     "Проверьте, не менялись ли условия этого канала: комиссия, правила, выдача, договор с партнёром. Посмотрите, были ли в этом канале сбои: недоступность, долгая доставка, жалобы."
+    ],
+    "fact_ids": [
+     "hyp.0.ev.0#1",
+     "hyp.0.ev.0#2",
+     "hyp.0.ev.0#3",
+     "hyp.0.ev.1#1",
+     "hyp.0.ev.1#2"
+    ],
+    "source": "diagnosis.hypotheses[0]"
+   },
+   {
+    "code": "h_sales_drop_demand_volume",
+    "title_ru": "Продано меньше единиц",
+    "text_ru": "Возможно, снизился спрос: выручка упала в основном потому, что продано меньше единиц.",
+    "member": null,
+    "evidence_ru": [
+     "Продано единиц: 9 229 → 7 783 (−15,7 %)",
+     "Вклад объёма в падение выручки: 97,0 %",
+     "Анкета: для бизнеса с вашими ответами эту причину стоит проверить в первую очередь."
+    ],
+    "confidence": "high",
+    "confidence_ru": "высокая",
+    "confidence_hint_ru": "несколько доводов из данных указывают на эту причину",
+    "checks_ru": [
+     "Сравните поток покупателей или обращений в этом месяце и в месяце сравнения. Проверьте, не уменьшилась ли реклама и не появился ли рядом конкурент."
+    ],
+    "fact_ids": [
+     "hyp.1.ev.0#1",
+     "hyp.1.ev.0#2",
+     "hyp.1.ev.0#3",
+     "hyp.1.ev.1#1"
+    ],
+    "source": "diagnosis.hypotheses[1]"
+   }
+  ],
+  "checks": [
+   {
+    "text_ru": "Проверьте, не менялись ли условия этого канала: комиссия, правила, выдача, договор с партнёром. Посмотрите, были ли в этом канале сбои: недоступность, долгая доставка, жалобы.",
+    "hypothesis_code": "h_sales_drop_channel_drop",
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Сравните поток покупателей или обращений в этом месяце и в месяце сравнения. Проверьте, не уменьшилась ли реклама и не появился ли рядом конкурент.",
+    "hypothesis_code": "h_sales_drop_demand_volume",
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Сравните продажи по дням внутри месяца: падение было резким или постепенным.",
+    "hypothesis_code": null,
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Проверьте, не было ли в этом месяце перебоев: закрытых дней, нехватки товара, сбоев сайта или кассы.",
+    "hypothesis_code": null,
+    "fact_ids": []
+   }
+  ],
+  "charts": [
+   {
+    "id": "headline",
+    "kind": "bar",
+    "title_ru": "Выручка: было и стало",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Июль 2026",
+      "value": 13762639.0,
+      "fact_id": "a.base_value"
+     },
+     {
+      "label_ru": "Август 2026",
+      "value": 11538773.0,
+      "fact_id": "a.value"
+     },
+     {
+      "label_ru": "Ожидалось",
+      "value": 13762639.0,
+      "fact_id": "a.expected"
+     }
+    ]
+   },
+   {
+    "id": "decomposition",
+    "kind": "waterfall",
+    "title_ru": "Из чего сложилось изменение",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Июль 2026",
+      "value": 13762639.0,
+      "fact_id": "a.base_value"
+     },
+     {
+      "label_ru": "Объём продаж",
+      "value": -2156330.7,
+      "fact_id": "dec.volume.abs"
+     },
+     {
+      "label_ru": "Цены",
+      "value": 0.0,
+      "fact_id": "dec.avg_check.abs"
+     },
+     {
+      "label_ru": "Структура продаж",
+      "value": -67535.3,
+      "fact_id": "dec.mix.abs"
+     },
+     {
+      "label_ru": "Август 2026",
+      "value": 11538773.0,
+      "fact_id": "a.value"
+     }
+    ]
+   },
+   {
+    "id": "hot_spots_channel",
+    "kind": "bar_horizontal",
+    "title_ru": "Где изменение: каналы продаж — выручка",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Доставка (агрегатор)",
+      "value": -1937082.0,
+      "fact_id": "hs.0.abs"
+     }
+    ]
+   },
+   {
+    "id": "hot_spots_product",
+    "kind": "bar_horizontal",
+    "title_ru": "Где изменение: товары — выручка",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Капучино",
+      "value": -292200.0,
+      "fact_id": "hs.1.abs"
+     },
+     {
+      "label_ru": "Сэндвич с курицей",
+      "value": -283955.0,
+      "fact_id": "hs.2.abs"
+     },
+     {
+      "label_ru": "Латте",
+      "value": -218647.0,
+      "fact_id": "hs.3.abs"
+     }
+    ]
+   }
+  ],
+  "glossary": [
+   "Объём продаж — сколько единиц товара продано.",
+   "Цены — сколько стоит единица товара при прежнем наборе товаров.",
+   "Структура продаж — какие товары покупали: если дешёвых стало больше, выручка падает даже при том же числе продаж."
+  ],
+  "disclaimer_ru": "Отчёт показывает, где и насколько изменился показатель. Возможные причины — это гипотезы, а не установленный факт: система не утверждает, почему так произошло. Решение принимайте после проверки.",
+  "profile_card": null,
+  "created_at": "2026-11-23T00:00:00Z",
+  "trace": [
+   {
+    "fact_id": "headline.change_abs",
+    "source": "diagnosis.headline.change_abs",
+    "value": -2223866.0,
+    "kind": "money",
+    "displays": [
+     "2,2 млн ₸",
+     "−2 223 866 ₸"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "key.change_abs"
+    ]
+   },
+   {
+    "fact_id": "headline.change_pct",
+    "source": "diagnosis.headline.change_pct",
+    "value": -16.16,
+    "kind": "pct",
+    "displays": [
+     "−16,2 %"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "key.change_pct"
+    ]
+   },
+   {
+    "fact_id": "period.year",
+    "source": "diagnosis.period",
+    "value": 2026.0,
+    "kind": "year",
+    "displays": [
+     "2026"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "hot_spots.channel",
+     "hot_spots.product",
+     "key.value"
+    ]
+   },
+   {
+    "fact_id": "baseline.year",
+    "source": "diagnosis.baseline_period",
+    "value": 2026.0,
+    "kind": "year",
+    "displays": [
+     "2026"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "hot_spots.channel",
+     "hot_spots.product",
+     "key.baseline_value"
+    ]
+   },
+   {
+    "fact_id": "dec.volume.abs",
+    "source": "diagnosis.decomposition[0].contribution_abs",
+    "value": -2156330.7,
+    "kind": "money",
+    "displays": [
+     "2 156 331 ₸"
+    ],
+    "used_in": [
+     "breakdown.0",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "dec.volume.pct",
+    "source": "diagnosis.decomposition[0].contribution_pct",
+    "value": 96.96,
+    "kind": "pct",
+    "displays": [
+     "97,0 %"
+    ],
+    "used_in": [
+     "conclusion.1",
+     "breakdown.0"
+    ]
+   },
+   {
+    "fact_id": "dec.avg_check.abs",
+    "source": "diagnosis.decomposition[1].contribution_abs",
+    "value": 0.0,
+    "kind": "money",
+    "displays": [],
+    "used_in": [
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "dec.mix.abs",
+    "source": "diagnosis.decomposition[2].contribution_abs",
+    "value": -67535.3,
+    "kind": "money",
+    "displays": [
+     "67 535 ₸"
+    ],
+    "used_in": [
+     "breakdown.2",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "dec.mix.pct",
+    "source": "diagnosis.decomposition[2].contribution_pct",
+    "value": 3.04,
+    "kind": "pct",
+    "displays": [
+     "3,0 %"
+    ],
+    "used_in": [
+     "breakdown.2"
+    ]
+   },
+   {
+    "fact_id": "hs.0.abs",
+    "source": "diagnosis.hot_spots[0].contribution_abs",
+    "value": -1937082.0,
+    "kind": "money",
+    "displays": [
+     "1,9 млн ₸",
+     "1 937 082 ₸"
+    ],
+    "used_in": [
+     "conclusion.2",
+     "hot_spots.channel",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.0.share",
+    "source": "diagnosis.hot_spots[0].share_pct",
+    "value": 87.1,
+    "kind": "pct",
+    "displays": [
+     "87,1 %"
+    ],
+    "used_in": [
+     "conclusion.2",
+     "hot_spots.channel"
+    ]
+   },
+   {
+    "fact_id": "hs.1.abs",
+    "source": "diagnosis.hot_spots[1].contribution_abs",
+    "value": -292200.0,
+    "kind": "money",
+    "displays": [
+     "292 200 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.1.share",
+    "source": "diagnosis.hot_spots[1].share_pct",
+    "value": 13.14,
+    "kind": "pct",
+    "displays": [
+     "13,1 %"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   },
+   {
+    "fact_id": "hs.2.abs",
+    "source": "diagnosis.hot_spots[2].contribution_abs",
+    "value": -283955.0,
+    "kind": "money",
+    "displays": [
+     "283 955 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.2.share",
+    "source": "diagnosis.hot_spots[2].share_pct",
+    "value": 12.77,
+    "kind": "pct",
+    "displays": [
+     "12,8 %"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   },
+   {
+    "fact_id": "hs.3.abs",
+    "source": "diagnosis.hot_spots[3].contribution_abs",
+    "value": -218647.0,
+    "kind": "money",
+    "displays": [
+     "218 647 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.3.share",
+    "source": "diagnosis.hot_spots[3].share_pct",
+    "value": 9.83,
+    "kind": "pct",
+    "displays": [
+     "9,8 %"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   },
+   {
+    "fact_id": "dq.rows_used",
+    "source": "diagnosis.data_quality.rows_used",
+    "value": 37727.0,
+    "kind": "count",
+    "displays": [
+     "37 727"
+    ],
+    "used_in": [
+     "data.rows"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#1",
+    "source": "diagnosis.hypotheses[0].evidence[0]#1",
+    "value": 2994386.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#2",
+    "source": "diagnosis.hypotheses[0].evidence[0]#2",
+    "value": 1057304.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#3",
+    "source": "diagnosis.hypotheses[0].evidence[0]#3",
+    "value": -64.7,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.1#1",
+    "source": "diagnosis.hypotheses[0].evidence[1]#1",
+    "value": 100.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.1#2",
+    "source": "diagnosis.hypotheses[0].evidence[1]#2",
+    "value": 21.8,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#1",
+    "source": "diagnosis.hypotheses[1].evidence[0]#1",
+    "value": 9229.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#2",
+    "source": "diagnosis.hypotheses[1].evidence[0]#2",
+    "value": 7783.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#3",
+    "source": "diagnosis.hypotheses[1].evidence[0]#3",
+    "value": -15.7,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.1#1",
+    "source": "diagnosis.hypotheses[1].evidence[1]#1",
+    "value": 97.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "a.value",
+    "source": "diagnosis.assessment.headline_value",
+    "value": 11538773.0,
+    "kind": "money",
+    "displays": [
+     "11,5 млн ₸",
+     "11 538 773 ₸"
+    ],
+    "used_in": [
+     "status.0",
+     "key.value",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "a.base_value",
+    "source": "diagnosis.assessment.headline_baseline_value",
+    "value": 13762639.0,
+    "kind": "money",
+    "displays": [
+     "13 762 639 ₸"
+    ],
+    "used_in": [
+     "key.baseline_value",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "a.expected",
+    "source": "diagnosis.assessment.expected.expected",
+    "value": 13762639.0,
+    "kind": "money",
+    "displays": [
+     "13,8 млн ₸",
+     "13 762 639 ₸"
+    ],
+    "used_in": [
+     "status.0",
+     "key.expected",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "a.sigma_pct",
+    "source": "diagnosis.assessment.expected.sigma*100",
+    "value": 5.7465,
+    "kind": "pct",
+    "displays": [
+     "5,7 %"
+    ],
+    "used_in": [
+     "status.0"
+    ]
+   },
+   {
+    "fact_id": "hs.0.value",
+    "source": "diagnosis.assessment.hot_spots_detail[0].value",
+    "value": 1057304.0,
+    "kind": "money",
+    "displays": [
+     "1 057 304 ₸"
+    ],
+    "used_in": [
+     "hot_spots.channel"
+    ]
+   },
+   {
+    "fact_id": "hs.0.base",
+    "source": "diagnosis.assessment.hot_spots_detail[0].baseline_value",
+    "value": 2994386.0,
+    "kind": "money",
+    "displays": [
+     "2 994 386 ₸"
+    ],
+    "used_in": [
+     "hot_spots.channel"
+    ]
+   },
+   {
+    "fact_id": "hs.1.value",
+    "source": "diagnosis.assessment.hot_spots_detail[1].value",
+    "value": 1947513.0,
+    "kind": "money",
+    "displays": [
+     "1 947 513 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   },
+   {
+    "fact_id": "hs.1.base",
+    "source": "diagnosis.assessment.hot_spots_detail[1].baseline_value",
+    "value": 2239713.0,
+    "kind": "money",
+    "displays": [
+     "2 239 713 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   },
+   {
+    "fact_id": "hs.2.value",
+    "source": "diagnosis.assessment.hot_spots_detail[2].value",
+    "value": 1003450.0,
+    "kind": "money",
+    "displays": [
+     "1 003 450 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   },
+   {
+    "fact_id": "hs.2.base",
+    "source": "diagnosis.assessment.hot_spots_detail[2].baseline_value",
+    "value": 1287405.0,
+    "kind": "money",
+    "displays": [
+     "1 287 405 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   },
+   {
+    "fact_id": "hs.3.value",
+    "source": "diagnosis.assessment.hot_spots_detail[3].value",
+    "value": 1794793.0,
+    "kind": "money",
+    "displays": [
+     "1 794 793 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   },
+   {
+    "fact_id": "hs.3.base",
+    "source": "diagnosis.assessment.hot_spots_detail[3].baseline_value",
+    "value": 2013440.0,
+    "kind": "money",
+    "displays": [
+     "2 013 440 ₸"
+    ],
+    "used_in": [
+     "hot_spots.product"
+    ]
+   }
+  ],
+  "verification": {
+   "ok": true,
+   "numbers_total": 80,
+   "numbers_verified": 80,
+   "unverified": []
+  }
+ }
+]

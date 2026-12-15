@@ -1,0 +1,18 @@
+{
+  "sheets": [
+    "Лист1"
+  ],
+  "sheet": "Лист1",
+  "columns": [
+    "Дата",
+    "Товар"
+  ],
+  "sample_rows": [
+    [
+      "14.03.2026",
+      "Торт"
+    ]
+  ],
+  "rows_estimate": 100,
+  "suggested_mapping": null
+}

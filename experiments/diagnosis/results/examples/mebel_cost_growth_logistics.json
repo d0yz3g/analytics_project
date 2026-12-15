@@ -1,0 +1,492 @@
+{
+  "diagnosis": {
+    "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+    "problem_type": "cost_growth",
+    "period": "2026-05",
+    "baseline_period": "2026-04",
+    "baseline_kind": "prev_period",
+    "trigger": "manual",
+    "anomaly_id": null,
+    "profile_version": 1,
+    "headline": {
+      "metric": "opex",
+      "change_abs": 2189762.19,
+      "change_pct": 11.06
+    },
+    "decomposition": [
+      {
+        "factor": "category_growth",
+        "contribution_abs": 4066552.51,
+        "contribution_pct": 185.71
+      },
+      {
+        "factor": "revenue",
+        "contribution_abs": -1876790.32,
+        "contribution_pct": -85.71
+      }
+    ],
+    "decomposition_target": 2189762.19,
+    "hot_spots": [
+      {
+        "dimension": "category",
+        "member": "Логистика и доставка",
+        "contribution_abs": 1713104.93,
+        "share_pct": 78.23,
+        "measure": "cost"
+      },
+      {
+        "dimension": "category",
+        "member": "Реклама на маркетплейсе",
+        "contribution_abs": 1083331.37,
+        "share_pct": 49.47,
+        "measure": "cost"
+      },
+      {
+        "dimension": "category",
+        "member": "Таргетированная реклама",
+        "contribution_abs": 442362.1,
+        "share_pct": 20.2,
+        "measure": "cost"
+      },
+      {
+        "dimension": "counterparty",
+        "member": "ТК «Быстрый путь»",
+        "contribution_abs": 1713104.93,
+        "share_pct": 78.23,
+        "measure": "cost"
+      },
+      {
+        "dimension": "counterparty",
+        "member": "Маркетплейс «Kaspi-Маркет» [условный]",
+        "contribution_abs": 538724.81,
+        "share_pct": 24.6,
+        "measure": "cost"
+      },
+      {
+        "dimension": "counterparty",
+        "member": "Рекламный кабинет соцсети",
+        "contribution_abs": 442362.1,
+        "share_pct": 20.2,
+        "measure": "cost"
+      }
+    ],
+    "hypotheses": [
+      {
+        "code": "h_cost_growth_logistics_cost_growth",
+        "text_ru": "Возможно, выросли тарифы на доставку: статья «Логистика и доставка» выросла сильнее продаж.",
+        "evidence": [
+          "Статья «Логистика и доставка»: 3 940 313 → 5 653 418 (+43,5 %)",
+          "Выручка за то же время: -30,6 %; связь статьи с выручкой по истории β = 0,93",
+          "Доля статьи в росте сверх объёма продаж: 60,6 %",
+          "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет low)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "code": "h_cost_growth_supplier_tariff",
+        "text_ru": "Возможно, поднял цены контрагент «ТК «Быстрый путь»»: на него приходится основная часть роста.",
+        "evidence": [
+          "Платежи контрагенту «ТК «Быстрый путь»»: 3 940 313 → 5 653 418",
+          "Доля в росте сверх объёма продаж: 62,0 %",
+          "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет medium)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "code": "h_cost_growth_marketing_cost_growth",
+        "text_ru": "Статья «Реклама на маркетплейсе» выросла сильнее продаж: возможно, реклама подорожала или стала приводить меньше покупателей.",
+        "evidence": [
+          "Статья «Реклама на маркетплейсе»: 1 447 599 → 2 530 930 (+74,8 %)",
+          "Выручка за то же время: -30,6 %; связь статьи с выручкой по истории β = 0,72",
+          "Доля статьи в росте сверх объёма продаж: 30,0 %"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "data_quality": {
+      "rows_used": 8873,
+      "rows_dropped": 0,
+      "notes": [
+        "Сезонная модель не выбрана (мало истории или без неё разброс меньше): ожидание = база, приведённая к объёму продаж"
+      ]
+    },
+    "assessment": {
+      "status": "confirmed",
+      "severity": "medium",
+      "headline_value": 21989652.59,
+      "headline_baseline_value": 19799890.4,
+      "expected": {
+        "expected": 17923100.08,
+        "sigma": 0.047979,
+        "z": 4.2619,
+        "method": "activity:none",
+        "scale": "log",
+        "dev_abs": 4066552.51,
+        "dev_pct": 22.6889
+      },
+      "profile_dimensions": [
+        "counterparty"
+      ],
+      "hot_spots_detail": [
+        {
+          "dimension": "category",
+          "member": "Логистика и доставка",
+          "value": 5653418.15,
+          "baseline_value": 3940313.22
+        },
+        {
+          "dimension": "category",
+          "member": "Реклама на маркетплейсе",
+          "value": 2530930.04,
+          "baseline_value": 1447598.67
+        },
+        {
+          "dimension": "category",
+          "member": "Таргетированная реклама",
+          "value": 884607.95,
+          "baseline_value": 442245.85
+        },
+        {
+          "dimension": "counterparty",
+          "member": "ТК «Быстрый путь»",
+          "value": 5653418.15,
+          "baseline_value": 3940313.22
+        },
+        {
+          "dimension": "counterparty",
+          "member": "Маркетплейс «Kaspi-Маркет» [условный]",
+          "value": 4600816.16,
+          "baseline_value": 4062091.35
+        },
+        {
+          "dimension": "counterparty",
+          "member": "Рекламный кабинет соцсети",
+          "value": 884607.95,
+          "baseline_value": 442245.85
+        }
+      ]
+    },
+    "summary_ru": null,
+    "llm_used_fallback": null,
+    "llm_numbers_verified": null,
+    "created_at": "2026-11-23T00:00:00Z"
+  },
+  "assessment": {
+    "status": "confirmed",
+    "severity": "medium",
+    "headline_value": 21989652.59,
+    "headline_baseline_value": 19799890.4,
+    "expected": {
+      "actual": 21989652.59,
+      "base": 19799890.4,
+      "expected": 17923100.0835,
+      "method": "activity:none",
+      "scale": "log",
+      "sigma": 0.048,
+      "z": 4.2619,
+      "dev_abs": 4066552.5065,
+      "dev_pct": 22.6889,
+      "n_residuals": 27,
+      "seasonal_reference": true
+    },
+    "profile_dimensions": [
+      "counterparty"
+    ],
+    "hot_spots_detail": [
+      {
+        "dimension": "category",
+        "member": "Логистика и доставка",
+        "contribution_abs": 1713104.93,
+        "share_pct": 78.23,
+        "value": 5653418.15,
+        "baseline_value": 3940313.22,
+        "adj_contribution": 2834179.01,
+        "lift": 0.4067,
+        "worse_share_pct": 60.57
+      },
+      {
+        "dimension": "category",
+        "member": "Реклама на маркетплейсе",
+        "contribution_abs": 1083331.37,
+        "share_pct": 49.47,
+        "value": 2530930.04,
+        "baseline_value": 1447598.67,
+        "adj_contribution": 1402341.95,
+        "lift": 0.2266,
+        "worse_share_pct": 29.97
+      },
+      {
+        "dimension": "category",
+        "member": "Таргетированная реклама",
+        "contribution_abs": 442362.1,
+        "share_pct": 20.2,
+        "value": 884607.95,
+        "baseline_value": 442245.85,
+        "adj_contribution": 442362.1,
+        "lift": 0.0722,
+        "worse_share_pct": 9.45
+      },
+      {
+        "dimension": "counterparty",
+        "member": "ТК «Быстрый путь»",
+        "contribution_abs": 1713104.93,
+        "share_pct": 78.23,
+        "value": 5653418.15,
+        "baseline_value": 3940313.22,
+        "adj_contribution": 2834179.01,
+        "lift": 0.421,
+        "worse_share_pct": 62.0
+      },
+      {
+        "dimension": "counterparty",
+        "member": "Маркетплейс «Kaspi-Маркет» [условный]",
+        "contribution_abs": 538724.81,
+        "share_pct": 24.6,
+        "value": 4600816.16,
+        "baseline_value": 4062091.35,
+        "adj_contribution": 1294441.04,
+        "lift": 0.078,
+        "worse_share_pct": 28.32
+      },
+      {
+        "dimension": "counterparty",
+        "member": "Рекламный кабинет соцсети",
+        "contribution_abs": 442362.1,
+        "share_pct": 20.2,
+        "value": 884607.95,
+        "baseline_value": 442245.85,
+        "adj_contribution": 442362.1,
+        "lift": 0.0744,
+        "worse_share_pct": 9.68
+      }
+    ],
+    "status_ru": "Ухудшение подтверждено: оно больше обычного разброса с учётом сезона",
+    "expected_without_seasonality": {
+      "actual": 21989652.59,
+      "base": 19799890.4,
+      "expected": 17923100.0835,
+      "method": "activity:none",
+      "scale": "log",
+      "sigma": 0.048,
+      "z": 4.2619,
+      "dev_abs": 4066552.5065,
+      "dev_pct": 22.6889,
+      "n_residuals": 27,
+      "seasonal_reference": true
+    },
+    "dimensions_used": [
+      "category",
+      "counterparty"
+    ],
+    "profile_used": true,
+    "dimension_scores": {
+      "category": 0.4067,
+      "counterparty": 0.421
+    },
+    "hypotheses_detail": [
+      {
+        "code": "h_cost_growth_logistics_cost_growth",
+        "strength": 3,
+        "profile_boost": "low",
+        "member": "Логистика и доставка"
+      },
+      {
+        "code": "h_cost_growth_supplier_tariff",
+        "strength": 2,
+        "profile_boost": "medium",
+        "member": "ТК «Быстрый путь»"
+      },
+      {
+        "code": "h_cost_growth_marketing_cost_growth",
+        "strength": 2,
+        "profile_boost": null,
+        "member": "Реклама на маркетплейсе"
+      }
+    ]
+  },
+  "facts": {
+    "dimension_scores": {
+      "category": 0.4067,
+      "counterparty": 0.421
+    },
+    "O1": 21989652.59,
+    "O0": 19799890.4,
+    "R1": 45220076.0,
+    "R0": 65195169.0,
+    "delta": 2189762.19,
+    "rev_part": -1876790.3165,
+    "rev_growth_pct": -30.6389,
+    "beta": {
+      "Аренда цеха": 0.0,
+      "Аренда шоурума": 0.0,
+      "Зарплата": 0.0,
+      "Комиссия маркетплейса": 0.5452,
+      "Логистика и доставка": 0.9286,
+      "Реклама на маркетплейсе": 0.7193,
+      "Таргетированная реклама": 0.0,
+      "Электроэнергия": 0.0
+    },
+    "priority_categories": [
+      "Зарплата",
+      "Логистика и доставка"
+    ],
+    "new_categories": [],
+    "category_deltas": [
+      {
+        "dimension": "category",
+        "member": "Логистика и доставка",
+        "contribution_abs": 1713104.93,
+        "share_pct": 78.23,
+        "value": 5653418.15,
+        "baseline_value": 3940313.22,
+        "adj_contribution": 2834179.01,
+        "lift": 0.4067,
+        "worse_share_pct": 60.57
+      },
+      {
+        "dimension": "category",
+        "member": "Реклама на маркетплейсе",
+        "contribution_abs": 1083331.37,
+        "share_pct": 49.47,
+        "value": 2530930.04,
+        "baseline_value": 1447598.67,
+        "adj_contribution": 1402341.95,
+        "lift": 0.2266,
+        "worse_share_pct": 29.97
+      },
+      {
+        "dimension": "category",
+        "member": "Таргетированная реклама",
+        "contribution_abs": 442362.1,
+        "share_pct": 20.2,
+        "value": 884607.95,
+        "baseline_value": 442245.85,
+        "adj_contribution": 442362.1,
+        "lift": 0.0722,
+        "worse_share_pct": 9.45
+      },
+      {
+        "dimension": "category",
+        "member": "Аренда цеха",
+        "contribution_abs": 0.0,
+        "share_pct": 0.0,
+        "value": 1399680.0,
+        "baseline_value": 1399680.0,
+        "adj_contribution": 0.0,
+        "lift": -0.0707,
+        "worse_share_pct": 0.0
+      },
+      {
+        "dimension": "category",
+        "member": "Аренда шоурума",
+        "contribution_abs": 0.0,
+        "share_pct": 0.0,
+        "value": 933120.0,
+        "baseline_value": 933120.0,
+        "adj_contribution": 0.0,
+        "lift": -0.0471,
+        "worse_share_pct": 0.0
+      },
+      {
+        "dimension": "category",
+        "member": "Электроэнергия",
+        "contribution_abs": -7616.41,
+        "share_pct": -0.35,
+        "value": 419873.71,
+        "baseline_value": 427490.12,
+        "adj_contribution": -7616.41,
+        "lift": -0.0216,
+        "worse_share_pct": 0.0
+      },
+      {
+        "dimension": "category",
+        "member": "Комиссия маркетплейса",
+        "contribution_abs": -544606.56,
+        "share_pct": -24.87,
+        "value": 2069886.12,
+        "baseline_value": 2614492.68,
+        "adj_contribution": -107900.91,
+        "lift": -0.132,
+        "worse_share_pct": 0.0
+      },
+      {
+        "dimension": "category",
+        "member": "Зарплата",
+        "contribution_abs": -496813.24,
+        "share_pct": -22.69,
+        "value": 8098136.62,
+        "baseline_value": 8594949.86,
+        "adj_contribution": -496813.24,
+        "lift": -0.4341,
+        "worse_share_pct": 0.0
+      }
+    ],
+    "counterparty_deltas": [
+      {
+        "dimension": "counterparty",
+        "member": "ТК «Быстрый путь»",
+        "contribution_abs": 1713104.93,
+        "share_pct": 78.23,
+        "value": 5653418.15,
+        "baseline_value": 3940313.22,
+        "adj_contribution": 2834179.01,
+        "lift": 0.421,
+        "worse_share_pct": 62.0
+      },
+      {
+        "dimension": "counterparty",
+        "member": "Маркетплейс «Kaspi-Маркет» [условный]",
+        "contribution_abs": 538724.81,
+        "share_pct": 24.6,
+        "value": 4600816.16,
+        "baseline_value": 4062091.35,
+        "adj_contribution": 1294441.04,
+        "lift": 0.078,
+        "worse_share_pct": 28.32
+      },
+      {
+        "dimension": "counterparty",
+        "member": "Рекламный кабинет соцсети",
+        "contribution_abs": 442362.1,
+        "share_pct": 20.2,
+        "value": 884607.95,
+        "baseline_value": 442245.85,
+        "adj_contribution": 442362.1,
+        "lift": 0.0744,
+        "worse_share_pct": 9.68
+      },
+      {
+        "dimension": "counterparty",
+        "member": "ТРЦ «Керуен» [условный]",
+        "contribution_abs": 0.0,
+        "share_pct": 0.0,
+        "value": 933120.0,
+        "baseline_value": 933120.0,
+        "adj_contribution": 0.0,
+        "lift": -0.0471,
+        "worse_share_pct": 0.0
+      },
+      {
+        "dimension": "counterparty",
+        "member": "ТОО «Промзона-7»",
+        "contribution_abs": 0.0,
+        "share_pct": 0.0,
+        "value": 1399680.0,
+        "baseline_value": 1399680.0,
+        "adj_contribution": 0.0,
+        "lift": -0.0707,
+        "worse_share_pct": 0.0
+      }
+    ],
+    "category_codes": {
+      "Логистика и доставка": "logistics",
+      "Электроэнергия": null,
+      "Аренда цеха": "rent",
+      "Реклама на маркетплейсе": "marketing",
+      "Комиссия маркетплейса": null,
+      "Таргетированная реклама": "marketing",
+      "Аренда шоурума": "rent",
+      "Зарплата": "payroll"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/anomaly.schema.json",
+  "title": "Anomaly",
+  "description": "Отклонение показателя за пределы ожидаемого диапазона. anomaly_id, detected_at, seen_at заполняет слой хранения и API. Владелец модуля: monitoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "indicator_key",
+    "period",
+    "direction",
+    "severity",
+    "expected_low",
+    "expected_high",
+    "actual"
+  ],
+  "properties": {
+    "indicator_key": {
+      "$ref": "common.schema.json#/$defs/indicator_key"
+    },
+    "period": {
+      "$ref": "common.schema.json#/$defs/period_ym"
+    },
+    "direction": {
+      "enum": [
+        "up",
+        "down"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "expected_low": {
+      "type": "number"
+    },
+    "expected_high": {
+      "type": "number"
+    },
+    "actual": {
+      "type": "number"
+    },
+    "anomaly_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "detected_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "seen_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected": {
+      "type": "number",
+      "description": "Центр ожидания (v1.1). Для логарифмической шкалы не равен середине expected_low и expected_high."
+    }
+  }
+}

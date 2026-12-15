@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/api_requests.schema.json",
+  "title": "Тела запросов API",
+  "description": "Тела запросов, которых нет среди контрактов данных. Владелец модуля: api.",
+  "$defs": {
+    "RegisterRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "email",
+        "password"
+      ],
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      }
+    },
+    "LoginRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "email",
+        "password"
+      ],
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "CompanyCreate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "industry",
+        "currency"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "opening_balance": {
+          "type": "number"
+        },
+        "opening_balance_date": {
+          "$ref": "common.schema.json#/$defs/date"
+        }
+      },
+      "dependentRequired": {
+        "opening_balance": [
+          "opening_balance_date"
+        ],
+        "opening_balance_date": [
+          "opening_balance"
+        ]
+      }
+    },
+    "CompanyUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "opening_balance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "opening_balance_date": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "minProperties": 1
+    },
+    "ProfileAnswersUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "answers"
+      ],
+      "properties": {
+        "answers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "q01_customer_type": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "b2c",
+                    "b2b",
+                    "both"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "q02_value_drivers": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "price",
+                      "quality",
+                      "speed",
+                      "uniqueness",
+                      "custom",
+                      "service"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "q03_channels": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "offline",
+                      "site",
+                      "marketplace",
+                      "social",
+                      "partners",
+                      "direct"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "q04_relationship": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "one_time",
+                    "repeat",
+                    "contract"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "q05_revenue_model": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "sale",
+                      "fees",
+                      "subscription",
+                      "rent",
+                      "commission",
+                      "ads"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "q06_key_resources": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "staff",
+                      "equipment",
+                      "stock",
+                      "brand_tech",
+                      "capital"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "q07_core_activity": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "production",
+                    "trade",
+                    "services",
+                    "platform"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "q08_supplier_dependency": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "none",
+                    "several",
+                    "one"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "q09_top_costs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "purchase",
+                      "payroll",
+                      "rent",
+                      "marketing",
+                      "logistics",
+                      "taxes_other"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "description": "Ключ отсутствует: «ещё не отвечал». Значение null: «Затрудняюсь ответить».",
+          "minProperties": 1
+        }
+      }
+    },
+    "ProfileCardUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "card_text",
+        "card_source"
+      ],
+      "properties": {
+        "card_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "card_source": {
+          "enum": [
+            "template",
+            "llm",
+            "user"
+          ]
+        }
+      }
+    },
+    "CategoryMapUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entries"
+      ],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "category_map_entry.schema.json"
+          }
+        }
+      }
+    },
+    "DiagnosisRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "problem_type",
+        "period"
+      ],
+      "properties": {
+        "problem_type": {
+          "$ref": "common.schema.json#/$defs/problem_type"
+        },
+        "period": {
+          "$ref": "common.schema.json#/$defs/period_ym"
+        },
+        "baseline_kind": {
+          "$ref": "common.schema.json#/$defs/baseline_kind"
+        },
+        "use_profile": {
+          "type": "boolean"
+        },
+        "anomaly_id": {
+          "$ref": "common.schema.json#/$defs/uuid",
+          "description": "Отклонение, из которого запущена диагностика (v1.2.4). Если передано, Diagnosis.anomaly_id заполняется им, trigger остаётся manual."
+        }
+      }
+    }
+  }
+}

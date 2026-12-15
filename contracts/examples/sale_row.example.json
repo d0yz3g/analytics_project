@@ -1,0 +1,10 @@
+{
+  "date": "2026-03-14",
+  "product": "Торт «Наполеон»",
+  "quantity": 2,
+  "amount": 9000,
+  "customer": "Иванова А.",
+  "channel": "social",
+  "unit_cost": 2100,
+  "order_id": "ЧЕК-00125"
+}

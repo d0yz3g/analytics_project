@@ -1,0 +1,408 @@
+{
+  "diagnosis": {
+    "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+    "problem_type": "sales_drop",
+    "period": "2026-09",
+    "baseline_period": "2026-08",
+    "baseline_kind": "prev_period",
+    "trigger": "manual",
+    "anomaly_id": null,
+    "profile_version": 1,
+    "headline": {
+      "metric": "revenue",
+      "change_abs": -10261853.0,
+      "change_pct": -33.11
+    },
+    "decomposition": [
+      {
+        "factor": "volume",
+        "contribution_abs": 3406937.91,
+        "contribution_pct": -33.2
+      },
+      {
+        "factor": "avg_check",
+        "contribution_abs": 0.0,
+        "contribution_pct": -0.0
+      },
+      {
+        "factor": "mix",
+        "contribution_abs": -13668790.91,
+        "contribution_pct": 133.2
+      }
+    ],
+    "decomposition_target": -10261853.0,
+    "hot_spots": [
+      {
+        "dimension": "product",
+        "member": "Сыворотка с витамином C, премиум",
+        "contribution_abs": -5841925.0,
+        "share_pct": 56.93,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "product",
+        "member": "Крем ночной, премиум",
+        "contribution_abs": -4330350.0,
+        "share_pct": 42.2,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "product",
+        "member": "Патчи для глаз",
+        "contribution_abs": -245661.0,
+        "share_pct": 2.39,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "channel",
+        "member": "Маркетплейс",
+        "contribution_abs": -5020233.0,
+        "share_pct": 48.92,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "channel",
+        "member": "Сайт",
+        "contribution_abs": -3372085.0,
+        "share_pct": 32.86,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "channel",
+        "member": "Instagram",
+        "contribution_abs": -1869535.0,
+        "share_pct": 18.22,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "customer",
+        "member": "П-068216",
+        "contribution_abs": -31260.0,
+        "share_pct": 0.3,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "customer",
+        "member": "П-059008",
+        "contribution_abs": -30093.0,
+        "share_pct": 0.29,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "customer",
+        "member": "П-024185",
+        "contribution_abs": -30093.0,
+        "share_pct": 0.29,
+        "measure": "revenue"
+      }
+    ],
+    "hypotheses": [
+      {
+        "code": "h_sales_drop_premium_shift",
+        "text_ru": "Возможно, покупатели перешли с дорогих товаров на дешёвые: выручка упала в основном из-за того, что изменился набор покупок.",
+        "evidence": [
+          "Вклад структуры продаж в падение: 133,2 %",
+          "Доля дорогих товаров в выручке: 46,9 % → 21,1 %",
+          "Число продаж: 3 597 → 3 100 (-13,8 %)",
+          "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет medium)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "code": "h_sales_drop_product_drop",
+        "text_ru": "Возможно, проблема в товаре «Сыворотка с витамином C, премиум»: на него приходится большая часть падения.",
+        "evidence": [
+          "Выручка товара «Сыворотка с витамином C, премиум»: 8 377 100 → 2 535 175 (-69,7 %)",
+          "Доля товара в падении: 49,1 %",
+          "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет medium)"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "data_quality": {
+      "rows_used": 122499,
+      "rows_dropped": 0,
+      "notes": [
+        "Фактор avg_check: изменение цен за единицу при прежней структуре продаж"
+      ]
+    },
+    "assessment": {
+      "status": "confirmed",
+      "severity": "high",
+      "headline_value": 20727965.0,
+      "headline_baseline_value": 30989818.0,
+      "expected": {
+        "expected": 31796685.11,
+        "sigma": 0.074089,
+        "z": -5.7752,
+        "method": "seasonal",
+        "scale": "log",
+        "dev_abs": -11068720.11,
+        "dev_pct": -34.8109
+      },
+      "profile_dimensions": [
+        "customer"
+      ],
+      "hot_spots_detail": [
+        {
+          "dimension": "product",
+          "member": "Сыворотка с витамином C, премиум",
+          "value": 2535175.0,
+          "baseline_value": 8377100.0
+        },
+        {
+          "dimension": "product",
+          "member": "Крем ночной, премиум",
+          "value": 1828370.0,
+          "baseline_value": 6158720.0
+        },
+        {
+          "dimension": "product",
+          "member": "Патчи для глаз",
+          "value": 1713328.0,
+          "baseline_value": 1958989.0
+        },
+        {
+          "dimension": "channel",
+          "member": "Маркетплейс",
+          "value": 10126842.0,
+          "baseline_value": 15147075.0
+        },
+        {
+          "dimension": "channel",
+          "member": "Сайт",
+          "value": 7547095.0,
+          "baseline_value": 10919180.0
+        },
+        {
+          "dimension": "channel",
+          "member": "Instagram",
+          "value": 3054028.0,
+          "baseline_value": 4923563.0
+        },
+        {
+          "dimension": "customer",
+          "member": "П-068216",
+          "value": 0.0,
+          "baseline_value": 31260.0
+        },
+        {
+          "dimension": "customer",
+          "member": "П-059008",
+          "value": 0.0,
+          "baseline_value": 30093.0
+        },
+        {
+          "dimension": "customer",
+          "member": "П-024185",
+          "value": 0.0,
+          "baseline_value": 30093.0
+        }
+      ]
+    },
+    "summary_ru": null,
+    "llm_used_fallback": null,
+    "llm_numbers_verified": null,
+    "created_at": "2026-11-23T00:00:00Z"
+  },
+  "assessment": {
+    "status": "confirmed",
+    "severity": "high",
+    "headline_value": 20727965.0,
+    "headline_baseline_value": 30989818.0,
+    "expected": {
+      "actual": 20727965.0,
+      "base": 30989818.0,
+      "expected": 31796685.1129,
+      "method": "seasonal",
+      "scale": "log",
+      "sigma": 0.0741,
+      "z": -5.7752,
+      "dev_abs": -11068720.1129,
+      "dev_pct": -34.8109,
+      "n_residuals": 19,
+      "seasonal_reference": true
+    },
+    "profile_dimensions": [
+      "customer"
+    ],
+    "hot_spots_detail": [
+      {
+        "dimension": "product",
+        "member": "Сыворотка с витамином C, премиум",
+        "contribution_abs": -5841925.0,
+        "share_pct": 56.93,
+        "value": 2535175.0,
+        "baseline_value": 8377100.0,
+        "adj_contribution": -6490152.98,
+        "lift": 0.2209,
+        "worse_share_pct": 49.12
+      },
+      {
+        "dimension": "product",
+        "member": "Крем ночной, премиум",
+        "contribution_abs": -4330350.0,
+        "share_pct": 42.2,
+        "value": 1828370.0,
+        "baseline_value": 6158720.0,
+        "adj_contribution": -6086547.5,
+        "lift": 0.2619,
+        "worse_share_pct": 46.07
+      },
+      {
+        "dimension": "product",
+        "member": "Патчи для глаз",
+        "contribution_abs": -245661.0,
+        "share_pct": 2.39,
+        "value": 1713328.0,
+        "baseline_value": 1958989.0,
+        "adj_contribution": -410101.68,
+        "lift": -0.0322,
+        "worse_share_pct": 3.1
+      },
+      {
+        "dimension": "channel",
+        "member": "Маркетплейс",
+        "contribution_abs": -5020233.0,
+        "share_pct": 48.92,
+        "value": 10126842.0,
+        "baseline_value": 15147075.0,
+        "adj_contribution": -5643982.18,
+        "lift": 0.0373,
+        "worse_share_pct": 52.6
+      },
+      {
+        "dimension": "channel",
+        "member": "Сайт",
+        "contribution_abs": -3372085.0,
+        "share_pct": 32.86,
+        "value": 7547095.0,
+        "baseline_value": 10919180.0,
+        "adj_contribution": -3109016.29,
+        "lift": -0.0626,
+        "worse_share_pct": 28.98
+      },
+      {
+        "dimension": "channel",
+        "member": "Instagram",
+        "contribution_abs": -1869535.0,
+        "share_pct": 18.22,
+        "value": 3054028.0,
+        "baseline_value": 4923563.0,
+        "adj_contribution": -1976274.84,
+        "lift": 0.0253,
+        "worse_share_pct": 18.42
+      },
+      {
+        "dimension": "customer",
+        "member": "П-068216",
+        "contribution_abs": -31260.0,
+        "share_pct": 0.3,
+        "value": 0.0,
+        "baseline_value": 31260.0,
+        "adj_contribution": -32073.9,
+        "lift": 0.0,
+        "worse_share_pct": 0.1
+      },
+      {
+        "dimension": "customer",
+        "member": "П-059008",
+        "contribution_abs": -30093.0,
+        "share_pct": 0.29,
+        "value": 0.0,
+        "baseline_value": 30093.0,
+        "adj_contribution": -30876.52,
+        "lift": 0.0,
+        "worse_share_pct": 0.1
+      },
+      {
+        "dimension": "customer",
+        "member": "П-024185",
+        "contribution_abs": -30093.0,
+        "share_pct": 0.29,
+        "value": 0.0,
+        "baseline_value": 30093.0,
+        "adj_contribution": -30876.52,
+        "lift": 0.0,
+        "worse_share_pct": 0.1
+      }
+    ],
+    "status_ru": "Ухудшение подтверждено: оно больше обычного разброса с учётом сезона",
+    "expected_without_seasonality": {
+      "actual": 20727965.0,
+      "base": 30989818.0,
+      "expected": 30989818.0,
+      "method": "none",
+      "scale": "log",
+      "sigma": 0.2073,
+      "z": -1.9399,
+      "dev_abs": -10261853.0,
+      "dev_pct": -33.1136,
+      "n_residuals": 31,
+      "seasonal_reference": true
+    },
+    "dimensions_used": [
+      "product",
+      "channel",
+      "customer"
+    ],
+    "profile_used": true,
+    "dimension_scores": {
+      "product": 0.2619,
+      "channel": 0.0373,
+      "customer": 0.0
+    },
+    "hypotheses_detail": [
+      {
+        "code": "h_sales_drop_premium_shift",
+        "strength": 3,
+        "profile_boost": "medium",
+        "member": null
+      },
+      {
+        "code": "h_sales_drop_product_drop",
+        "strength": 2,
+        "profile_boost": "medium",
+        "member": "Сыворотка с витамином C, премиум"
+      }
+    ]
+  },
+  "facts": {
+    "dimension_scores": {
+      "product": 0.2619,
+      "channel": 0.0373,
+      "customer": 0.0
+    },
+    "R1": 20727965.0,
+    "R0": 30989818.0,
+    "Q1": 6199.0,
+    "Q0": 5585.0,
+    "N1": 3100.0,
+    "N0": 3597.0,
+    "sales_count_source": "order_id",
+    "AC1": 6686.4403,
+    "AC0": 8615.4623,
+    "volume": 3406937.9144,
+    "price": 0.0,
+    "mix": -13668790.9144,
+    "delta": -10261853.0,
+    "price_pct": 0.0,
+    "units_pct": 10.9937,
+    "checks_pct": -13.8171,
+    "premium_share_b": 46.9051,
+    "premium_share_p": 21.0515,
+    "absent_products": [],
+    "customers": {
+      "available": true,
+      "active_p": 3082,
+      "active_b": 3561,
+      "regular_lost_count": 178,
+      "regular_lost_revenue": 1074587.0,
+      "lost_in_base_count": 3501,
+      "lost_in_base_revenue": 30406143.0,
+      "key_lost": [],
+      "new_p": 1900,
+      "new_prev_avg": 2172.6667
+    }
+  }
+}

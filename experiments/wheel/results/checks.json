@@ -1,0 +1,624 @@
+{
+ "rules_version": "1.0",
+ "rules_hash": "f7c3936d250a421f",
+ "problems": [
+  {
+   "problem_id": "coffee_sales_drop_delivery",
+   "period": "2026-08",
+   "before": "2026-07",
+   "targets": [
+    "channels",
+    "revenue_streams"
+   ],
+   "lowest2": [
+    "channels",
+    "customer_relationships"
+   ],
+   "drops2": [
+    [
+     "channels",
+     5.0
+    ],
+    [
+     "revenue_streams",
+     1.5999999999999996
+    ]
+   ],
+   "hit_low": [
+    "channels"
+   ],
+   "hit_drop": [
+    "channels",
+    "revenue_streams"
+   ],
+   "primary_hit": true,
+   "passed": true,
+   "scores": {
+    "customer_segments": 7.0,
+    "value_propositions": 10.0,
+    "channels": 3.9,
+    "customer_relationships": 6.0,
+    "revenue_streams": 8.4,
+    "key_resources": 8.9,
+    "key_activities": 10.0,
+    "key_partners": 9.3,
+    "cost_structure": 7.2
+   },
+   "scores_before": {
+    "customer_segments": 7.0,
+    "value_propositions": 10.0,
+    "channels": 8.9,
+    "customer_relationships": 6.0,
+    "revenue_streams": 10.0,
+    "key_resources": 8.5,
+    "key_activities": 9.9,
+    "key_partners": 9.2,
+    "cost_structure": 8.0
+   }
+  },
+  {
+   "problem_id": "stroymat_profit_drop_supplier_price",
+   "period": "2026-06",
+   "before": "2026-05",
+   "targets": [
+    "cost_structure",
+    "key_partners"
+   ],
+   "lowest2": [
+    "key_activities",
+    "key_partners"
+   ],
+   "drops2": [
+    [
+     "key_activities",
+     7.8
+    ],
+    [
+     "cost_structure",
+     3.0
+    ]
+   ],
+   "hit_low": [
+    "key_partners"
+   ],
+   "hit_drop": [
+    "cost_structure"
+   ],
+   "primary_hit": true,
+   "passed": true,
+   "scores": {
+    "customer_segments": 8.3,
+    "value_propositions": 9.4,
+    "channels": 6.9,
+    "customer_relationships": 10.0,
+    "revenue_streams": 8.0,
+    "key_resources": 5.2,
+    "key_activities": 2.2,
+    "key_partners": 3.8,
+    "cost_structure": 5.9
+   },
+   "scores_before": {
+    "customer_segments": 8.3,
+    "value_propositions": 9.5,
+    "channels": 6.0,
+    "customer_relationships": 10.0,
+    "revenue_streams": 7.8,
+    "key_resources": 5.3,
+    "key_activities": 10.0,
+    "key_partners": 4.9,
+    "cost_structure": 8.9
+   }
+  },
+  {
+   "problem_id": "agency_cash_gap_client_nonpayment",
+   "period": "2026-09",
+   "before": "2026-03",
+   "targets": [
+    "revenue_streams",
+    "customer_relationships"
+   ],
+   "lowest2": [
+    "key_resources",
+    "customer_segments"
+   ],
+   "drops2": [
+    [
+     "key_resources",
+     7.6
+    ],
+    [
+     "revenue_streams",
+     1.8999999999999995
+    ]
+   ],
+   "hit_low": [],
+   "hit_drop": [
+    "revenue_streams"
+   ],
+   "primary_hit": true,
+   "passed": true,
+   "scores": {
+    "customer_segments": 3.8,
+    "value_propositions": 7.0,
+    "channels": 6.2,
+    "customer_relationships": 10.0,
+    "revenue_streams": 6.8,
+    "key_resources": 0.0,
+    "key_activities": 10.0,
+    "key_partners": 8.2,
+    "cost_structure": 5.0
+   },
+   "scores_before": {
+    "customer_segments": 5.0,
+    "value_propositions": 7.0,
+    "channels": 4.8,
+    "customer_relationships": 10.0,
+    "revenue_streams": 8.7,
+    "key_resources": 7.6,
+    "key_activities": 10.0,
+    "key_partners": 10.0,
+    "cost_structure": 6.7
+   }
+  },
+  {
+   "problem_id": "mebel_cost_growth_logistics",
+   "period": "2026-05",
+   "before": "2026-04",
+   "targets": [
+    "cost_structure"
+   ],
+   "lowest2": [
+    "cost_structure",
+    "revenue_streams"
+   ],
+   "drops2": [
+    [
+     "cost_structure",
+     4.5
+    ],
+    [
+     "revenue_streams",
+     3.799999999999999
+    ]
+   ],
+   "hit_low": [
+    "cost_structure"
+   ],
+   "hit_drop": [
+    "cost_structure"
+   ],
+   "primary_hit": true,
+   "passed": true,
+   "scores": {
+    "customer_segments": 9.6,
+    "value_propositions": 8.5,
+    "channels": 7.1,
+    "customer_relationships": 10.0,
+    "revenue_streams": 5.4,
+    "key_resources": 5.5,
+    "key_activities": 9.6,
+    "key_partners": 5.5,
+    "cost_structure": 3.0
+   },
+   "scores_before": {
+    "customer_segments": 9.6,
+    "value_propositions": 8.9,
+    "channels": 7.0,
+    "customer_relationships": 10.0,
+    "revenue_streams": 9.2,
+    "key_resources": 5.7,
+    "key_activities": 10.0,
+    "key_partners": 5.1,
+    "cost_structure": 7.5
+   }
+  },
+  {
+   "problem_id": "cosmetics_sales_drop_premium_mix",
+   "period": "2026-09",
+   "before": "2026-08",
+   "targets": [
+    "revenue_streams",
+    "value_propositions"
+   ],
+   "lowest2": [
+    "value_propositions",
+    "revenue_streams"
+   ],
+   "drops2": [
+    [
+     "value_propositions",
+     5.4
+    ],
+    [
+     "revenue_streams",
+     3.9000000000000004
+    ]
+   ],
+   "hit_low": [
+    "revenue_streams",
+    "value_propositions"
+   ],
+   "hit_drop": [
+    "revenue_streams",
+    "value_propositions"
+   ],
+   "primary_hit": true,
+   "passed": true,
+   "scores": {
+    "customer_segments": 10.0,
+    "value_propositions": 4.1,
+    "channels": 8.5,
+    "customer_relationships": 5.6,
+    "revenue_streams": 5.4,
+    "key_resources": 9.0,
+    "key_activities": 10.0,
+    "key_partners": 6.9,
+    "cost_structure": 6.1
+   },
+   "scores_before": {
+    "customer_segments": 10.0,
+    "value_propositions": 9.5,
+    "channels": 8.8,
+    "customer_relationships": 5.5,
+    "revenue_streams": 9.3,
+    "key_resources": 8.6,
+    "key_activities": 9.9,
+    "key_partners": 6.7,
+    "cost_structure": 10.0
+   }
+  }
+ ],
+ "normal_events": [
+  {
+   "code": "summer_cold_drinks",
+   "set_id": "coffee",
+   "period": "2026-07",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "channels",
+   "max_drop": 0.1,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 0.1,
+   "passed": true
+  },
+  {
+   "code": "price_revision",
+   "set_id": "coffee",
+   "period": "2026-01",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "channels",
+   "max_drop": 0.2,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 0.2,
+   "passed": true
+  },
+  {
+   "code": "winter_low_season",
+   "set_id": "stroymat",
+   "period": "2026-01",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "channels",
+   "max_drop": 0.4,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 0.4,
+   "passed": true
+  },
+  {
+   "code": "capex_loader",
+   "set_id": "stroymat",
+   "period": "2025-04",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "key_resources",
+   "max_drop": 0.9,
+   "all_axes_max_drop_axis": "key_resources",
+   "all_axes_max_drop": 0.9,
+   "passed": true
+  },
+  {
+   "code": "returns",
+   "set_id": "stroymat",
+   "period": null,
+   "checked": false,
+   "reason": "событие без периода, по данным месяц не выделить (идёт постоянно)"
+  },
+  {
+   "code": "bonus_december",
+   "set_id": "agency",
+   "period": "2025-12",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "channels",
+   "max_drop": 0.4,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 0.4,
+   "passed": true
+  },
+  {
+   "code": "quarterly_dividends",
+   "set_id": "agency",
+   "period": "2024-04",
+   "checked": true,
+   "axes": [
+    "key_resources"
+   ],
+   "max_drop_axis": "key_resources",
+   "max_drop": 1.4,
+   "all_axes_max_drop_axis": "key_resources",
+   "all_axes_max_drop": 1.4,
+   "passed": true
+  },
+  {
+   "code": "quarterly_dividends",
+   "set_id": "agency",
+   "period": "2024-07",
+   "checked": true,
+   "axes": [
+    "key_resources"
+   ],
+   "max_drop_axis": null,
+   "max_drop": 0.0,
+   "all_axes_max_drop_axis": null,
+   "all_axes_max_drop": 0.0,
+   "passed": true
+  },
+  {
+   "code": "quarterly_dividends",
+   "set_id": "agency",
+   "period": "2024-10",
+   "checked": true,
+   "axes": [
+    "key_resources"
+   ],
+   "max_drop_axis": "key_resources",
+   "max_drop": 1.7,
+   "all_axes_max_drop_axis": "key_resources",
+   "all_axes_max_drop": 1.7,
+   "passed": true
+  },
+  {
+   "code": "quarterly_dividends",
+   "set_id": "agency",
+   "period": "2025-01",
+   "checked": true,
+   "axes": [
+    "key_resources"
+   ],
+   "max_drop_axis": "key_resources",
+   "max_drop": 1.7,
+   "all_axes_max_drop_axis": "revenue_streams",
+   "all_axes_max_drop": 3.1,
+   "passed": true
+  },
+  {
+   "code": "quarterly_dividends",
+   "set_id": "agency",
+   "period": "2025-04",
+   "checked": true,
+   "axes": [
+    "key_resources"
+   ],
+   "max_drop_axis": "key_resources",
+   "max_drop": 0.6,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 5.2,
+   "passed": true
+  },
+  {
+   "code": "quarterly_dividends",
+   "set_id": "agency",
+   "period": "2025-07",
+   "checked": true,
+   "axes": [
+    "key_resources"
+   ],
+   "max_drop_axis": null,
+   "max_drop": 0.0,
+   "all_axes_max_drop_axis": "cost_structure",
+   "all_axes_max_drop": 6.7,
+   "passed": true
+  },
+  {
+   "code": "quarterly_dividends",
+   "set_id": "agency",
+   "period": "2025-10",
+   "checked": true,
+   "axes": [
+    "key_resources"
+   ],
+   "max_drop_axis": "key_resources",
+   "max_drop": 1.0,
+   "all_axes_max_drop_axis": "key_activities",
+   "all_axes_max_drop": 6.7,
+   "passed": true
+  },
+  {
+   "code": "quarterly_dividends",
+   "set_id": "agency",
+   "period": "2026-01",
+   "checked": true,
+   "axes": [
+    "key_resources"
+   ],
+   "max_drop_axis": "key_resources",
+   "max_drop": 0.9,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 3.3,
+   "passed": true
+  },
+  {
+   "code": "capex_cnc",
+   "set_id": "mebel",
+   "period": "2026-03",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "channels",
+   "max_drop": 0.8,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 0.8,
+   "passed": true
+  },
+  {
+   "code": "loan",
+   "set_id": "mebel",
+   "period": "2026-03",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "channels",
+   "max_drop": 0.8,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 0.8,
+   "passed": true
+  },
+  {
+   "code": "december_peak",
+   "set_id": "cosmetics",
+   "period": "2025-12",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "revenue_streams",
+   "max_drop": 0.3,
+   "all_axes_max_drop_axis": "revenue_streams",
+   "all_axes_max_drop": 0.3,
+   "passed": true
+  },
+  {
+   "code": "march_8",
+   "set_id": "cosmetics",
+   "period": "2026-03",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "key_partners",
+   "max_drop": 0.5,
+   "all_axes_max_drop_axis": "key_partners",
+   "all_axes_max_drop": 0.5,
+   "passed": true
+  },
+  {
+   "code": "sunscreen_summer",
+   "set_id": "cosmetics",
+   "period": "2026-07",
+   "checked": true,
+   "axes": "all",
+   "max_drop_axis": "channels",
+   "max_drop": 0.2,
+   "all_axes_max_drop_axis": "channels",
+   "all_axes_max_drop": 0.2,
+   "passed": true
+  }
+ ],
+ "sets": {
+  "coffee": {
+   "periods": 34,
+   "coverage": {
+    "customer_pct": 0.0,
+    "channel_pct": 100.0,
+    "counterparty_pct": 100.0,
+    "inflow_pct": 99.9
+   },
+   "sources_last": {
+    "customer_segments": "profile",
+    "value_propositions": "both",
+    "channels": "both",
+    "customer_relationships": "profile",
+    "revenue_streams": "both",
+    "key_resources": "data",
+    "key_activities": "data",
+    "key_partners": "both",
+    "cost_structure": "both"
+   },
+   "mismatches_last": {}
+  },
+  "stroymat": {
+   "periods": 34,
+   "coverage": {
+    "customer_pct": 65.6,
+    "channel_pct": 100.0,
+    "counterparty_pct": 100.0,
+    "inflow_pct": 98.2
+   },
+   "sources_last": {
+    "customer_segments": "both",
+    "value_propositions": "both",
+    "channels": "both",
+    "customer_relationships": "both",
+    "revenue_streams": "both",
+    "key_resources": "both",
+    "key_activities": "data",
+    "key_partners": "both",
+    "cost_structure": "both"
+   },
+   "mismatches_last": {}
+  },
+  "agency": {
+   "periods": 34,
+   "coverage": {
+    "customer_pct": 100.0,
+    "channel_pct": 100.0,
+    "counterparty_pct": 100.0,
+    "inflow_pct": 93.6
+   },
+   "sources_last": {
+    "customer_segments": "both",
+    "value_propositions": "both",
+    "channels": "both",
+    "customer_relationships": "both",
+    "revenue_streams": "both",
+    "key_resources": "data",
+    "key_activities": "data",
+    "key_partners": "both",
+    "cost_structure": "both"
+   },
+   "mismatches_last": {}
+  },
+  "mebel": {
+   "periods": 34,
+   "coverage": {
+    "customer_pct": 100.0,
+    "channel_pct": 100.0,
+    "counterparty_pct": 100.0,
+    "inflow_pct": 98.3
+   },
+   "sources_last": {
+    "customer_segments": "both",
+    "value_propositions": "both",
+    "channels": "both",
+    "customer_relationships": "both",
+    "revenue_streams": "both",
+    "key_resources": "data",
+    "key_activities": "data",
+    "key_partners": "both",
+    "cost_structure": "both"
+   },
+   "mismatches_last": {
+    "key_partners": {
+     "profile_says": "Вы не зависите от одного поставщика",
+     "data_says": "Одному поставщику ушло 74 % платежей за товар и сырьё"
+    }
+   }
+  },
+  "cosmetics": {
+   "periods": 34,
+   "coverage": {
+    "customer_pct": 100.0,
+    "channel_pct": 100.0,
+    "counterparty_pct": 100.0,
+    "inflow_pct": 99.6
+   },
+   "sources_last": {
+    "customer_segments": "both",
+    "value_propositions": "both",
+    "channels": "both",
+    "customer_relationships": "both",
+    "revenue_streams": "both",
+    "key_resources": "data",
+    "key_activities": "data",
+    "key_partners": "both",
+    "cost_structure": "both"
+   },
+   "mismatches_last": {}
+  }
+ }
+}

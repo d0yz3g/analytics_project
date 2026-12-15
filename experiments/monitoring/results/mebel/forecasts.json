@@ -1,0 +1,274 @@
+[
+ {
+  "key": "revenue",
+  "base_period": "2026-10",
+  "method": "holt_winters",
+  "interval_level": 0.8,
+  "history_months": 34,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 61435836.0806,
+    "low": 57461050.512,
+    "high": 72827597.128
+   },
+   {
+    "period": "2026-12",
+    "value": 50822708.3063,
+    "low": 46299264.6843,
+    "high": 62548054.2733
+   },
+   {
+    "period": "2027-01",
+    "value": 37906212.8536,
+    "low": 33864493.9735,
+    "high": 49957842.071
+   }
+  ],
+  "backtest": {
+   "method": "holt_winters",
+   "mae": 5826425.1805,
+   "mae_naive": 12472992.2593,
+   "smape": 12.2692
+  },
+  "beats_naive": true
+ },
+ {
+  "key": "cogs",
+  "base_period": "2026-10",
+  "method": "holt_winters",
+  "interval_level": 0.8,
+  "history_months": 34,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 32254543.8234,
+    "low": 30161664.4067,
+    "high": 38055714.3755
+   },
+   {
+    "period": "2026-12",
+    "value": 26768914.8873,
+    "low": 24394522.3862,
+    "high": 32757201.9658
+   },
+   {
+    "period": "2027-01",
+    "value": 19929144.0809,
+    "low": 17780357.5878,
+    "high": 26103943.8828
+   }
+  ],
+  "backtest": {
+   "method": "holt_winters",
+   "mae": 2993903.6784,
+   "mae_naive": 6482916.6567,
+   "smape": 12.0735
+  },
+  "beats_naive": true
+ },
+ {
+  "key": "opex",
+  "base_period": "2026-10",
+  "method": "holt_damped",
+  "interval_level": 0.8,
+  "history_months": 34,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 23519036.8012,
+    "low": 22775070.8817,
+    "high": 26791279.7791
+   },
+   {
+    "period": "2026-12",
+    "value": 24091195.2886,
+    "low": 23214216.35,
+    "high": 27668742.6672
+   },
+   {
+    "period": "2027-01",
+    "value": 24660492.9835,
+    "low": 24438171.9325,
+    "high": 28119510.4588
+   }
+  ],
+  "backtest": {
+   "method": "holt_damped",
+   "mae": 1876902.053,
+   "mae_naive": 1925177.4952,
+   "smape": 9.1322
+  },
+  "beats_naive": true
+ },
+ {
+  "key": "profit",
+  "base_period": "2026-10",
+  "method": "holt_winters",
+  "interval_level": 0.8,
+  "history_months": 34,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 5875085.8264,
+    "low": 283467.8772,
+    "high": 7702339.1094
+   },
+   {
+    "period": "2026-12",
+    "value": 2845245.461,
+    "low": -2644198.1155,
+    "high": 4697502.9386
+   },
+   {
+    "period": "2027-01",
+    "value": -6324328.9696,
+    "low": -13291713.0522,
+    "high": -4974155.1791
+   }
+  ],
+  "backtest": {
+   "method": "holt_winters",
+   "mae": 3016215.5218,
+   "mae_naive": 5668736.0222,
+   "smape": 115.7691
+  },
+  "beats_naive": true
+ },
+ {
+  "key": "cash_in",
+  "base_period": "2026-10",
+  "method": "seasonal_adj",
+  "interval_level": 0.8,
+  "history_months": 34,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 73901253.6712,
+    "low": 66584273.1211,
+    "high": 82291057.2321
+   },
+   {
+    "period": "2026-12",
+    "value": 63821191.7909,
+    "low": 53781754.0352,
+    "high": 70355972.7464
+   },
+   {
+    "period": "2027-01",
+    "value": 38283732.8031,
+    "low": 27389536.6702,
+    "high": 45558559.535
+   }
+  ],
+  "backtest": {
+   "method": "seasonal_adj",
+   "mae": 6799895.5596,
+   "mae_naive": 11477866.037,
+   "smape": 13.3237
+  },
+  "beats_naive": true
+ },
+ {
+  "key": "cash_out",
+  "base_period": "2026-10",
+  "method": "holt_winters",
+  "interval_level": 0.8,
+  "history_months": 34,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 60933716.0056,
+    "low": 55574745.8864,
+    "high": 70087744.0423
+   },
+   {
+    "period": "2026-12",
+    "value": 53357892.169,
+    "low": 49919415.0168,
+    "high": 62421969.6748
+   },
+   {
+    "period": "2027-01",
+    "value": 50813227.0031,
+    "low": 48785052.7075,
+    "high": 59567610.8661
+   }
+  ],
+  "backtest": {
+   "method": "holt_winters",
+   "mae": 5012655.4194,
+   "mae_naive": 10461459.8989,
+   "smape": 9.7377
+  },
+  "beats_naive": true
+ },
+ {
+  "key": "net_cash_flow",
+  "base_period": "2026-10",
+  "method": "seasonal_naive",
+  "interval_level": 0.8,
+  "history_months": 34,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 16444537.75,
+    "low": 9156050.246,
+    "high": 20315119.904
+   },
+   {
+    "period": "2026-12",
+    "value": 13289396.42,
+    "low": 5923230.622,
+    "high": 17721466.358
+   },
+   {
+    "period": "2027-01",
+    "value": -10063929.57,
+    "low": -17507773.662,
+    "high": -7570269.988
+   }
+  ],
+  "backtest": {
+   "method": "seasonal_naive",
+   "mae": 4599707.11,
+   "mae_naive": 9302596.3885,
+   "smape": 128.7592
+  },
+  "beats_naive": true
+ },
+ {
+  "key": "cash_balance",
+  "base_period": "2026-10",
+  "method": "derived:seasonal_naive",
+  "interval_level": 0.8,
+  "history_months": 34,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 39359740.49,
+    "low": 32071252.986,
+    "high": 43230322.644
+   },
+   {
+    "period": "2026-12",
+    "value": 52649136.91,
+    "low": 37994483.608,
+    "high": 60951789.002
+   },
+   {
+    "period": "2027-01",
+    "value": 42585207.34,
+    "low": 20486709.946,
+    "high": 53381519.014
+   }
+  ],
+  "backtest": {
+   "method": "derived:seasonal_naive",
+   "mae": 4599707.11,
+   "mae_naive": 9302596.3885,
+   "smape": 128.7592
+  },
+  "beats_naive": true
+ }
+]

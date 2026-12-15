@@ -1,0 +1,215 @@
+{
+  "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+  "problem_type": "cash_gap",
+  "period": "2026-09",
+  "baseline_period": "2025-09",
+  "baseline_kind": "same_period_last_year",
+  "trigger": "manual",
+  "anomaly_id": null,
+  "profile_version": 1,
+  "headline": {
+    "metric": "cash_balance",
+    "change_abs": -25048227.51,
+    "change_pct": -113.83
+  },
+  "decomposition": [
+    {
+      "factor": "inflow",
+      "contribution_abs": -18966573.78,
+      "contribution_pct": 61.33
+    },
+    {
+      "factor": "outflow",
+      "contribution_abs": -956641.63,
+      "contribution_pct": 3.09
+    },
+    {
+      "factor": "large_payments",
+      "contribution_abs": -11000000.0,
+      "contribution_pct": 35.57
+    }
+  ],
+  "decomposition_target": -30923215.4,
+  "hot_spots": [
+    {
+      "dimension": "customer",
+      "member": "ТОО «Альфа Ритейл Групп»",
+      "contribution_abs": -16780150.59,
+      "share_pct": 90.54,
+      "measure": "unpaid"
+    },
+    {
+      "dimension": "customer",
+      "member": "ТОО «Логистик Про»",
+      "contribution_abs": -1891394.75,
+      "share_pct": 10.21,
+      "measure": "unpaid"
+    },
+    {
+      "dimension": "customer",
+      "member": "ТОО «Строй-Инвест»",
+      "contribution_abs": -933120.0,
+      "share_pct": 5.03,
+      "measure": "unpaid"
+    },
+    {
+      "dimension": "category",
+      "member": "Дивиденды собственнику",
+      "contribution_abs": 11000000.0,
+      "share_pct": 48.73,
+      "measure": "cost"
+    },
+    {
+      "dimension": "category",
+      "member": "Зарплата",
+      "contribution_abs": 7512491.76,
+      "share_pct": 33.28,
+      "measure": "cost"
+    },
+    {
+      "dimension": "category",
+      "member": "Подрядчики",
+      "contribution_abs": 1081632.55,
+      "share_pct": 4.79,
+      "measure": "cost"
+    },
+    {
+      "dimension": "counterparty",
+      "member": "ТОО «Альфа Ритейл Групп»",
+      "contribution_abs": -13980320.0,
+      "share_pct": 197.28,
+      "measure": "inflow"
+    },
+    {
+      "dimension": "counterparty",
+      "member": "ТОО «Логистик Про»",
+      "contribution_abs": -5532904.0,
+      "share_pct": 78.08,
+      "measure": "inflow"
+    },
+    {
+      "dimension": "counterparty",
+      "member": "ИП «Студия красоты Айым»",
+      "contribution_abs": -3878031.0,
+      "share_pct": 54.72,
+      "measure": "inflow"
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "h_cash_gap_receivables_delay",
+      "text_ru": "Возможно, клиент «ТОО «Альфа Ритейл Групп»» задерживает оплату: продажи ему есть, а денег от него поступило меньше обычного.",
+      "evidence": [
+        "Клиенту «ТОО «Альфа Ритейл Групп»» за 6 мес. продано на 20 295 360, оплачено 3 382 560; при обычной доле оплаты 99,3 % ожидалось 20 162 711",
+        "Недополучено от клиента: 16 780 151 (85,6 % всех недоплат)",
+        "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет medium)"
+      ],
+      "confidence": "high"
+    },
+    {
+      "code": "h_cash_gap_inflow_lag",
+      "text_ru": "Деньги поступают хуже, чем идут продажи: возможно, растёт долг клиентов перед вами.",
+      "evidence": [
+        "Поступления: 156 153 600 → 149 067 160 (-4,5 %), продажи: 157 785 600 → 169 789 896 (+7,6 %)",
+        "Вклад поступлений в ухудшение потока: 61,3 %",
+        "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет medium)"
+      ],
+      "confidence": "high"
+    },
+    {
+      "code": "h_cash_gap_large_payments",
+      "text_ru": "Заметную часть денег забрали крупные или разовые платежи: оборудование, кредит, выплаты собственнику, необычно большие счета.",
+      "evidence": [
+        "Крупные и разовые платежи: 12 000 000 → 23 000 000 (35,6 % ухудшения)",
+        "В том числе кредиты и выплаты собственнику 23 000 000 против 12 000 000"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "data_quality": {
+    "rows_used": 1102,
+    "rows_dropped": 0,
+    "notes": [
+      "Окно 12 месяцев: ожидание = прошлогоднее окно, приведённое к объёму продаж, без поправки на тренд последних месяцев; отклонение в оценке совпадает с суммой разложения",
+      "Разложение cash_gap: отклонение чистого потока окна от ожидаемого (база, приведённая к объёму продаж)"
+    ]
+  },
+  "assessment": {
+    "status": "confirmed",
+    "severity": "high",
+    "headline_value": -3043183.24,
+    "headline_baseline_value": 22005044.27,
+    "expected": {
+      "expected": 5874987.89,
+      "sigma": 18217039.88897,
+      "z": -1.6975,
+      "method": "activity:none",
+      "scale": "diff",
+      "dev_abs": -30923215.4,
+      "dev_pct": -526.3537
+    },
+    "profile_dimensions": [
+      "customer"
+    ],
+    "hot_spots_detail": [
+      {
+        "dimension": "customer",
+        "member": "ТОО «Альфа Ритейл Групп»",
+        "value": 3382560.0,
+        "baseline_value": 20162710.59
+      },
+      {
+        "dimension": "customer",
+        "member": "ТОО «Логистик Про»",
+        "value": 4199040.0,
+        "baseline_value": 6090434.75
+      },
+      {
+        "dimension": "customer",
+        "member": "ТОО «Строй-Инвест»",
+        "value": 4665600.0,
+        "baseline_value": 5598720.0
+      },
+      {
+        "dimension": "category",
+        "member": "Дивиденды собственнику",
+        "value": 23000000.0,
+        "baseline_value": 12000000.0
+      },
+      {
+        "dimension": "category",
+        "member": "Зарплата",
+        "value": 98745261.06,
+        "baseline_value": 91232769.3
+      },
+      {
+        "dimension": "category",
+        "member": "Подрядчики",
+        "value": 8894642.88,
+        "baseline_value": 7813010.33
+      },
+      {
+        "dimension": "counterparty",
+        "member": "ТОО «Альфа Ритейл Групп»",
+        "value": 22675680.0,
+        "baseline_value": 36656000.0
+      },
+      {
+        "dimension": "counterparty",
+        "member": "ТОО «Логистик Про»",
+        "value": 9422456.0,
+        "baseline_value": 14955360.0
+      },
+      {
+        "dimension": "counterparty",
+        "member": "ИП «Студия красоты Айым»",
+        "value": 6393969.0,
+        "baseline_value": 10272000.0
+      }
+    ]
+  },
+  "summary_ru": null,
+  "llm_used_fallback": null,
+  "llm_numbers_verified": null,
+  "created_at": "2026-11-23T00:00:00Z"
+}

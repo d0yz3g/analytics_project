@@ -1,0 +1,101 @@
+[
+ {
+  "upload_id": "c3be6ddb-4b0e-438d-aea6-8d7b38f614c0",
+  "kind": "sales",
+  "filename": "sales_all.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "order_id": "order_id"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 430,
+  "rows_loaded": 430,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "quantity",
+    "count": 56,
+    "example_rows": [
+     2,
+     3,
+     4,
+     5,
+     28
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «quantity»: 56 строк. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:21Z",
+  "finished_at": "2026-12-09T08:54:21Z",
+  "summary_ru": "Загружено 430 из 430 строк. Период: 2024-01 — 2026-10. Предупреждений: 1.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "e987cdc4-2581-4549-99df-2a6850c3b677",
+  "kind": "money",
+  "filename": "money_all.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 672,
+  "rows_loaded": 672,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 70,
+    "example_rows": [
+     3,
+     8,
+     14,
+     26,
+     32
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 70 (10%)."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:21Z",
+  "finished_at": "2026-12-09T08:54:22Z",
+  "summary_ru": "Загружено 672 из 672 строк. Период: 2024-01 — 2026-10. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ }
+]

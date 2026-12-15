@@ -1,0 +1,386 @@
+[
+ {
+  "upload_id": "c5689998-f8d6-4e8c-87da-a6280fbedd04",
+  "kind": "sales",
+  "filename": "sales_2024.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "sheet": "Продажи",
+   "header_row": 1
+  },
+  "rows_total": 14790,
+  "rows_loaded": 14790,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "customer",
+    "count": 10090,
+    "example_rows": [
+     2,
+     7,
+     8,
+     9,
+     10
+    ],
+    "message_ru": "В столбце «customer» пустых значений: 10090 (68%)."
+   },
+   {
+    "code": "returns",
+    "severity": "warning",
+    "column": null,
+    "count": 95,
+    "example_rows": [
+     234,
+     550,
+     563,
+     640,
+     771
+    ],
+    "message_ru": "Возвратов (отрицательные количество и сумма): 95. Они вычитаются из выручки."
+   },
+   {
+    "code": "exact_duplicates",
+    "severity": "warning",
+    "column": null,
+    "count": 74,
+    "example_rows": [
+     355,
+     391,
+     445,
+     982,
+     1071
+    ],
+    "message_ru": "74 строки полностью совпадают с другими строками файла. Они сохранены (одинаковые продажи бывают), но если это двойной ввод, удалите повторы в файле и загрузите его снова."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2024-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:15Z",
+  "finished_at": "2026-12-09T08:54:17Z",
+  "summary_ru": "Загружено 14790 из 14790 строк. Период: 2024-01 — 2024-12. Предупреждений: 3.",
+  "exact_duplicate_rows": 74
+ },
+ {
+  "upload_id": "2bc23cef-8b65-4238-a4c5-2314d2e8ea64",
+  "kind": "sales",
+  "filename": "sales_2025.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "sheet": "Продажи",
+   "header_row": 1
+  },
+  "rows_total": 15465,
+  "rows_loaded": 15465,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "customer",
+    "count": 10465,
+    "example_rows": [
+     2,
+     3,
+     4,
+     6,
+     8
+    ],
+    "message_ru": "В столбце «customer» пустых значений: 10465 (68%)."
+   },
+   {
+    "code": "returns",
+    "severity": "warning",
+    "column": null,
+    "count": 106,
+    "example_rows": [
+     79,
+     130,
+     155,
+     357,
+     491
+    ],
+    "message_ru": "Возвратов (отрицательные количество и сумма): 106. Они вычитаются из выручки."
+   },
+   {
+    "code": "exact_duplicates",
+    "severity": "warning",
+    "column": null,
+    "count": 79,
+    "example_rows": [
+     145,
+     341,
+     645,
+     838,
+     1198
+    ],
+    "message_ru": "79 строк полностью совпадают с другими строками файла. Они сохранены (одинаковые продажи бывают), но если это двойной ввод, удалите повторы в файле и загрузите его снова."
+   }
+  ],
+  "period_from": "2025-01",
+  "period_to": "2025-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:17Z",
+  "finished_at": "2026-12-09T08:54:19Z",
+  "summary_ru": "Загружено 15465 из 15465 строк. Период: 2025-01 — 2025-12. Предупреждений: 3.",
+  "exact_duplicate_rows": 79
+ },
+ {
+  "upload_id": "19c7b885-bafd-473d-ae90-6a6168302dbb",
+  "kind": "sales",
+  "filename": "sales_2026.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "customer": "customer",
+    "channel": "channel",
+    "unit_cost": "unit_cost",
+    "order_id": "order_id"
+   },
+   "sheet": "Продажи",
+   "header_row": 1
+  },
+  "rows_total": 14794,
+  "rows_loaded": 14794,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "customer",
+    "count": 9943,
+    "example_rows": [
+     2,
+     3,
+     4,
+     7,
+     11
+    ],
+    "message_ru": "В столбце «customer» пустых значений: 9943 (67%)."
+   },
+   {
+    "code": "returns",
+    "severity": "warning",
+    "column": null,
+    "count": 106,
+    "example_rows": [
+     339,
+     475,
+     655,
+     674,
+     767
+    ],
+    "message_ru": "Возвратов (отрицательные количество и сумма): 106. Они вычитаются из выручки."
+   },
+   {
+    "code": "exact_duplicates",
+    "severity": "warning",
+    "column": null,
+    "count": 91,
+    "example_rows": [
+     1163,
+     1277,
+     1359,
+     1464,
+     1672
+    ],
+    "message_ru": "91 строка полностью совпадают с другими строками файла. Они сохранены (одинаковые продажи бывают), но если это двойной ввод, удалите повторы в файле и загрузите его снова."
+   }
+  ],
+  "period_from": "2026-01",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:19Z",
+  "finished_at": "2026-12-09T08:54:20Z",
+  "summary_ru": "Загружено 14794 из 14794 строк. Период: 2026-01 — 2026-10. Предупреждений: 3.",
+  "exact_duplicate_rows": 91
+ },
+ {
+  "upload_id": "cd76203b-1521-46a6-81ba-982765964b76",
+  "kind": "money",
+  "filename": "money_2024.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "sheet": "Деньги",
+   "header_row": 1,
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 3490,
+  "rows_loaded": 3490,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 390,
+    "example_rows": [
+     2,
+     8,
+     9,
+     10,
+     11
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 390 (11%)."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2024-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:20Z",
+  "finished_at": "2026-12-09T08:54:20Z",
+  "summary_ru": "Загружено 3490 из 3490 строк. Период: 2024-01 — 2024-12. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "db8f71a7-6c91-4138-a9bc-97cae4531237",
+  "kind": "money",
+  "filename": "money_2025.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "sheet": "Деньги",
+   "header_row": 1,
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 3751,
+  "rows_loaded": 3751,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 389,
+    "example_rows": [
+     2,
+     13,
+     20,
+     27,
+     32
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 389 (10%)."
+   }
+  ],
+  "period_from": "2025-01",
+  "period_to": "2025-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:20Z",
+  "finished_at": "2026-12-09T08:54:21Z",
+  "summary_ru": "Загружено 3751 из 3751 строки. Период: 2025-01 — 2025-12. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "c56b5f95-43bc-43df-b32f-f69dd337a1b1",
+  "kind": "money",
+  "filename": "money_2026.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "sheet": "Деньги",
+   "header_row": 1,
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 3298,
+  "rows_loaded": 3298,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 324,
+    "example_rows": [
+     2,
+     13,
+     24,
+     28,
+     34
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 324 (10%)."
+   }
+  ],
+  "period_from": "2026-01",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:21Z",
+  "finished_at": "2026-12-09T08:54:21Z",
+  "summary_ru": "Загружено 3298 из 3298 строк. Период: 2026-01 — 2026-10. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ }
+]

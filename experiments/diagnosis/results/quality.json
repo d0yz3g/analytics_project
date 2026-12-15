@@ -1,0 +1,3646 @@
+{
+  "config": {
+    "z_threshold": 2.5,
+    "materiality_pct": 5.0,
+    "cost_materiality_pct": 10.0,
+    "first_year_z_factor": 1.5,
+    "first_year_mat_factor": 2.0,
+    "profit_materiality_rev_pct": 1.0,
+    "cash_runway_months": 1.0,
+    "min_sigma_rel": 0.02,
+    "min_residuals": 6,
+    "use_seasonality": true,
+    "top_k_per_dimension": 3,
+    "min_dimension_coverage": 0.5,
+    "member_ratio_clip": [
+      0.5,
+      2.0
+    ],
+    "regular_months": 3,
+    "regular_min_hits": 2,
+    "key_customer_share_pct": 10.0,
+    "receivables_lookback": 6,
+    "receivables_history": 12,
+    "large_payment_factor": 2.0,
+    "large_payment_history": 12,
+    "elasticity_history": 24,
+    "fixed_cv_strict": 0.1,
+    "fixed_cv_loose": 0.3,
+    "fixed_corr": 0.5
+  },
+  "variants": {
+    "full": {
+      "positives": [
+        {
+          "problem_id": "coffee_sales_drop_delivery",
+          "problem_type": "sales_drop",
+          "variant": "full",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": -3.067,
+          "dominant_factor": "volume",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_channel_drop",
+            "h_sales_drop_demand_volume"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "coffee_sales_drop_delivery",
+          "problem_type": "sales_drop",
+          "variant": "full",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": -5.6162,
+          "dominant_factor": "volume",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_channel_drop",
+            "h_sales_drop_demand_volume",
+            "h_sales_drop_price_increase_before_drop"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "stroymat_profit_drop_supplier_price",
+          "problem_type": "profit_drop",
+          "variant": "full",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": -4.1666,
+          "dominant_factor": "cogs",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_profit_drop_purchase_price_growth",
+            "h_profit_drop_supplier_price"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "stroymat_profit_drop_supplier_price",
+          "problem_type": "profit_drop",
+          "variant": "full",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": -6.4022,
+          "dominant_factor": "cogs",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_profit_drop_purchase_price_growth",
+            "h_profit_drop_supplier_price"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "agency_cash_gap_client_nonpayment",
+          "problem_type": "cash_gap",
+          "variant": "full",
+          "baseline_kind": "same_period_last_year",
+          "primary": true,
+          "status": "confirmed",
+          "z": -1.6975,
+          "dominant_factor": "inflow",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 7,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cash_gap_receivables_delay",
+            "h_cash_gap_inflow_lag",
+            "h_cash_gap_large_payments"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "agency_cash_gap_client_nonpayment",
+          "problem_type": "cash_gap",
+          "variant": "full",
+          "baseline_kind": "prev_period",
+          "primary": false,
+          "status": "confirmed",
+          "z": -0.6125,
+          "dominant_factor": "inflow",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": false,
+          "hot_spot_overall_rank": null,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cash_gap_receivables_delay",
+            "h_cash_gap_inflow_lag"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "mebel_cost_growth_logistics",
+          "problem_type": "cost_growth",
+          "variant": "full",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": 4.2619,
+          "dominant_factor": "category_growth",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cost_growth_logistics_cost_growth",
+            "h_cost_growth_supplier_tariff",
+            "h_cost_growth_marketing_cost_growth"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "mebel_cost_growth_logistics",
+          "problem_type": "cost_growth",
+          "variant": "full",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": 2.5424,
+          "dominant_factor": "category_growth",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cost_growth_logistics_cost_growth",
+            "h_cost_growth_supplier_tariff"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "cosmetics_sales_drop_premium_mix",
+          "problem_type": "sales_drop",
+          "variant": "full",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": -5.7752,
+          "dominant_factor": "mix",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_premium_shift",
+            "h_sales_drop_product_drop"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "cosmetics_sales_drop_premium_mix",
+          "problem_type": "sales_drop",
+          "variant": "full",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": -5.3539,
+          "dominant_factor": "mix",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_premium_shift",
+            "h_sales_drop_product_drop"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        }
+      ],
+      "positives_summary": {
+        "checks": 10,
+        "primary_checks": 5,
+        "recall_primary": 1.0,
+        "recall_all_baselines": 0.9,
+        "status_confirmed_primary": 1.0,
+        "factor_ok_primary": 1.0,
+        "hot_spot_top1_primary": 1.0,
+        "hot_spot_overall_top1_primary": 0.8,
+        "member_overall_top1_primary": 1.0,
+        "hypothesis_top1_primary": 1.0,
+        "hypothesis_top3_primary": 1.0
+      },
+      "negatives": {
+        "runs": 696,
+        "false_alarms": 9,
+        "false_alarm_rate": 0.0129,
+        "by_problem_type": {
+          "sales_drop": {
+            "runs": 174,
+            "false_alarms": 3,
+            "rate": 0.0172
+          },
+          "profit_drop": {
+            "runs": 174,
+            "false_alarms": 1,
+            "rate": 0.0057
+          },
+          "cash_gap": {
+            "runs": 174,
+            "false_alarms": 2,
+            "rate": 0.0115
+          },
+          "cost_growth": {
+            "runs": 174,
+            "false_alarms": 3,
+            "rate": 0.0172
+          }
+        },
+        "by_status": {
+          "no_deterioration": 377,
+          "not_significant": 238,
+          "insufficient_history": 69,
+          "confirmed": 9,
+          "expected_change": 3
+        },
+        "schema_failures": 0,
+        "rule_failures": 0,
+        "false_alarm_list": [
+          {
+            "set_id": "agency",
+            "period": "2025-05",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.7812,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "agency",
+            "period": "2025-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -2.6208,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "agency",
+            "period": "2025-07",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -2.8499,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "mebel",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.077,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2025-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -4.5295,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2025-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -7.2742,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 2.994,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 2.7673,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "confirmed",
+            "z": 5.4578,
+            "schema_ok": true,
+            "rules_ok": true
+          }
+        ]
+      },
+      "normal_events": {
+        "runs": 78,
+        "false_alarms": 0,
+        "false_alarm_rate": 0.0,
+        "explained_as_expected": 3,
+        "rows": [
+          {
+            "event": "summer_cold_drinks",
+            "set_id": "coffee",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.9034,
+            "raw_change_pct": -0.15
+          },
+          {
+            "event": "summer_cold_drinks",
+            "set_id": "coffee",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -0.6234,
+            "raw_change_pct": 12.1
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.8397,
+            "raw_change_pct": 4.66
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.6288,
+            "raw_change_pct": 14.2
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.8068,
+            "raw_change_pct": -9.86
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -0.3219,
+            "raw_change_pct": 11.06
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 2.8572,
+            "raw_change_pct": 13.99
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 3.7977,
+            "raw_change_pct": 42.26
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.6136,
+            "raw_change_pct": -151.78
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.1053,
+            "raw_change_pct": 54.79
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.5831,
+            "raw_change_pct": -19.07
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.1997,
+            "raw_change_pct": 25.34
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.597,
+            "raw_change_pct": 200.75
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -0.1377,
+            "raw_change_pct": 374.0
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.0393,
+            "raw_change_pct": 5.78
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 11.58
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.5895,
+            "raw_change_pct": -33.33
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 43.01
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.1842,
+            "raw_change_pct": 16.93
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 16.46
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.6891,
+            "raw_change_pct": 8.9
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 7.01
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.933,
+            "raw_change_pct": 15.8
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 50.35
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.9978,
+            "raw_change_pct": 63.67
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 6.86
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "expected_change",
+            "z": -0.2717,
+            "raw_change_pct": 40.78
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.2809,
+            "raw_change_pct": 8.01
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.7318,
+            "raw_change_pct": -108.32
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4149,
+            "raw_change_pct": 86.86
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.8326,
+            "raw_change_pct": 23.88
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 16.98
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -1.528,
+            "raw_change_pct": -24.36
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": -1.6895,
+            "raw_change_pct": 4.42
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.5834,
+            "raw_change_pct": 1125.83
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.4617,
+            "raw_change_pct": 219.9
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.4421,
+            "raw_change_pct": -37.78
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 8.98
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.23,
+            "raw_change_pct": 19.19
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 1.2083,
+            "raw_change_pct": 17.64
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.7627,
+            "raw_change_pct": -9.4
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 93.99
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.704,
+            "raw_change_pct": 617.98
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -0.1529,
+            "raw_change_pct": 4.43
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.4752,
+            "raw_change_pct": -3.09
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.3842,
+            "raw_change_pct": 20.27
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.7877,
+            "raw_change_pct": 13.14
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 74.16
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.2593,
+            "raw_change_pct": -45.96
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.624,
+            "raw_change_pct": 3328.21
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.7627,
+            "raw_change_pct": -9.4
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 93.99
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.23,
+            "raw_change_pct": 19.19
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 1.2083,
+            "raw_change_pct": 17.64
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.7877,
+            "raw_change_pct": 13.14
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 74.16
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.4752,
+            "raw_change_pct": -3.09
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.3842,
+            "raw_change_pct": 20.27
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.2003,
+            "raw_change_pct": 41.92
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.5451,
+            "raw_change_pct": 20.07
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.3917,
+            "raw_change_pct": 52.61
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.7514,
+            "raw_change_pct": 23.08
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "expected_change",
+            "z": 0.4636,
+            "raw_change_pct": -53.5
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4502,
+            "raw_change_pct": 24.27
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "expected_change",
+            "z": -1.9081,
+            "raw_change_pct": -94.51
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -1.0607,
+            "raw_change_pct": 1178.23
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.2214,
+            "raw_change_pct": 63.26
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4641,
+            "raw_change_pct": 24.4
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.8613,
+            "raw_change_pct": 112.82
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4341,
+            "raw_change_pct": 24.1
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.5763,
+            "raw_change_pct": -35.18
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.5139,
+            "raw_change_pct": 28.7
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.3886,
+            "raw_change_pct": -70.97
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4093,
+            "raw_change_pct": 180.78
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.0945,
+            "raw_change_pct": 5.89
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -1.0994,
+            "raw_change_pct": 18.75
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-08",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.4212,
+            "raw_change_pct": 1.99
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-08",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.3233,
+            "raw_change_pct": 21.79
+          }
+        ]
+      }
+    },
+    "no_profile": {
+      "positives": [
+        {
+          "problem_id": "coffee_sales_drop_delivery",
+          "problem_type": "sales_drop",
+          "variant": "no_profile",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": -3.067,
+          "dominant_factor": "volume",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_channel_drop",
+            "h_sales_drop_demand_volume"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "coffee_sales_drop_delivery",
+          "problem_type": "sales_drop",
+          "variant": "no_profile",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": -5.6162,
+          "dominant_factor": "volume",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_channel_drop",
+            "h_sales_drop_demand_volume",
+            "h_sales_drop_price_increase_before_drop"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "stroymat_profit_drop_supplier_price",
+          "problem_type": "profit_drop",
+          "variant": "no_profile",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": -4.1666,
+          "dominant_factor": "cogs",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": false,
+          "hot_spot_overall_rank": null,
+          "member_overall_rank": null,
+          "dimension_built": false,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_profit_drop_purchase_price_growth"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "stroymat_profit_drop_supplier_price",
+          "problem_type": "profit_drop",
+          "variant": "no_profile",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": -6.4022,
+          "dominant_factor": "cogs",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": false,
+          "hot_spot_overall_rank": null,
+          "member_overall_rank": null,
+          "dimension_built": false,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_profit_drop_purchase_price_growth"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "agency_cash_gap_client_nonpayment",
+          "problem_type": "cash_gap",
+          "variant": "no_profile",
+          "baseline_kind": "same_period_last_year",
+          "primary": true,
+          "status": "confirmed",
+          "z": -1.6975,
+          "dominant_factor": "inflow",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 4,
+          "member_overall_rank": 4,
+          "dimension_built": true,
+          "hypothesis_rank": null,
+          "hypotheses": [
+            "h_cash_gap_inflow_lag",
+            "h_cash_gap_large_payments"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "agency_cash_gap_client_nonpayment",
+          "problem_type": "cash_gap",
+          "variant": "no_profile",
+          "baseline_kind": "prev_period",
+          "primary": false,
+          "status": "confirmed",
+          "z": -0.6125,
+          "dominant_factor": "inflow",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": false,
+          "hot_spot_overall_rank": null,
+          "member_overall_rank": null,
+          "dimension_built": true,
+          "hypothesis_rank": null,
+          "hypotheses": [
+            "h_cash_gap_inflow_lag"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "mebel_cost_growth_logistics",
+          "problem_type": "cost_growth",
+          "variant": "no_profile",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": 4.2619,
+          "dominant_factor": "category_growth",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cost_growth_logistics_cost_growth",
+            "h_cost_growth_marketing_cost_growth"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "mebel_cost_growth_logistics",
+          "problem_type": "cost_growth",
+          "variant": "no_profile",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": 2.5424,
+          "dominant_factor": "category_growth",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cost_growth_logistics_cost_growth"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "cosmetics_sales_drop_premium_mix",
+          "problem_type": "sales_drop",
+          "variant": "no_profile",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": -5.7752,
+          "dominant_factor": "mix",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_premium_shift",
+            "h_sales_drop_product_drop"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "cosmetics_sales_drop_premium_mix",
+          "problem_type": "sales_drop",
+          "variant": "no_profile",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": -5.3539,
+          "dominant_factor": "mix",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_premium_shift",
+            "h_sales_drop_product_drop"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        }
+      ],
+      "positives_summary": {
+        "checks": 10,
+        "primary_checks": 5,
+        "recall_primary": 0.8,
+        "recall_all_baselines": 0.7,
+        "status_confirmed_primary": 1.0,
+        "factor_ok_primary": 1.0,
+        "hot_spot_top1_primary": 0.8,
+        "hot_spot_overall_top1_primary": 0.6,
+        "member_overall_top1_primary": 0.6,
+        "hypothesis_top1_primary": 0.8,
+        "hypothesis_top3_primary": 0.8
+      },
+      "negatives": {
+        "runs": 696,
+        "false_alarms": 9,
+        "false_alarm_rate": 0.0129,
+        "by_problem_type": {
+          "sales_drop": {
+            "runs": 174,
+            "false_alarms": 3,
+            "rate": 0.0172
+          },
+          "profit_drop": {
+            "runs": 174,
+            "false_alarms": 1,
+            "rate": 0.0057
+          },
+          "cash_gap": {
+            "runs": 174,
+            "false_alarms": 2,
+            "rate": 0.0115
+          },
+          "cost_growth": {
+            "runs": 174,
+            "false_alarms": 3,
+            "rate": 0.0172
+          }
+        },
+        "by_status": {
+          "no_deterioration": 377,
+          "not_significant": 238,
+          "insufficient_history": 69,
+          "confirmed": 9,
+          "expected_change": 3
+        },
+        "schema_failures": 0,
+        "rule_failures": 0,
+        "false_alarm_list": [
+          {
+            "set_id": "agency",
+            "period": "2025-05",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.7812,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "agency",
+            "period": "2025-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -2.6208,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "agency",
+            "period": "2025-07",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -2.8499,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "mebel",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.077,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2025-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -4.5295,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2025-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -7.2742,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 2.994,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 2.7673,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "confirmed",
+            "z": 5.4578,
+            "schema_ok": true,
+            "rules_ok": true
+          }
+        ]
+      },
+      "normal_events": {
+        "runs": 78,
+        "false_alarms": 0,
+        "false_alarm_rate": 0.0,
+        "explained_as_expected": 3,
+        "rows": [
+          {
+            "event": "summer_cold_drinks",
+            "set_id": "coffee",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.9034,
+            "raw_change_pct": -0.15
+          },
+          {
+            "event": "summer_cold_drinks",
+            "set_id": "coffee",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -0.6234,
+            "raw_change_pct": 12.1
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.8397,
+            "raw_change_pct": 4.66
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.6288,
+            "raw_change_pct": 14.2
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.8068,
+            "raw_change_pct": -9.86
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -0.3219,
+            "raw_change_pct": 11.06
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 2.8572,
+            "raw_change_pct": 13.99
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 3.7977,
+            "raw_change_pct": 42.26
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.6136,
+            "raw_change_pct": -151.78
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.1053,
+            "raw_change_pct": 54.79
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.5831,
+            "raw_change_pct": -19.07
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.1997,
+            "raw_change_pct": 25.34
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.597,
+            "raw_change_pct": 200.75
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -0.1377,
+            "raw_change_pct": 374.0
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.0393,
+            "raw_change_pct": 5.78
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 11.58
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.5895,
+            "raw_change_pct": -33.33
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 43.01
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.1842,
+            "raw_change_pct": 16.93
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 16.46
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.6891,
+            "raw_change_pct": 8.9
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 7.01
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.933,
+            "raw_change_pct": 15.8
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 50.35
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.9978,
+            "raw_change_pct": 63.67
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 6.86
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "expected_change",
+            "z": -0.2717,
+            "raw_change_pct": 40.78
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.2809,
+            "raw_change_pct": 8.01
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.7318,
+            "raw_change_pct": -108.32
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4149,
+            "raw_change_pct": 86.86
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.8326,
+            "raw_change_pct": 23.88
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 16.98
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -1.528,
+            "raw_change_pct": -24.36
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": -1.6895,
+            "raw_change_pct": 4.42
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.5834,
+            "raw_change_pct": 1125.83
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.4617,
+            "raw_change_pct": 219.9
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.4421,
+            "raw_change_pct": -37.78
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 8.98
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.23,
+            "raw_change_pct": 19.19
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 1.2083,
+            "raw_change_pct": 17.64
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.7627,
+            "raw_change_pct": -9.4
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 93.99
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.704,
+            "raw_change_pct": 617.98
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -0.1529,
+            "raw_change_pct": 4.43
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.4752,
+            "raw_change_pct": -3.09
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.3842,
+            "raw_change_pct": 20.27
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.7877,
+            "raw_change_pct": 13.14
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 74.16
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.2593,
+            "raw_change_pct": -45.96
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.624,
+            "raw_change_pct": 3328.21
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.7627,
+            "raw_change_pct": -9.4
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 93.99
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.23,
+            "raw_change_pct": 19.19
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 1.2083,
+            "raw_change_pct": 17.64
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.7877,
+            "raw_change_pct": 13.14
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 74.16
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.4752,
+            "raw_change_pct": -3.09
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.3842,
+            "raw_change_pct": 20.27
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.2003,
+            "raw_change_pct": 41.92
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.5451,
+            "raw_change_pct": 20.07
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.3917,
+            "raw_change_pct": 52.61
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.7514,
+            "raw_change_pct": 23.08
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "expected_change",
+            "z": 0.4636,
+            "raw_change_pct": -53.5
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4502,
+            "raw_change_pct": 24.27
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "expected_change",
+            "z": -1.9081,
+            "raw_change_pct": -94.51
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -1.0607,
+            "raw_change_pct": 1178.23
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.2214,
+            "raw_change_pct": 63.26
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4641,
+            "raw_change_pct": 24.4
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.8613,
+            "raw_change_pct": 112.82
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4341,
+            "raw_change_pct": 24.1
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.5763,
+            "raw_change_pct": -35.18
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.5139,
+            "raw_change_pct": 28.7
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.3886,
+            "raw_change_pct": -70.97
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4093,
+            "raw_change_pct": 180.78
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.0945,
+            "raw_change_pct": 5.89
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": -1.0994,
+            "raw_change_pct": 18.75
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-08",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.4212,
+            "raw_change_pct": 1.99
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-08",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.3233,
+            "raw_change_pct": 21.79
+          }
+        ]
+      }
+    },
+    "no_seasonality": {
+      "positives": [
+        {
+          "problem_id": "coffee_sales_drop_delivery",
+          "problem_type": "sales_drop",
+          "variant": "no_seasonality",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "confirmed",
+          "z": -3.067,
+          "dominant_factor": "volume",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_channel_drop",
+            "h_sales_drop_demand_volume"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "coffee_sales_drop_delivery",
+          "problem_type": "sales_drop",
+          "variant": "no_seasonality",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "not_significant",
+          "z": -0.151,
+          "dominant_factor": "volume",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_channel_drop",
+            "h_sales_drop_demand_volume",
+            "h_sales_drop_price_increase_before_drop"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "stroymat_profit_drop_supplier_price",
+          "problem_type": "profit_drop",
+          "variant": "no_seasonality",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "not_significant",
+          "z": -0.9802,
+          "dominant_factor": "cogs",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_profit_drop_purchase_price_growth",
+            "h_profit_drop_supplier_price"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "stroymat_profit_drop_supplier_price",
+          "problem_type": "profit_drop",
+          "variant": "no_seasonality",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "confirmed",
+          "z": -2.6716,
+          "dominant_factor": "cogs",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_profit_drop_purchase_price_growth",
+            "h_profit_drop_supplier_price"
+          ],
+          "found": true,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "agency_cash_gap_client_nonpayment",
+          "problem_type": "cash_gap",
+          "variant": "no_seasonality",
+          "baseline_kind": "same_period_last_year",
+          "primary": true,
+          "status": "confirmed",
+          "z": -1.6053,
+          "dominant_factor": "outflow",
+          "factor_ok": false,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 7,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cash_gap_receivables_delay",
+            "h_cash_gap_large_payments"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "agency_cash_gap_client_nonpayment",
+          "problem_type": "cash_gap",
+          "variant": "no_seasonality",
+          "baseline_kind": "prev_period",
+          "primary": false,
+          "status": "confirmed",
+          "z": -0.428,
+          "dominant_factor": "inflow",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": false,
+          "hot_spot_overall_rank": null,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cash_gap_receivables_delay",
+            "h_cash_gap_inflow_lag"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "mebel_cost_growth_logistics",
+          "problem_type": "cost_growth",
+          "variant": "no_seasonality",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "not_significant",
+          "z": 1.3201,
+          "dominant_factor": "category_growth",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cost_growth_logistics_cost_growth",
+            "h_cost_growth_supplier_tariff",
+            "h_cost_growth_marketing_cost_growth"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "mebel_cost_growth_logistics",
+          "problem_type": "cost_growth",
+          "variant": "no_seasonality",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "not_significant",
+          "z": 1.1488,
+          "dominant_factor": "category_growth",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_cost_growth_logistics_cost_growth",
+            "h_cost_growth_supplier_tariff"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "cosmetics_sales_drop_premium_mix",
+          "problem_type": "sales_drop",
+          "variant": "no_seasonality",
+          "baseline_kind": "prev_period",
+          "primary": true,
+          "status": "not_significant",
+          "z": -1.9399,
+          "dominant_factor": "mix",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_premium_shift",
+            "h_sales_drop_product_drop"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        },
+        {
+          "problem_id": "cosmetics_sales_drop_premium_mix",
+          "problem_type": "sales_drop",
+          "variant": "no_seasonality",
+          "baseline_kind": "same_period_last_year",
+          "primary": false,
+          "status": "not_significant",
+          "z": -0.8097,
+          "dominant_factor": "mix",
+          "factor_ok": true,
+          "hot_spot_top1_in_dimension": true,
+          "hot_spot_overall_rank": 1,
+          "member_overall_rank": 1,
+          "dimension_built": true,
+          "hypothesis_rank": 1,
+          "hypotheses": [
+            "h_sales_drop_premium_shift",
+            "h_sales_drop_product_drop"
+          ],
+          "found": false,
+          "headline_matches_gt": true,
+          "schema_errors": [],
+          "rule_errors": []
+        }
+      ],
+      "positives_summary": {
+        "checks": 10,
+        "primary_checks": 5,
+        "recall_primary": 0.2,
+        "recall_all_baselines": 0.2,
+        "status_confirmed_primary": 0.4,
+        "factor_ok_primary": 0.8,
+        "hot_spot_top1_primary": 1.0,
+        "hot_spot_overall_top1_primary": 0.8,
+        "member_overall_top1_primary": 1.0,
+        "hypothesis_top1_primary": 1.0,
+        "hypothesis_top3_primary": 1.0
+      },
+      "negatives": {
+        "runs": 696,
+        "false_alarms": 13,
+        "false_alarm_rate": 0.0187,
+        "by_problem_type": {
+          "sales_drop": {
+            "runs": 174,
+            "false_alarms": 4,
+            "rate": 0.023
+          },
+          "profit_drop": {
+            "runs": 174,
+            "false_alarms": 3,
+            "rate": 0.0172
+          },
+          "cash_gap": {
+            "runs": 174,
+            "false_alarms": 2,
+            "rate": 0.0115
+          },
+          "cost_growth": {
+            "runs": 174,
+            "false_alarms": 4,
+            "rate": 0.023
+          }
+        },
+        "by_status": {
+          "no_deterioration": 390,
+          "not_significant": 232,
+          "insufficient_history": 61,
+          "confirmed": 13
+        },
+        "schema_failures": 0,
+        "rule_failures": 0,
+        "false_alarm_list": [
+          {
+            "set_id": "coffee",
+            "period": "2025-01",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 2.8745,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "agency",
+            "period": "2025-05",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.7812,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "agency",
+            "period": "2025-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -2.6208,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "agency",
+            "period": "2025-07",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -2.8499,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 17.1007,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "mebel",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.4172,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2025-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -4.5295,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2025-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.1768,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2025-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -6.9661,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 2.7637,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.6932,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.113,
+            "schema_ok": true,
+            "rules_ok": true
+          },
+          {
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 2.6191,
+            "schema_ok": true,
+            "rules_ok": true
+          }
+        ]
+      },
+      "normal_events": {
+        "runs": 78,
+        "false_alarms": 3,
+        "false_alarm_rate": 0.0385,
+        "explained_as_expected": 0,
+        "rows": [
+          {
+            "event": "summer_cold_drinks",
+            "set_id": "coffee",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.024,
+            "raw_change_pct": -0.15
+          },
+          {
+            "event": "summer_cold_drinks",
+            "set_id": "coffee",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.6751,
+            "raw_change_pct": 12.1
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.8397,
+            "raw_change_pct": 4.66
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.7846,
+            "raw_change_pct": 14.2
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.8068,
+            "raw_change_pct": -9.86
+          },
+          {
+            "event": "price_revision",
+            "set_id": "coffee",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.6184,
+            "raw_change_pct": 11.06
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.5624,
+            "raw_change_pct": 13.99
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 2.1679,
+            "raw_change_pct": 42.26
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.8007,
+            "raw_change_pct": -151.78
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.9623,
+            "raw_change_pct": 54.79
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.9913,
+            "raw_change_pct": -19.07
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.3104,
+            "raw_change_pct": 25.34
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.5015,
+            "raw_change_pct": 200.75
+          },
+          {
+            "event": "winter_low_season",
+            "set_id": "stroymat",
+            "period": "2026-02",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.594,
+            "raw_change_pct": 374.0
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.7055,
+            "raw_change_pct": 5.78
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 11.58
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 0.1959,
+            "raw_change_pct": -33.33
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 43.01
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.1842,
+            "raw_change_pct": 16.93
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 16.46
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 1.0226,
+            "raw_change_pct": 8.9
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "insufficient_history",
+            "z": null,
+            "raw_change_pct": 7.01
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.5613,
+            "raw_change_pct": 15.8
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 50.35
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.9978,
+            "raw_change_pct": 63.67
+          },
+          {
+            "event": "capex_loader",
+            "set_id": "stroymat",
+            "period": "2025-05",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 6.86
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": 17.1007,
+            "raw_change_pct": 40.78
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.7009,
+            "raw_change_pct": 8.01
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.7318,
+            "raw_change_pct": -108.32
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.4149,
+            "raw_change_pct": 86.86
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.1015,
+            "raw_change_pct": 23.88
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2025-12",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 16.98
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -13.9586,
+            "raw_change_pct": -24.36
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.386,
+            "raw_change_pct": 4.42
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.5834,
+            "raw_change_pct": 1125.83
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.4617,
+            "raw_change_pct": 219.9
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.3848,
+            "raw_change_pct": -37.78
+          },
+          {
+            "event": "bonus_december",
+            "set_id": "agency",
+            "period": "2026-01",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 8.98
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 2.2092,
+            "raw_change_pct": 19.19
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.9602,
+            "raw_change_pct": 17.64
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.673,
+            "raw_change_pct": -9.4
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 93.99
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.704,
+            "raw_change_pct": 617.98
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.095,
+            "raw_change_pct": 4.43
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.3896,
+            "raw_change_pct": -3.09
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 1.0278,
+            "raw_change_pct": 20.27
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.8714,
+            "raw_change_pct": 13.14
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 74.16
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.6322,
+            "raw_change_pct": -45.96
+          },
+          {
+            "event": "capex_cnc",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.2498,
+            "raw_change_pct": 3328.21
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -0.673,
+            "raw_change_pct": -9.4
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 93.99
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": 2.2092,
+            "raw_change_pct": 19.19
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-03",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 0.9602,
+            "raw_change_pct": 17.64
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.8714,
+            "raw_change_pct": 13.14
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cash_gap",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": null,
+            "raw_change_pct": 74.16
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": -0.3896,
+            "raw_change_pct": -3.09
+          },
+          {
+            "event": "loan",
+            "set_id": "mebel",
+            "period": "2026-04",
+            "problem_type": "cost_growth",
+            "baseline_kind": "same_period_last_year",
+            "status": "not_significant",
+            "z": 1.0278,
+            "raw_change_pct": 20.27
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.8238,
+            "raw_change_pct": 41.92
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.7174,
+            "raw_change_pct": 20.07
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.2291,
+            "raw_change_pct": 52.61
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2025-12",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 1.2094,
+            "raw_change_pct": 23.08
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.6932,
+            "raw_change_pct": -53.5
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.8258,
+            "raw_change_pct": 24.27
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "confirmed",
+            "z": -3.113,
+            "raw_change_pct": -94.51
+          },
+          {
+            "event": "december_peak",
+            "set_id": "cosmetics",
+            "period": "2026-01",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.3661,
+            "raw_change_pct": 1178.23
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 2.2015,
+            "raw_change_pct": 63.26
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.8299,
+            "raw_change_pct": 24.4
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 1.2108,
+            "raw_change_pct": 112.82
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-03",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.9856,
+            "raw_change_pct": 24.1
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.9261,
+            "raw_change_pct": -35.18
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.9304,
+            "raw_change_pct": 28.7
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "prev_period",
+            "status": "not_significant",
+            "z": -1.5902,
+            "raw_change_pct": -70.97
+          },
+          {
+            "event": "march_8",
+            "set_id": "cosmetics",
+            "period": "2026-04",
+            "problem_type": "profit_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.9008,
+            "raw_change_pct": 180.78
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.2573,
+            "raw_change_pct": 5.89
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-07",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.6327,
+            "raw_change_pct": 18.75
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-08",
+            "problem_type": "sales_drop",
+            "baseline_kind": "prev_period",
+            "status": "no_deterioration",
+            "z": 0.0916,
+            "raw_change_pct": 1.99
+          },
+          {
+            "event": "sunscreen_summer",
+            "set_id": "cosmetics",
+            "period": "2026-08",
+            "problem_type": "sales_drop",
+            "baseline_kind": "same_period_last_year",
+            "status": "no_deterioration",
+            "z": 0.7269,
+            "raw_change_pct": 21.79
+          }
+        ]
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "z_threshold": 2.0,
+      "checks": 10,
+      "primary_checks": 5,
+      "recall_primary": 1.0,
+      "recall_all_baselines": 0.9,
+      "status_confirmed_primary": 1.0,
+      "factor_ok_primary": 1.0,
+      "hot_spot_top1_primary": 1.0,
+      "hot_spot_overall_top1_primary": 0.8,
+      "member_overall_top1_primary": 1.0,
+      "hypothesis_top1_primary": 1.0,
+      "hypothesis_top3_primary": 1.0,
+      "false_alarm_rate": 0.0172,
+      "false_alarms": 12,
+      "runs": 696
+    },
+    {
+      "z_threshold": 2.5,
+      "checks": 10,
+      "primary_checks": 5,
+      "recall_primary": 1.0,
+      "recall_all_baselines": 0.9,
+      "status_confirmed_primary": 1.0,
+      "factor_ok_primary": 1.0,
+      "hot_spot_top1_primary": 1.0,
+      "hot_spot_overall_top1_primary": 0.8,
+      "member_overall_top1_primary": 1.0,
+      "hypothesis_top1_primary": 1.0,
+      "hypothesis_top3_primary": 1.0,
+      "false_alarm_rate": 0.0129,
+      "false_alarms": 9,
+      "runs": 696
+    },
+    {
+      "z_threshold": 3.0,
+      "checks": 10,
+      "primary_checks": 5,
+      "recall_primary": 1.0,
+      "recall_all_baselines": 0.8,
+      "status_confirmed_primary": 1.0,
+      "factor_ok_primary": 1.0,
+      "hot_spot_top1_primary": 1.0,
+      "hot_spot_overall_top1_primary": 0.8,
+      "member_overall_top1_primary": 1.0,
+      "hypothesis_top1_primary": 1.0,
+      "hypothesis_top3_primary": 1.0,
+      "false_alarm_rate": 0.0072,
+      "false_alarms": 5,
+      "runs": 696
+    }
+  ]
+}

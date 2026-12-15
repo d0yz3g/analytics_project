@@ -1,0 +1,22 @@
+[
+  {"id": "coffee", "name": "Кофейня Зерно", "industry": "кофейня", "currency": "KZT",
+   "answers": {"q01_customer_type": "b2c", "q02_value_drivers": ["quality", "speed"], "q03_channels": ["offline", "marketplace", "social"],
+               "q04_relationship": "repeat", "q05_revenue_model": ["sale"], "q06_key_resources": ["staff", "equipment"],
+               "q07_core_activity": "services", "q08_supplier_dependency": "several", "q09_top_costs": ["purchase", "payroll", "rent"]}},
+  {"id": "cosmetics", "name": "Glow Lab", "industry": "косметика, онлайн-продажи", "currency": "KZT",
+   "answers": {"q01_customer_type": "b2c", "q02_value_drivers": ["quality", "uniqueness"], "q03_channels": ["site", "marketplace", "social"],
+               "q04_relationship": "repeat", "q05_revenue_model": ["sale"], "q06_key_resources": ["stock", "brand_tech"],
+               "q07_core_activity": "trade", "q08_supplier_dependency": "one", "q09_top_costs": ["purchase", "marketing", "logistics"]}},
+  {"id": "mebel", "name": "Мебель Мастер", "industry": "производство мебели", "currency": "KZT",
+   "answers": {"q01_customer_type": "both", "q02_value_drivers": ["custom", "quality"], "q03_channels": ["offline", "marketplace", "direct"],
+               "q04_relationship": "one_time", "q05_revenue_model": ["sale"], "q06_key_resources": ["staff", "equipment", "capital"],
+               "q07_core_activity": "production", "q08_supplier_dependency": "several", "q09_top_costs": ["purchase", "payroll", "logistics"]}},
+  {"id": "stroymat", "name": "СтройМатериал Плюс", "industry": "стройматериалы", "currency": "KZT",
+   "answers": {"q01_customer_type": "both", "q02_value_drivers": ["price", "speed"], "q03_channels": ["offline", "direct"],
+               "q04_relationship": "repeat", "q05_revenue_model": ["sale"], "q06_key_resources": ["stock", "capital"],
+               "q07_core_activity": "trade", "q08_supplier_dependency": "one", "q09_top_costs": ["purchase", "rent", "logistics"]}},
+  {"id": "agency", "name": "Агентство Медиаполе", "industry": "маркетинговое агентство", "currency": "KZT",
+   "answers": {"q01_customer_type": "b2b", "q02_value_drivers": ["service", "custom"], "q03_channels": ["direct", "partners"],
+               "q04_relationship": "contract", "q05_revenue_model": ["fees"], "q06_key_resources": ["staff"],
+               "q07_core_activity": "services", "q08_supplier_dependency": null, "q09_top_costs": ["payroll", "rent", "taxes_other"]}}
+]

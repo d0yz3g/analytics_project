@@ -1,0 +1,251 @@
+[
+ {
+  "upload_id": "8a8b0ac7-0e37-4135-90d2-858c4f2c8854",
+  "kind": "sales",
+  "filename": "sales_2024.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "channel": "channel",
+    "unit_cost": "unit_cost"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 12470,
+  "rows_loaded": 12470,
+  "rows_dropped": 0,
+  "issues": [],
+  "period_from": "2024-01",
+  "period_to": "2024-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:13Z",
+  "finished_at": "2026-12-09T08:54:14Z",
+  "summary_ru": "Загружено 12470 из 12470 строк. Период: 2024-01 — 2024-12.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "dc1bc571-6b0e-416e-974b-0d62c243b01b",
+  "kind": "sales",
+  "filename": "sales_2025.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "channel": "channel",
+    "unit_cost": "unit_cost"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 12487,
+  "rows_loaded": 12487,
+  "rows_dropped": 0,
+  "issues": [],
+  "period_from": "2025-01",
+  "period_to": "2025-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:14Z",
+  "finished_at": "2026-12-09T08:54:14Z",
+  "summary_ru": "Загружено 12487 из 12487 строк. Период: 2025-01 — 2025-12.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "f7c6ca87-90c9-4fe5-8d7a-0278dbf63c16",
+  "kind": "sales",
+  "filename": "sales_2026.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "date",
+    "product": "product",
+    "quantity": "quantity",
+    "amount": "amount",
+    "channel": "channel",
+    "unit_cost": "unit_cost"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d"
+  },
+  "rows_total": 10340,
+  "rows_loaded": 10340,
+  "rows_dropped": 0,
+  "issues": [],
+  "period_from": "2026-01",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:14Z",
+  "finished_at": "2026-12-09T08:54:15Z",
+  "summary_ru": "Загружено 10340 из 10340 строк. Период: 2026-01 — 2026-10.",
+  "exact_duplicate_rows": 0
+ },
+ {
+  "upload_id": "a7e740d7-6863-415c-ba11-72b9863a8c25",
+  "kind": "money",
+  "filename": "money_2024.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 855,
+  "rows_loaded": 855,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 390,
+    "example_rows": [
+     2,
+     7,
+     8,
+     10,
+     11
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 390 (46%)."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2024-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:15Z",
+  "finished_at": "2026-12-09T08:54:15Z",
+  "summary_ru": "Загружено 855 из 855 строк. Период: 2024-01 — 2024-12. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "06e7f97d-3717-4509-8b1c-0438902f7626",
+  "kind": "money",
+  "filename": "money_2025.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 859,
+  "rows_loaded": 859,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 389,
+    "example_rows": [
+     3,
+     9,
+     10,
+     13,
+     14
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 389 (45%)."
+   }
+  ],
+  "period_from": "2025-01",
+  "period_to": "2025-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:15Z",
+  "finished_at": "2026-12-09T08:54:15Z",
+  "summary_ru": "Загружено 859 из 859 строк. Период: 2025-01 — 2025-12. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "7a251190-b208-46a0-983b-15b92d6e2ac4",
+  "kind": "money",
+  "filename": "money_2026.csv",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "date",
+    "amount": "amount",
+    "direction": "direction",
+    "category": "category",
+    "counterparty": "counterparty"
+   },
+   "header_row": 1,
+   "date_format": "%Y-%m-%d",
+   "direction_values": {
+    "in": [
+     "in"
+    ],
+    "out": [
+     "out"
+    ]
+   }
+  },
+  "rows_total": 716,
+  "rows_loaded": 716,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "counterparty",
+    "count": 324,
+    "example_rows": [
+     2,
+     7,
+     9,
+     11,
+     12
+    ],
+    "message_ru": "В столбце «counterparty» пустых значений: 324 (45%)."
+   }
+  ],
+  "period_from": "2026-01",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:15Z",
+  "finished_at": "2026-12-09T08:54:15Z",
+  "summary_ru": "Загружено 716 из 716 строк. Период: 2026-01 — 2026-10. Предупреждений: 1.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ }
+]

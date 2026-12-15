@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/company.schema.json",
+  "title": "Company",
+  "description": "Компания пользователя (одна на пользователя в MVP). Владелец модуля: api.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "company_id",
+    "name",
+    "industry",
+    "currency",
+    "timezone"
+  ],
+  "properties": {
+    "company_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "До 80 знаков (v1.2.3): карточка профиля не длиннее 800"
+    },
+    "industry": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "До 40 знаков (v1.2.3)"
+    },
+    "currency": {
+      "$ref": "common.schema.json#/$defs/currency"
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Имя часового пояса IANA, по умолчанию Asia/Almaty"
+    },
+    "opening_balance": {
+      "type": "number",
+      "description": "Начальный остаток денег на opening_balance_date; поле опускается, если не задано"
+    },
+    "opening_balance_date": {
+      "$ref": "common.schema.json#/$defs/date"
+    }
+  },
+  "dependentRequired": {
+    "opening_balance": [
+      "opening_balance_date"
+    ],
+    "opening_balance_date": [
+      "opening_balance"
+    ]
+  }
+}

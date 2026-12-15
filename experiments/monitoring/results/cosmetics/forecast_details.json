@@ -1,0 +1,571 @@
+[
+ {
+  "indicator_key": "revenue",
+  "method": "seasonal_adj",
+  "train_from": "2024-01",
+  "train_to": "2026-10",
+  "history_months": 34,
+  "horizon": 3,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 28885565.908,
+    "low": 18598653.4624,
+    "high": 30468995.8296
+   },
+   {
+    "period": "2026-12",
+    "value": 40995420.2713,
+    "low": 30364602.6018,
+    "high": 42755260.8571
+   },
+   {
+    "period": "2027-01",
+    "value": 19064057.358,
+    "low": 6290470.1943,
+    "high": 20991073.2172
+   }
+  ],
+  "backtest": {
+   "naive": {
+    "mae": 8159693.2593,
+    "mae_h1": 8604244.3,
+    "smape_pct": 24.8271,
+    "n": 27,
+    "rel_mae_naive": 1.0,
+    "rel_mae_seasonal_naive": 1.3629
+   },
+   "seasonal_naive": {
+    "mae": 5987006.6667,
+    "mae_h1": 5818049.3,
+    "smape_pct": 21.3315,
+    "n": 27,
+    "rel_mae_naive": 0.7337,
+    "rel_mae_seasonal_naive": 1.0
+   },
+   "seasonal_adj": {
+    "mae": 4089219.7267,
+    "mae_h1": 3703868.5804,
+    "smape_pct": 14.1999,
+    "n": 27,
+    "rel_mae_naive": 0.5011,
+    "rel_mae_seasonal_naive": 0.683
+   },
+   "holt_damped": {
+    "mae": 7178059.0377,
+    "mae_h1": 6997978.4113,
+    "smape_pct": 23.1286,
+    "n": 27,
+    "rel_mae_naive": 0.8797,
+    "rel_mae_seasonal_naive": 1.1989
+   },
+   "holt_winters": {
+    "mae": 4142112.4547,
+    "mae_h1": 3686590.2828,
+    "smape_pct": 14.4204,
+    "n": 27,
+    "rel_mae_naive": 0.5076,
+    "rel_mae_seasonal_naive": 0.6919
+   }
+  },
+  "beats_naive": true
+ },
+ {
+  "indicator_key": "cogs",
+  "method": "seasonal_adj",
+  "train_from": "2024-01",
+  "train_to": "2026-10",
+  "history_months": 34,
+  "horizon": 3,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 12531905.9341,
+    "low": 7561162.2163,
+    "high": 13211150.5322
+   },
+   {
+    "period": "2026-12",
+    "value": 17843361.8246,
+    "low": 12716809.6881,
+    "high": 18634183.5497
+   },
+   {
+    "period": "2027-01",
+    "value": 8291859.2532,
+    "low": 2155632.4722,
+    "high": 9170126.1233
+   }
+  ],
+  "backtest": {
+   "naive": {
+    "mae": 3753959.9733,
+    "mae_h1": 3921031.238,
+    "smape_pct": 25.5104,
+    "n": 27,
+    "rel_mae_naive": 1.0,
+    "rel_mae_seasonal_naive": 1.3473
+   },
+   "seasonal_naive": {
+    "mae": 2786250.1648,
+    "mae_h1": 2702486.116,
+    "smape_pct": 22.1706,
+    "n": 27,
+    "rel_mae_naive": 0.7422,
+    "rel_mae_seasonal_naive": 1.0
+   },
+   "seasonal_adj": {
+    "mae": 1933722.5297,
+    "mae_h1": 1748157.6467,
+    "smape_pct": 15.0481,
+    "n": 27,
+    "rel_mae_naive": 0.5151,
+    "rel_mae_seasonal_naive": 0.694
+   },
+   "holt_damped": {
+    "mae": 3324981.7341,
+    "mae_h1": 3228366.5848,
+    "smape_pct": 23.9377,
+    "n": 27,
+    "rel_mae_naive": 0.8857,
+    "rel_mae_seasonal_naive": 1.1934
+   },
+   "holt_winters": {
+    "mae": 1954663.4225,
+    "mae_h1": 1744708.9247,
+    "smape_pct": 15.2477,
+    "n": 27,
+    "rel_mae_naive": 0.5207,
+    "rel_mae_seasonal_naive": 0.7015
+   }
+  },
+  "beats_naive": true
+ },
+ {
+  "indicator_key": "opex",
+  "method": "holt_winters",
+  "train_from": "2024-01",
+  "train_to": "2026-10",
+  "history_months": 34,
+  "horizon": 3,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 8925992.8843,
+    "low": 7856479.0082,
+    "high": 9680421.1703
+   },
+   {
+    "period": "2026-12",
+    "value": 11582194.1278,
+    "low": 10733418.1715,
+    "high": 12250741.5193
+   },
+   {
+    "period": "2027-01",
+    "value": 8288732.988,
+    "low": 7326342.519,
+    "high": 9192581.7138
+   }
+  ],
+  "backtest": {
+   "naive": {
+    "mae": 871537.9559,
+    "mae_h1": 885979.723,
+    "smape_pct": 9.5391,
+    "n": 27,
+    "rel_mae_naive": 1.0,
+    "rel_mae_seasonal_naive": 0.934
+   },
+   "seasonal_naive": {
+    "mae": 933101.3515,
+    "mae_h1": 905288.016,
+    "smape_pct": 11.1228,
+    "n": 27,
+    "rel_mae_naive": 1.0706,
+    "rel_mae_seasonal_naive": 1.0
+   },
+   "seasonal_adj": {
+    "mae": 870482.3963,
+    "mae_h1": 757367.3898,
+    "smape_pct": 9.8019,
+    "n": 27,
+    "rel_mae_naive": 0.9988,
+    "rel_mae_seasonal_naive": 0.9329
+   },
+   "holt_damped": {
+    "mae": 736020.3981,
+    "mae_h1": 712448.8958,
+    "smape_pct": 8.2618,
+    "n": 27,
+    "rel_mae_naive": 0.8445,
+    "rel_mae_seasonal_naive": 0.7888
+   },
+   "holt_winters": {
+    "mae": 650318.4375,
+    "mae_h1": 676569.1177,
+    "smape_pct": 7.3675,
+    "n": 27,
+    "rel_mae_naive": 0.7462,
+    "rel_mae_seasonal_naive": 0.6969
+   }
+  },
+  "beats_naive": true
+ },
+ {
+  "indicator_key": "profit",
+  "method": "seasonal_adj",
+  "train_from": "2024-01",
+  "train_to": "2026-10",
+  "history_months": 34,
+  "horizon": 3,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 5559325.422,
+    "low": 787714.3321,
+    "high": 6081843.914
+   },
+   {
+    "period": "2026-12",
+    "value": 8484221.8905,
+    "low": 3102108.2439,
+    "high": 9010036.2865
+   },
+   {
+    "period": "2027-01",
+    "value": 465433.1714,
+    "low": -5235110.5927,
+    "high": 760741.0644
+   }
+  ],
+  "backtest": {
+   "naive": {
+    "mae": 4633177.367,
+    "mae_h1": 5548314.589,
+    "smape_pct": 73.3503,
+    "n": 27,
+    "rel_mae_naive": 1.0,
+    "rel_mae_seasonal_naive": 2.0992
+   },
+   "seasonal_naive": {
+    "mae": 2207068.9022,
+    "mae_h1": 2120325.955,
+    "smape_pct": 55.4258,
+    "n": 27,
+    "rel_mae_naive": 0.4764,
+    "rel_mae_seasonal_naive": 1.0
+   },
+   "seasonal_adj": {
+    "mae": 1771701.1212,
+    "mae_h1": 1656700.731,
+    "smape_pct": 36.217,
+    "n": 27,
+    "rel_mae_naive": 0.3824,
+    "rel_mae_seasonal_naive": 0.8027
+   },
+   "holt_damped": {
+    "mae": 3360388.323,
+    "mae_h1": 3492812.6873,
+    "smape_pct": 56.3393,
+    "n": 27,
+    "rel_mae_naive": 0.7253,
+    "rel_mae_seasonal_naive": 1.5226
+   },
+   "holt_winters": {
+    "mae": 2018015.6202,
+    "mae_h1": 1854172.2148,
+    "smape_pct": 40.7453,
+    "n": 27,
+    "rel_mae_naive": 0.4356,
+    "rel_mae_seasonal_naive": 0.9143
+   }
+  },
+  "beats_naive": true
+ },
+ {
+  "indicator_key": "cash_in",
+  "method": "holt_winters",
+  "train_from": "2024-01",
+  "train_to": "2026-10",
+  "history_months": 34,
+  "horizon": 3,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 24591875.4424,
+    "low": 16140276.7614,
+    "high": 28619758.829
+   },
+   {
+    "period": "2026-12",
+    "value": 34629026.4169,
+    "low": 25372411.2865,
+    "high": 38674502.0383
+   },
+   {
+    "period": "2027-01",
+    "value": 15062337.9544,
+    "low": 4756992.4115,
+    "high": 20597057.1099
+   }
+  ],
+  "backtest": {
+   "naive": {
+    "mae": 7750752.037,
+    "mae_h1": 7906101.9,
+    "smape_pct": 22.8754,
+    "n": 27,
+    "rel_mae_naive": 1.0,
+    "rel_mae_seasonal_naive": 1.3467
+   },
+   "seasonal_naive": {
+    "mae": 5755579.037,
+    "mae_h1": 5617230.9,
+    "smape_pct": 19.9867,
+    "n": 27,
+    "rel_mae_naive": 0.7426,
+    "rel_mae_seasonal_naive": 1.0
+   },
+   "seasonal_adj": {
+    "mae": 5231028.1599,
+    "mae_h1": 4365599.1303,
+    "smape_pct": 17.0998,
+    "n": 27,
+    "rel_mae_naive": 0.6749,
+    "rel_mae_seasonal_naive": 0.9089
+   },
+   "holt_damped": {
+    "mae": 7351211.6434,
+    "mae_h1": 7219640.6606,
+    "smape_pct": 23.3333,
+    "n": 27,
+    "rel_mae_naive": 0.9485,
+    "rel_mae_seasonal_naive": 1.2772
+   },
+   "holt_winters": {
+    "mae": 4837251.8225,
+    "mae_h1": 4665535.2834,
+    "smape_pct": 16.0577,
+    "n": 27,
+    "rel_mae_naive": 0.6241,
+    "rel_mae_seasonal_naive": 0.8404
+   }
+  },
+  "beats_naive": true
+ },
+ {
+  "indicator_key": "cash_out",
+  "method": "holt_winters",
+  "train_from": "2024-01",
+  "train_to": "2026-10",
+  "history_months": 34,
+  "horizon": 3,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 25948319.0682,
+    "low": 19709777.6089,
+    "high": 28059163.989
+   },
+   {
+    "period": "2026-12",
+    "value": 33976029.1358,
+    "low": 27445530.9713,
+    "high": 35289751.8378
+   },
+   {
+    "period": "2027-01",
+    "value": 24321741.0104,
+    "low": 17526287.1376,
+    "high": 26174211.0358
+   }
+  ],
+  "backtest": {
+   "naive": {
+    "mae": 4520286.7007,
+    "mae_h1": 4515777.622,
+    "smape_pct": 15.0874,
+    "n": 27,
+    "rel_mae_naive": 1.0,
+    "rel_mae_seasonal_naive": 1.1104
+   },
+   "seasonal_naive": {
+    "mae": 4070863.897,
+    "mae_h1": 3980723.266,
+    "smape_pct": 14.7701,
+    "n": 27,
+    "rel_mae_naive": 0.9006,
+    "rel_mae_seasonal_naive": 1.0
+   },
+   "seasonal_adj": {
+    "mae": 2817965.5191,
+    "mae_h1": 2539878.4792,
+    "smape_pct": 9.8745,
+    "n": 27,
+    "rel_mae_naive": 0.6234,
+    "rel_mae_seasonal_naive": 0.6922
+   },
+   "holt_damped": {
+    "mae": 3970159.5144,
+    "mae_h1": 3609279.9267,
+    "smape_pct": 13.5662,
+    "n": 27,
+    "rel_mae_naive": 0.8783,
+    "rel_mae_seasonal_naive": 0.9753
+   },
+   "holt_winters": {
+    "mae": 2339537.7849,
+    "mae_h1": 2293020.2133,
+    "smape_pct": 8.3326,
+    "n": 27,
+    "rel_mae_naive": 0.5176,
+    "rel_mae_seasonal_naive": 0.5747
+   }
+  },
+  "beats_naive": true
+ },
+ {
+  "indicator_key": "net_cash_flow",
+  "method": "seasonal_naive",
+  "train_from": "2024-01",
+  "train_to": "2026-10",
+  "history_months": 34,
+  "horizon": 3,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 3896670.4,
+    "low": 1373497.181,
+    "high": 7238121.614
+   },
+   {
+    "period": "2026-12",
+    "value": 13204934.23,
+    "low": 10495856.752,
+    "high": 16833489.138
+   },
+   {
+    "period": "2027-01",
+    "value": -2496506.09,
+    "low": -5391487.827,
+    "high": 1419152.512
+   }
+  ],
+  "backtest": {
+   "naive": {
+    "mae": 4861280.3163,
+    "mae_h1": 5924722.6,
+    "smape_pct": 141.4051,
+    "n": 27,
+    "rel_mae_naive": 1.0,
+    "rel_mae_seasonal_naive": 1.9897
+   },
+   "seasonal_naive": {
+    "mae": 2443165.7333,
+    "mae_h1": 2319113.168,
+    "smape_pct": 121.5181,
+    "n": 27,
+    "rel_mae_naive": 0.5026,
+    "rel_mae_seasonal_naive": 1.0
+   },
+   "seasonal_adj": {
+    "mae": 2482727.5519,
+    "mae_h1": 2109808.666,
+    "smape_pct": 105.8036,
+    "n": 27,
+    "rel_mae_naive": 0.5107,
+    "rel_mae_seasonal_naive": 1.0162
+   },
+   "holt_damped": {
+    "mae": 3464751.4254,
+    "mae_h1": 3731984.8797,
+    "smape_pct": 118.5208,
+    "n": 27,
+    "rel_mae_naive": 0.7127,
+    "rel_mae_seasonal_naive": 1.4181
+   },
+   "holt_winters": {
+    "mae": 2598935.0968,
+    "mae_h1": 2594067.8773,
+    "smape_pct": 109.5063,
+    "n": 27,
+    "rel_mae_naive": 0.5346,
+    "rel_mae_seasonal_naive": 1.0638
+   }
+  },
+  "beats_naive": true
+ },
+ {
+  "indicator_key": "cash_balance",
+  "method": "derived:seasonal_naive",
+  "train_from": "2024-01",
+  "train_to": "2026-10",
+  "history_months": 34,
+  "horizon": 3,
+  "points": [
+   {
+    "period": "2026-11",
+    "value": 55542330.5,
+    "low": 53019157.281,
+    "high": 58883781.714
+   },
+   {
+    "period": "2026-12",
+    "value": 68747264.73,
+    "low": 63515014.033,
+    "high": 75717270.852
+   },
+   {
+    "period": "2027-01",
+    "value": 66250758.64,
+    "low": 58123526.206,
+    "high": 77136423.364
+   }
+  ],
+  "backtest": {
+   "naive": {
+    "mae": 4861280.3163,
+    "mae_h1": 5924722.6,
+    "smape_pct": 141.4051,
+    "n": 27,
+    "rel_mae_naive": 1.0,
+    "rel_mae_seasonal_naive": 1.9897
+   },
+   "seasonal_naive": {
+    "mae": 2443165.7333,
+    "mae_h1": 2319113.168,
+    "smape_pct": 121.5181,
+    "n": 27,
+    "rel_mae_naive": 0.5026,
+    "rel_mae_seasonal_naive": 1.0
+   },
+   "seasonal_adj": {
+    "mae": 2482727.5519,
+    "mae_h1": 2109808.666,
+    "smape_pct": 105.8036,
+    "n": 27,
+    "rel_mae_naive": 0.5107,
+    "rel_mae_seasonal_naive": 1.0162
+   },
+   "holt_damped": {
+    "mae": 3464751.4254,
+    "mae_h1": 3731984.8797,
+    "smape_pct": 118.5208,
+    "n": 27,
+    "rel_mae_naive": 0.7127,
+    "rel_mae_seasonal_naive": 1.4181
+   },
+   "holt_winters": {
+    "mae": 2598935.0968,
+    "mae_h1": 2594067.8773,
+    "smape_pct": 109.5063,
+    "n": 27,
+    "rel_mae_naive": 0.5346,
+    "rel_mae_seasonal_naive": 1.0638
+   }
+  },
+  "beats_naive": true,
+  "source_method": "seasonal_naive"
+ }
+]

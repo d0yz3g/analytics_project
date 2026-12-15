@@ -1,0 +1,959 @@
+{
+ "schema_version": "1.0",
+ "report_id": "cd3bb1cc-a04a-5083-babf-6ffd785dc98a",
+ "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+ "problem_type": "profit_drop",
+ "period": "2026-06",
+ "baseline_period": "2026-05",
+ "baseline_kind": "prev_period",
+ "currency": "KZT",
+ "generator": {
+  "mode": "template",
+  "version": "1.1.0",
+  "used_assessment": true
+ },
+ "title_ru": "Снижение прибыли: июнь 2026 (сравнение с маем 2026)",
+ "summary_ru": "В июне 2026 прибыль снизилась на 8,5 млн ₸ (−34,1 %) по сравнению с маем 2026. Это больше обычных колебаний показателя: ухудшение подтверждено. Главный фактор снижения — «себестоимость»: из-за него прибыль меньше на 11,5 млн ₸. Часть этого перекрыли факторы «выручка» (+2,5 млн ₸), «операционные расходы» (+360 тыс. ₸) и «налоги» (+10 тыс. ₸). Сильнее всего изменение заметно в разрезе «контрагенты»: «Завод «ЦементСнаб»» — расходы выросли на 7,9 млн ₸ (86,5 % изменения в этом разрезе).",
+ "summary_fact_ids": [
+  "period.year",
+  "headline.change_abs",
+  "headline.change_pct",
+  "baseline.year",
+  "dec.cogs.abs",
+  "dec.revenue.abs",
+  "dec.opex.abs",
+  "dec.tax.abs",
+  "hs.0.abs",
+  "hs.0.share"
+ ],
+ "status": {
+  "code": "confirmed",
+  "label_ru": "Ухудшение подтверждено",
+  "severity": "medium"
+ },
+ "key_numbers": [
+  {
+   "id": "baseline_value",
+   "label_ru": "Прибыль, май 2026",
+   "value": 25055634.48,
+   "unit": "money",
+   "display_ru": "25 055 634 ₸",
+   "fact_id": "a.base_value"
+  },
+  {
+   "id": "value",
+   "label_ru": "Прибыль, июнь 2026",
+   "value": 16506406.21,
+   "unit": "money",
+   "display_ru": "16 506 406 ₸",
+   "fact_id": "a.value"
+  },
+  {
+   "id": "change_abs",
+   "label_ru": "Изменение",
+   "value": -8549228.27,
+   "unit": "money",
+   "display_ru": "−8 549 228 ₸",
+   "fact_id": "headline.change_abs"
+  },
+  {
+   "id": "change_pct",
+   "label_ru": "Изменение, %",
+   "value": -34.12,
+   "unit": "pct",
+   "display_ru": "−34,1 %",
+   "fact_id": "headline.change_pct"
+  },
+  {
+   "id": "expected",
+   "label_ru": "Ожидалось (с учётом сезона)",
+   "value": 28505330.55,
+   "unit": "money",
+   "display_ru": "28 505 331 ₸",
+   "fact_id": "a.expected"
+  }
+ ],
+ "sections": [
+  {
+   "id": "conclusion",
+   "kind": "conclusion",
+   "title_ru": "Главный вывод",
+   "paragraphs": [
+    {
+     "id": "conclusion.0",
+     "text_ru": "В июне 2026 прибыль снизилась на 8,5 млн ₸ (−34,1 %) по сравнению с маем 2026.",
+     "fact_ids": [
+      "period.year",
+      "headline.change_abs",
+      "headline.change_pct",
+      "baseline.year"
+     ]
+    },
+    {
+     "id": "conclusion.status",
+     "text_ru": "Это больше обычных колебаний показателя: ухудшение подтверждено.",
+     "fact_ids": []
+    },
+    {
+     "id": "conclusion.1",
+     "text_ru": "Главный фактор снижения — «себестоимость»: из-за него прибыль меньше на 11,5 млн ₸. Часть этого перекрыли факторы «выручка» (+2,5 млн ₸), «операционные расходы» (+360 тыс. ₸) и «налоги» (+10 тыс. ₸).",
+     "fact_ids": [
+      "dec.cogs.abs",
+      "dec.revenue.abs",
+      "dec.opex.abs",
+      "dec.tax.abs"
+     ]
+    },
+    {
+     "id": "conclusion.2",
+     "text_ru": "Сильнее всего изменение заметно в разрезе «контрагенты»: «Завод «ЦементСнаб»» — расходы выросли на 7,9 млн ₸ (86,5 % изменения в этом разрезе).",
+     "fact_ids": [
+      "hs.0.abs",
+      "hs.0.share"
+     ]
+    },
+    {
+     "id": "conclusion.3",
+     "text_ru": "Первая гипотеза для проверки: подорожала себестоимость (уверенность высокая). Остальные гипотезы и шаги проверки — ниже.",
+     "fact_ids": []
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "kind": "status",
+   "title_ru": "Насколько это необычно",
+   "paragraphs": [
+    {
+     "id": "status.0",
+     "text_ru": "С учётом сезона ожидалось около 28,5 млн ₸, а прибыль составила 16,5 млн ₸. Обычный разброс показателя — около ±2,9 млн ₸. Это больше обычных колебаний показателя, поэтому ухудшение считается подтверждённым. Серьёзность: средняя.",
+     "fact_ids": [
+      "a.expected",
+      "a.value",
+      "a.sigma"
+     ]
+    },
+    {
+     "id": "status.profile",
+     "text_ru": "По ответам анкеты дополнительно проверен разрез «контрагенты».",
+     "fact_ids": []
+    }
+   ]
+  },
+  {
+   "id": "breakdown",
+   "kind": "breakdown",
+   "title_ru": "Из чего сложилось изменение",
+   "paragraphs": [
+    {
+     "id": "breakdown.intro",
+     "text_ru": "Из чего сложилось изменение прибыли:",
+     "fact_ids": []
+    },
+    {
+     "id": "breakdown.0",
+     "text_ru": "Выручка — прибыль больше на 2 546 951 ₸ (в обратную сторону).",
+     "fact_ids": [
+      "dec.revenue.abs"
+     ]
+    },
+    {
+     "id": "breakdown.1",
+     "text_ru": "Себестоимость — прибыль меньше на 11 466 655 ₸.",
+     "fact_ids": [
+      "dec.cogs.abs"
+     ]
+    },
+    {
+     "id": "breakdown.2",
+     "text_ru": "Операционные расходы — прибыль больше на 360 102 ₸ (в обратную сторону).",
+     "fact_ids": [
+      "dec.opex.abs"
+     ]
+    },
+    {
+     "id": "breakdown.3",
+     "text_ru": "Налоги — прибыль больше на 10 374 ₸ (в обратную сторону).",
+     "fact_ids": [
+      "dec.tax.abs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hot_spots",
+   "kind": "hot_spots",
+   "title_ru": "Где именно",
+   "paragraphs": [
+    {
+     "id": "hot_spots.counterparty",
+     "text_ru": "Контрагенты — расходы: «Завод «ЦементСнаб»» — расходы выросли на 7 861 965 ₸ (86,5 % изменения в разрезе; в мае 2026 — 63 181 966 ₸, в июне 2026 — 71 043 930 ₸).",
+     "fact_ids": [
+      "hs.0.abs",
+      "hs.0.share",
+      "baseline.year",
+      "hs.0.base",
+      "period.year",
+      "hs.0.value"
+     ]
+    },
+    {
+     "id": "hot_spots.product",
+     "text_ru": "Товары — валовая прибыль: «Цемент М500, мешок 50 кг» — валовая прибыль снизилась на 4 937 322 ₸ (55,4 % изменения в разрезе; в мае 2026 — 10 197 938 ₸, в июне 2026 — 5 260 616 ₸); «Смесь штукатурная, мешок 30 кг» — валовая прибыль снизилась на 1 794 603 ₸ (20,1 % изменения в разрезе; в мае 2026 — 4 106 242 ₸, в июне 2026 — 2 311 640 ₸); «Газоблок 600×300×200» — валовая прибыль снизилась на 1 597 219 ₸ (17,9 % изменения в разрезе; в мае 2026 — 3 933 342 ₸, в июне 2026 — 2 336 123 ₸).",
+     "fact_ids": [
+      "hs.1.abs",
+      "hs.1.share",
+      "baseline.year",
+      "hs.1.base",
+      "period.year",
+      "hs.1.value",
+      "hs.2.abs",
+      "hs.2.share",
+      "hs.2.base",
+      "hs.2.value",
+      "hs.3.abs",
+      "hs.3.share",
+      "hs.3.base",
+      "hs.3.value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "kind": "data_notes",
+   "title_ru": "О данных",
+   "paragraphs": [
+    {
+     "id": "data.rows",
+     "text_ru": "В расчёте использовано строк данных: 55 588.",
+     "fact_ids": [
+      "dq.rows_used"
+     ]
+    }
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "code": "h_profit_drop_purchase_price_growth",
+   "title_ru": "Подорожала себестоимость",
+   "text_ru": "Возможно, выросли закупочные цены: товар стал обходиться дороже, а цены продажи не поднялись настолько же.",
+   "member": null,
+   "evidence_ru": [
+    "Рост себестоимости единицы уменьшил прибыль на 9 474 300 (110,8 % снижения)",
+    "Валовая маржа: 26,1 % → 19,8 %",
+    "Себестоимость единицы выросла: «Клей плиточный, мешок 25 кг» +15,0 %, «Цемент М500, мешок 50 кг» +15,0 %, «Газоблок 600×300×200» +15,0 %, «Смесь штукатурная, мешок 30 кг» +15,0 %",
+    "Анкета: для бизнеса с вашими ответами эту причину стоит проверить в первую очередь."
+   ],
+   "confidence": "high",
+   "confidence_ru": "высокая",
+   "confidence_hint_ru": "несколько доводов из данных указывают на эту причину",
+   "checks_ru": [
+    "Сравните закупочные цены в последних счетах с прошлыми. Решите, можно ли поднять цену продажи или найти другого поставщика."
+   ],
+   "fact_ids": [
+    "hyp.0.ev.0#1",
+    "hyp.0.ev.0#2",
+    "hyp.0.ev.1#1",
+    "hyp.0.ev.1#2",
+    "hyp.0.ev.2#1",
+    "hyp.0.ev.2#2",
+    "hyp.0.ev.2#3",
+    "hyp.0.ev.2#4"
+   ],
+   "source": "diagnosis.hypotheses[0]"
+  },
+  {
+   "code": "h_profit_drop_supplier_price",
+   "title_ru": "Поставщик поднял цены",
+   "text_ru": "Возможно, поднял цены поставщик «Завод «ЦементСнаб»»: на него приходится основная часть роста закупок.",
+   "member": "Завод «ЦементСнаб»",
+   "evidence_ru": [
+    "Оплаты поставщику «Завод «ЦементСнаб»»: 63 181 966 → 71 043 930 (7 861 964)",
+    "Доля поставщика в росте закупок: 100,0 %",
+    "Выручка: +1,7 %, себестоимость: +10,4 %",
+    "Анкета: для бизнеса с вашими ответами эту причину стоит проверить в первую очередь."
+   ],
+   "confidence": "high",
+   "confidence_ru": "высокая",
+   "confidence_hint_ru": "несколько доводов из данных указывают на эту причину",
+   "checks_ru": [
+    "Запросите у этого поставщика действующий прайс и сравните с прошлым. Запросите цены у других поставщиков."
+   ],
+   "fact_ids": [
+    "hyp.1.ev.0#1",
+    "hyp.1.ev.0#2",
+    "hyp.1.ev.0#3",
+    "hyp.1.ev.1#1",
+    "hyp.1.ev.2#1",
+    "hyp.1.ev.2#2"
+   ],
+   "source": "diagnosis.hypotheses[1]"
+  }
+ ],
+ "checks": [
+  {
+   "text_ru": "Сравните закупочные цены в последних счетах с прошлыми. Решите, можно ли поднять цену продажи или найти другого поставщика.",
+   "hypothesis_code": "h_profit_drop_purchase_price_growth",
+   "fact_ids": []
+  },
+  {
+   "text_ru": "Запросите у этого поставщика действующий прайс и сравните с прошлым. Запросите цены у других поставщиков.",
+   "hypothesis_code": "h_profit_drop_supplier_price",
+   "fact_ids": []
+  },
+  {
+   "text_ru": "Сверьте себестоимость и расходы месяца с первичными документами: счетами и актами.",
+   "hypothesis_code": null,
+   "fact_ids": []
+  },
+  {
+   "text_ru": "Проверьте, нет ли разовых расходов, которые попали в этот месяц.",
+   "hypothesis_code": null,
+   "fact_ids": []
+  }
+ ],
+ "charts": [
+  {
+   "id": "headline",
+   "kind": "bar",
+   "title_ru": "Прибыль: было и стало",
+   "unit": "money",
+   "currency": "KZT",
+   "points": [
+    {
+     "label_ru": "Май 2026",
+     "value": 25055634.48,
+     "fact_id": "a.base_value"
+    },
+    {
+     "label_ru": "Июнь 2026",
+     "value": 16506406.21,
+     "fact_id": "a.value"
+    },
+    {
+     "label_ru": "Ожидалось",
+     "value": 28505330.55,
+     "fact_id": "a.expected"
+    }
+   ]
+  },
+  {
+   "id": "decomposition",
+   "kind": "waterfall",
+   "title_ru": "Из чего сложилось изменение",
+   "unit": "money",
+   "currency": "KZT",
+   "points": [
+    {
+     "label_ru": "Май 2026",
+     "value": 25055634.48,
+     "fact_id": "a.base_value"
+    },
+    {
+     "label_ru": "Выручка",
+     "value": 2546951.0,
+     "fact_id": "dec.revenue.abs"
+    },
+    {
+     "label_ru": "Себестоимость",
+     "value": -11466655.48,
+     "fact_id": "dec.cogs.abs"
+    },
+    {
+     "label_ru": "Операционные расходы",
+     "value": 360102.16,
+     "fact_id": "dec.opex.abs"
+    },
+    {
+     "label_ru": "Налоги",
+     "value": 10374.05,
+     "fact_id": "dec.tax.abs"
+    },
+    {
+     "label_ru": "Июнь 2026",
+     "value": 16506406.21,
+     "fact_id": "a.value"
+    }
+   ]
+  },
+  {
+   "id": "hot_spots_counterparty",
+   "kind": "bar_horizontal",
+   "title_ru": "Где изменение: контрагенты — расходы",
+   "unit": "money",
+   "currency": "KZT",
+   "points": [
+    {
+     "label_ru": "Завод «ЦементСнаб»",
+     "value": 7861964.5,
+     "fact_id": "hs.0.abs"
+    }
+   ]
+  },
+  {
+   "id": "hot_spots_product",
+   "kind": "bar_horizontal",
+   "title_ru": "Где изменение: товары — валовая прибыль",
+   "unit": "money",
+   "currency": "KZT",
+   "points": [
+    {
+     "label_ru": "Цемент М500, мешок 50 кг",
+     "value": -4937322.22,
+     "fact_id": "hs.1.abs"
+    },
+    {
+     "label_ru": "Смесь штукатурная, мешок 30 кг",
+     "value": -1794602.76,
+     "fact_id": "hs.2.abs"
+    },
+    {
+     "label_ru": "Газоблок 600×300×200",
+     "value": -1597219.2,
+     "fact_id": "hs.3.abs"
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  "Себестоимость — сколько стоили закупка или производство проданного товара.",
+  "Операционные расходы — аренда, зарплата, реклама и другие расходы (без налогов).",
+  "Налоги — налоги и обязательные платежи; в разложении прибыли показаны отдельно."
+ ],
+ "disclaimer_ru": "Отчёт показывает, где и насколько изменился показатель. Возможные причины — это гипотезы, а не установленный факт: система не утверждает, почему так произошло. Решение принимайте после проверки.",
+ "profile_card": null,
+ "created_at": "2026-11-23T00:00:00Z",
+ "trace": [
+  {
+   "fact_id": "headline.change_abs",
+   "source": "diagnosis.headline.change_abs",
+   "value": -8549228.27,
+   "kind": "money",
+   "displays": [
+    "8,5 млн ₸",
+    "−8 549 228 ₸"
+   ],
+   "used_in": [
+    "conclusion.0",
+    "key.change_abs"
+   ]
+  },
+  {
+   "fact_id": "headline.change_pct",
+   "source": "diagnosis.headline.change_pct",
+   "value": -34.12,
+   "kind": "pct",
+   "displays": [
+    "−34,1 %"
+   ],
+   "used_in": [
+    "conclusion.0",
+    "key.change_pct"
+   ]
+  },
+  {
+   "fact_id": "period.year",
+   "source": "diagnosis.period",
+   "value": 2026.0,
+   "kind": "year",
+   "displays": [
+    "2026"
+   ],
+   "used_in": [
+    "conclusion.0",
+    "hot_spots.counterparty",
+    "hot_spots.product",
+    "key.value"
+   ]
+  },
+  {
+   "fact_id": "baseline.year",
+   "source": "diagnosis.baseline_period",
+   "value": 2026.0,
+   "kind": "year",
+   "displays": [
+    "2026"
+   ],
+   "used_in": [
+    "conclusion.0",
+    "hot_spots.counterparty",
+    "hot_spots.product",
+    "key.baseline_value"
+   ]
+  },
+  {
+   "fact_id": "dec.revenue.abs",
+   "source": "diagnosis.decomposition[0].contribution_abs",
+   "value": 2546951.0,
+   "kind": "money",
+   "displays": [
+    "+2,5 млн ₸",
+    "2 546 951 ₸"
+   ],
+   "used_in": [
+    "conclusion.1",
+    "breakdown.0",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "dec.cogs.abs",
+   "source": "diagnosis.decomposition[1].contribution_abs",
+   "value": -11466655.48,
+   "kind": "money",
+   "displays": [
+    "11,5 млн ₸",
+    "11 466 655 ₸"
+   ],
+   "used_in": [
+    "conclusion.1",
+    "breakdown.1",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "dec.opex.abs",
+   "source": "diagnosis.decomposition[2].contribution_abs",
+   "value": 360102.16,
+   "kind": "money",
+   "displays": [
+    "+360 тыс. ₸",
+    "360 102 ₸"
+   ],
+   "used_in": [
+    "conclusion.1",
+    "breakdown.2",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "dec.tax.abs",
+   "source": "diagnosis.decomposition[3].contribution_abs",
+   "value": 10374.05,
+   "kind": "money",
+   "displays": [
+    "+10 тыс. ₸",
+    "10 374 ₸"
+   ],
+   "used_in": [
+    "conclusion.1",
+    "breakdown.3",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "hs.0.abs",
+   "source": "diagnosis.hot_spots[0].contribution_abs",
+   "value": 7861964.5,
+   "kind": "money",
+   "displays": [
+    "7,9 млн ₸",
+    "7 861 965 ₸"
+   ],
+   "used_in": [
+    "conclusion.2",
+    "hot_spots.counterparty",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "hs.0.share",
+   "source": "diagnosis.hot_spots[0].share_pct",
+   "value": 86.49,
+   "kind": "pct",
+   "displays": [
+    "86,5 %"
+   ],
+   "used_in": [
+    "conclusion.2",
+    "hot_spots.counterparty"
+   ]
+  },
+  {
+   "fact_id": "hs.1.abs",
+   "source": "diagnosis.hot_spots[1].contribution_abs",
+   "value": -4937322.22,
+   "kind": "money",
+   "displays": [
+    "4 937 322 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "hs.1.share",
+   "source": "diagnosis.hot_spots[1].share_pct",
+   "value": 55.35,
+   "kind": "pct",
+   "displays": [
+    "55,4 %"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  },
+  {
+   "fact_id": "hs.2.abs",
+   "source": "diagnosis.hot_spots[2].contribution_abs",
+   "value": -1794602.76,
+   "kind": "money",
+   "displays": [
+    "1 794 603 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "hs.2.share",
+   "source": "diagnosis.hot_spots[2].share_pct",
+   "value": 20.12,
+   "kind": "pct",
+   "displays": [
+    "20,1 %"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  },
+  {
+   "fact_id": "hs.3.abs",
+   "source": "diagnosis.hot_spots[3].contribution_abs",
+   "value": -1597219.2,
+   "kind": "money",
+   "displays": [
+    "1 597 219 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "hs.3.share",
+   "source": "diagnosis.hot_spots[3].share_pct",
+   "value": 17.91,
+   "kind": "pct",
+   "displays": [
+    "17,9 %"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  },
+  {
+   "fact_id": "dq.rows_used",
+   "source": "diagnosis.data_quality.rows_used",
+   "value": 55588.0,
+   "kind": "count",
+   "displays": [
+    "55 588"
+   ],
+   "used_in": [
+    "data.rows"
+   ]
+  },
+  {
+   "fact_id": "hyp.0.ev.0#1",
+   "source": "diagnosis.hypotheses[0].evidence[0]#1",
+   "value": 9474300.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.0"
+   ]
+  },
+  {
+   "fact_id": "hyp.0.ev.0#2",
+   "source": "diagnosis.hypotheses[0].evidence[0]#2",
+   "value": 110.8,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.0"
+   ]
+  },
+  {
+   "fact_id": "hyp.0.ev.1#1",
+   "source": "diagnosis.hypotheses[0].evidence[1]#1",
+   "value": 26.1,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.0"
+   ]
+  },
+  {
+   "fact_id": "hyp.0.ev.1#2",
+   "source": "diagnosis.hypotheses[0].evidence[1]#2",
+   "value": 19.8,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.0"
+   ]
+  },
+  {
+   "fact_id": "hyp.0.ev.2#1",
+   "source": "diagnosis.hypotheses[0].evidence[2]#1",
+   "value": 15.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.0"
+   ]
+  },
+  {
+   "fact_id": "hyp.0.ev.2#2",
+   "source": "diagnosis.hypotheses[0].evidence[2]#2",
+   "value": 15.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.0"
+   ]
+  },
+  {
+   "fact_id": "hyp.0.ev.2#3",
+   "source": "diagnosis.hypotheses[0].evidence[2]#3",
+   "value": 15.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.0"
+   ]
+  },
+  {
+   "fact_id": "hyp.0.ev.2#4",
+   "source": "diagnosis.hypotheses[0].evidence[2]#4",
+   "value": 15.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.0"
+   ]
+  },
+  {
+   "fact_id": "hyp.1.ev.0#1",
+   "source": "diagnosis.hypotheses[1].evidence[0]#1",
+   "value": 63181966.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.1"
+   ]
+  },
+  {
+   "fact_id": "hyp.1.ev.0#2",
+   "source": "diagnosis.hypotheses[1].evidence[0]#2",
+   "value": 71043930.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.1"
+   ]
+  },
+  {
+   "fact_id": "hyp.1.ev.0#3",
+   "source": "diagnosis.hypotheses[1].evidence[0]#3",
+   "value": 7861964.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.1"
+   ]
+  },
+  {
+   "fact_id": "hyp.1.ev.1#1",
+   "source": "diagnosis.hypotheses[1].evidence[1]#1",
+   "value": 100.0,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.1"
+   ]
+  },
+  {
+   "fact_id": "hyp.1.ev.2#1",
+   "source": "diagnosis.hypotheses[1].evidence[2]#1",
+   "value": 1.7,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.1"
+   ]
+  },
+  {
+   "fact_id": "hyp.1.ev.2#2",
+   "source": "diagnosis.hypotheses[1].evidence[2]#2",
+   "value": 10.4,
+   "kind": "text_number",
+   "displays": [],
+   "used_in": [
+    "hyp.1"
+   ]
+  },
+  {
+   "fact_id": "a.value",
+   "source": "diagnosis.assessment.headline_value",
+   "value": 16506406.21,
+   "kind": "money",
+   "displays": [
+    "16,5 млн ₸",
+    "16 506 406 ₸"
+   ],
+   "used_in": [
+    "status.0",
+    "key.value",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "a.base_value",
+   "source": "diagnosis.assessment.headline_baseline_value",
+   "value": 25055634.48,
+   "kind": "money",
+   "displays": [
+    "25 055 634 ₸"
+   ],
+   "used_in": [
+    "key.baseline_value",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "a.expected",
+   "source": "diagnosis.assessment.expected.expected",
+   "value": 28505330.55,
+   "kind": "money",
+   "displays": [
+    "28,5 млн ₸",
+    "28 505 331 ₸"
+   ],
+   "used_in": [
+    "status.0",
+    "key.expected",
+    "charts"
+   ]
+  },
+  {
+   "fact_id": "a.sigma",
+   "source": "diagnosis.assessment.expected.sigma",
+   "value": 2879772.328545,
+   "kind": "money",
+   "displays": [
+    "2,9 млн ₸"
+   ],
+   "used_in": [
+    "status.0"
+   ]
+  },
+  {
+   "fact_id": "hs.0.value",
+   "source": "diagnosis.assessment.hot_spots_detail[0].value",
+   "value": 71043930.48,
+   "kind": "money",
+   "displays": [
+    "71 043 930 ₸"
+   ],
+   "used_in": [
+    "hot_spots.counterparty"
+   ]
+  },
+  {
+   "fact_id": "hs.0.base",
+   "source": "diagnosis.assessment.hot_spots_detail[0].baseline_value",
+   "value": 63181965.98,
+   "kind": "money",
+   "displays": [
+    "63 181 966 ₸"
+   ],
+   "used_in": [
+    "hot_spots.counterparty"
+   ]
+  },
+  {
+   "fact_id": "hs.1.value",
+   "source": "diagnosis.assessment.hot_spots_detail[1].value",
+   "value": 5260615.7,
+   "kind": "money",
+   "displays": [
+    "5 260 616 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  },
+  {
+   "fact_id": "hs.1.base",
+   "source": "diagnosis.assessment.hot_spots_detail[1].baseline_value",
+   "value": 10197937.92,
+   "kind": "money",
+   "displays": [
+    "10 197 938 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  },
+  {
+   "fact_id": "hs.2.value",
+   "source": "diagnosis.assessment.hot_spots_detail[2].value",
+   "value": 2311639.64,
+   "kind": "money",
+   "displays": [
+    "2 311 640 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  },
+  {
+   "fact_id": "hs.2.base",
+   "source": "diagnosis.assessment.hot_spots_detail[2].baseline_value",
+   "value": 4106242.4,
+   "kind": "money",
+   "displays": [
+    "4 106 242 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  },
+  {
+   "fact_id": "hs.3.value",
+   "source": "diagnosis.assessment.hot_spots_detail[3].value",
+   "value": 2336122.8,
+   "kind": "money",
+   "displays": [
+    "2 336 123 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  },
+  {
+   "fact_id": "hs.3.base",
+   "source": "diagnosis.assessment.hot_spots_detail[3].baseline_value",
+   "value": 3933342.0,
+   "kind": "money",
+   "displays": [
+    "3 933 342 ₸"
+   ],
+   "used_in": [
+    "hot_spots.product"
+   ]
+  }
+ ],
+ "verification": {
+  "ok": true,
+  "numbers_total": 92,
+  "numbers_verified": 92,
+  "unverified": []
+ }
+}

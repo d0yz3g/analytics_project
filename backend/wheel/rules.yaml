@@ -1,0 +1,274 @@
+# Правила оценки колеса баланса бизнеса (Часть Ч17, модуль backend/wheel).
+# Контракт: contracts/wheel_snapshot.schema.json (v1.2.3), правила R6, R7, R22.
+# Коды драйверов: contracts/registries/drivers.json (закрытый реестр, ведёт wheel; тест сверяет с этим файлом).
+#
+# Как читать:
+#   metrics  — показатели по данным. Балл показателя = линейно от bad (0) до good (10), с обрезкой.
+#              Балл оси по данным = средневзвешенное доступных показателей; если доступные
+#              показатели весят меньше min_weight_share от веса оси, data_score = null.
+#   profile  — признак анкеты. Правила проверяются по порядку, срабатывает первое.
+#              Ответ null («Затрудняюсь ответить») или отсутствующий ключ дают profile_score = null.
+#   mismatch — когда данные противоречат анкете (только при source = both, R7).
+# Итог (решение автора 2026-12-04): данные не смешиваются с анкетой.
+#   есть данные и анкета → source = both, score = data_score;
+#   только данные → data; только анкета → profile; ничего → none (score = null).
+# Все пороги и веса — [допущение] автора модуля, проверены на наборах Ч4 (см. docs/wheel_rules.md).
+
+version: "1.0"
+
+params:
+  level_window_months: 3        # уровни: среднее за 3 месяца, включая месяц снимка
+  yoy_lag_months: 12            # динамика: против тех же месяцев прошлого года
+  yoy_window_months: 1          # окно динамики (подбирается ниже)
+  min_weight_share: 0.5         # минимальная доля веса оси, чтобы считать data_score
+  coverage_min_pct: 50          # поле (customer, channel, counterparty) заполнено у ≥ 50 % суммы
+  active_customers_min_history_months: 24
+  supplier_growth_window_months: 6   # закупки идут партиями: рост платежей поставщику сравнивается по 6 месяцам
+  driver_up_min_points: 5.0     # балл показателя ≥ 5 → effect = up, иначе down
+  round_digits: 1
+
+axes:
+
+  customer_segments:
+    title_ru: Потребительские сегменты
+    metrics:
+      - id: top_customer_share
+        bad: 40
+        good: 10
+        weight: 0.5
+        text_ru: "Крупнейший клиент дал {value} % выручки (в среднем за 3 месяца)"
+      - id: top3_customer_share
+        bad: 70
+        good: 25
+        weight: 0.5
+        text_ru: "Три крупнейших клиента дали {value} % выручки (в среднем за 3 месяца)"
+    profile:
+      question: q01_customer_type
+      rules:
+        - {when: {equals: b2c}, score: 7}
+        - {when: {equals: both}, score: 6}
+        - {when: {equals: b2b}, score: 4}
+      text_ru: "По анкете клиенты: {answer}"
+    mismatch:
+      - when_profile: {equals: b2c}
+        checks: [{metric: top_customer_share, op: gt, value: 15}]
+        profile_says: "Ваши клиенты в основном частные лица"
+        data_says: "Один клиент дал {top_customer_share} % выручки"
+
+  value_propositions:
+    title_ru: Ценностные предложения
+    metrics:
+      - id: avg_check_yoy
+        bad: -20
+        good: 0
+        weight: 0.7
+        text_ru: "Средний чек изменился на {value} % к тому же месяцу прошлого года"
+      - id: top_product_share
+        bad: 60
+        good: 20
+        weight: 0.3
+        text_ru: "Главный товар дал {value} % выручки (в среднем за 3 месяца)"
+    profile:
+      question: q02_value_drivers
+      rules:
+        - {when: {only: [price]}, score: 3}
+        - {when: {contains_any: [price]}, score: 5}
+        - {when: {count_gte: 1}, score: 7}
+      text_ru: "По анкете вас выбирают за: {answer}"
+    mismatch: []
+
+  channels:
+    title_ru: Каналы сбыта
+    metrics:
+      - id: top_channel_share
+        bad: 85
+        good: 40
+        weight: 0.5
+        text_ru: "Главный канал дал {value} % выручки (в среднем за 3 месяца)"
+      - id: channel_shock
+        bad: -50
+        good: 0
+        weight: 0.5
+        text_ru: "Самый просевший крупный канал: {value} п. п. относительно динамики всей выручки (к тому же месяцу прошлого года)"
+    profile:
+      question: q03_channels
+      rules:
+        - {when: {count_eq: 1}, score: 3}
+        - {when: {count_eq: 2}, score: 5}
+        - {when: {count_gte: 3}, score: 7}
+      text_ru: "По анкете каналы продаж: {answer}"
+    mismatch:
+      - when_profile: {count_gte: 2}
+        checks: [{metric: top_channel_share, op: gte, value: 90}]
+        profile_says: "Вы продаёте через несколько каналов"
+        data_says: "Один канал дал {top_channel_share} % выручки"
+      - when_profile: {count_eq: 1}
+        checks: [{metric: top_channel_share, op: lte, value: 60}]
+        profile_says: "Вы продаёте через один канал"
+        data_says: "Главный канал дал только {top_channel_share} % выручки"
+
+  customer_relationships:
+    title_ru: Взаимоотношения с клиентами
+    metrics:
+      - id: repeat_customer_share
+        bad: 10
+        good: 60
+        weight: 1.0
+        unless_profile: {question: q04_relationship, equals: one_time}
+        text_ru: "Повторные клиенты составили {value} % активных (в среднем за 3 месяца)"
+      - id: active_customers_12m_yoy
+        bad: -30
+        good: 0
+        weight: 1.0
+        only_profile: {question: q04_relationship, equals: one_time}
+        text_ru: "Число клиентов за 12 месяцев изменилось на {value} % к предыдущим 12 месяцам"
+    profile:
+      question: q04_relationship
+      rules:
+        - {when: {equals: one_time}, score: 4}
+        - {when: {equals: repeat}, score: 6}
+        - {when: {equals: contract}, score: 8}
+      text_ru: "По анкете клиенты покупают: {answer}"
+    mismatch:
+      - when_profile: {any_of: [repeat, contract]}
+        checks: [{metric: repeat_customer_share, op: lt, value: 20}]
+        profile_says: "Клиенты у вас покупают повторно"
+        data_says: "Повторные клиенты составили только {repeat_customer_share} % активных"
+      - when_profile: {equals: one_time}
+        checks: [{metric: repeat_customer_share, op: gt, value: 50}]
+        profile_says: "Клиенты у вас покупают чаще разово"
+        data_says: "Повторные клиенты составили {repeat_customer_share} % активных"
+
+  revenue_streams:
+    title_ru: Потоки поступления доходов
+    metrics:
+      - id: revenue_yoy
+        bad: -25
+        good: 10
+        weight: 0.45
+        text_ru: "Выручка изменилась на {value} % к тому же месяцу прошлого года"
+      - id: collection_ratio
+        bad: 70
+        good: 95
+        weight: 0.35
+        text_ru: "Деньгами поступило {value} % выручки по продажам (за 3 месяца)"
+      - id: revenue_volatility
+        bad: 50
+        good: 10
+        weight: 0.20
+        text_ru: "Колебания выручки за 12 месяцев: {value} % от среднего"
+    profile:
+      question: q05_revenue_model
+      rules:
+        - {when: {count_eq: 1}, score: 4}
+        - {when: {count_eq: 2}, score: 6}
+        - {when: {count_gte: 3}, score: 7}
+      bonus: {when: {contains_any: [subscription, rent]}, add: 1, max: 8}
+      text_ru: "По анкете источники дохода: {answer}"
+    mismatch: []
+
+  key_resources:
+    title_ru: Ключевые ресурсы
+    metrics:
+      - id: months_of_cash
+        bad: 0
+        good: 3
+        weight: 0.6
+        text_ru: "Денег хватит на {value} мес. расходов"
+      - id: months_of_cash_yoy
+        bad: -1
+        good: 0
+        weight: 0.4
+        text_ru: "Запас денег изменился на {value} мес. к тому же месяцу прошлого года"
+    profile:
+      question: q06_key_resources
+      # Решение автора 2026-12-04: балл по анкете только при признаке зависимости, иначе none.
+      rules:
+        - {when: {count_eq: 1}, score: 4}
+        - {when: {contains_any: [capital]}, score: 5}
+      text_ru: "По анкете критично для работы: {answer}"
+      no_signal_ru: "ответ анкеты не указывает на зависимость от одного ресурса или от оборотных денег"
+    mismatch: []
+
+  key_activities:
+    title_ru: Ключевые виды деятельности
+    # Анкета эту ось не оценивает (контракт: source только data или none).
+    metrics:
+      - id: cogs_share_yoy
+        bad: 8
+        good: 0
+        weight: 1.0
+        text_ru: "Доля себестоимости в выручке изменилась на {value} п. п. к тому же месяцу прошлого года"
+    profile: null
+    mismatch: []
+
+  key_partners:
+    title_ru: Ключевые партнёры
+    metrics:
+      - id: supplier_dependency
+        bad: 50
+        good: 10
+        weight: 0.6
+        text_ru: "Крупнейшему поставщику ушло {value} % выручки (за 3 месяца)"
+      - id: supplier_payments_vs_revenue
+        bad: 25
+        good: 0
+        weight: 0.4
+        text_ru: "Платежи крупнейшему поставщику обогнали рост выручки на {value} п. п. (6 месяцев к тем же месяцам прошлого года)"
+    profile:
+      question: q08_supplier_dependency
+      rules:
+        - {when: {equals: none}, score: 8}
+        - {when: {equals: several}, score: 6}
+        - {when: {equals: one}, score: 3}
+      text_ru: "По анкете зависимость от поставщиков: {answer}"
+    mismatch:
+      - when_profile: {any_of: [none, several]}
+        checks:
+          - {metric: top_supplier_share, op: gte, value: 70}
+          - {metric: cogs_payments_to_revenue, op: gte, value: 15}
+        profile_says: "Вы не зависите от одного поставщика"
+        data_says: "Одному поставщику ушло {top_supplier_share} % платежей за товар и сырьё"
+      - when_profile: {equals: one}
+        checks: [{metric: top_supplier_share, op: lt, value: 30}]
+        profile_says: "Вы зависите от одного ключевого поставщика"
+        data_says: "Крупнейшему поставщику ушло только {top_supplier_share} % платежей за товар и сырьё"
+
+  cost_structure:
+    title_ru: Структура издержек
+    metrics:
+      - id: profit_margin
+        bad: 0
+        good: 20
+        weight: 0.35
+        text_ru: "Прибыль составила {value} % выручки (в среднем за 3 месяца)"
+      - id: cost_to_revenue_yoy
+        bad: 10
+        good: 0
+        weight: 0.45
+        text_ru: "Расходы к выручке изменились на {value} п. п. к тому же месяцу прошлого года"
+      - id: fixed_cost_share
+        bad: 90
+        good: 30
+        weight: 0.20
+        text_ru: "Постоянные расходы составили {value} % расходов (в среднем за 3 месяца)"
+    profile:
+      question: q09_top_costs
+      rules:
+        - {when: {contains_all: [payroll, rent]}, score: 4}
+        - {when: {contains_any: [payroll, rent]}, score: 6}
+        - {when: {count_gte: 1}, score: 7}
+      text_ru: "По анкете крупнейшие расходы: {answer}"
+    mismatch: []
+
+# Подписи кодов анкеты для текстов драйверов (совпадают с Приложением А ТЗ v3).
+answer_labels_ru:
+  q01_customer_type: {b2c: "частные лица", b2b: "компании", both: "и частные лица, и компании"}
+  q02_value_drivers: {price: "цена", quality: "качество", speed: "скорость и удобство", uniqueness: "уникальность или бренд", custom: "индивидуальный заказ", service: "сервис и поддержка"}
+  q03_channels: {offline: "своя точка", site: "свой сайт", marketplace: "маркетплейсы", social: "соцсети и мессенджеры", partners: "партнёры и дилеры", direct: "личные продажи"}
+  q04_relationship: {one_time: "чаще разово", repeat: "регулярно повторяют", contract: "по подписке или договору"}
+  q05_revenue_model: {sale: "продажа товаров", fees: "оплата услуг", subscription: "подписка", rent: "аренда", commission: "комиссия", ads: "реклама"}
+  q06_key_resources: {staff: "персонал", equipment: "оборудование и помещения", stock: "товарные запасы", brand_tech: "бренд и технологии", capital: "оборотные деньги"}
+  q07_core_activity: {production: "производство", trade: "торговля", services: "услуги", platform: "платформа или посредничество"}
+  q08_supplier_dependency: {none: "не зависим", several: "от нескольких ключевых", one: "от одного ключевого"}
+  q09_top_costs: {purchase: "закупка товара или сырья", payroll: "зарплата", rent: "аренда", marketing: "маркетинг", logistics: "логистика", taxes_other: "налоги и прочее"}

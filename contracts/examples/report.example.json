@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "report_id": "6f1c2a9e-3b4d-5e6f-8a7b-9c0d1e2f3a4b",
+  "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+  "problem_type": "sales_drop",
+  "period": "2026-08",
+  "baseline_period": "2026-07",
+  "baseline_kind": "prev_period",
+  "currency": "KZT",
+  "generator": {
+    "mode": "template",
+    "version": "reporting-1.0",
+    "used_assessment": true
+  },
+  "title_ru": "Почему снизилась выручка в августе 2026",
+  "summary_ru": "В августе 2026 выручка снизилась на 2,2 млн ₸ (−16,2 %) по сравнению с июлем 2026. Это больше обычных колебаний показателя: ухудшение подтверждено. Главный фактор падения — «объём продаж»: на него приходится 97,0 % падения. Сильнее всего изменение заметно в разрезе «каналы продаж»: «Доставка (агрегатор)» — выручка снизилась на 1,9 млн ₸ (87,1 % изменения в этом разрезе).",
+  "summary_fact_ids": [
+    "f_y2026",
+    "f_change_abs",
+    "f_change_pct",
+    "f_volume_pct",
+    "f_hs0",
+    "f_hs0_share"
+  ],
+  "status": {
+    "code": "confirmed",
+    "label_ru": "Ухудшение подтверждено",
+    "severity": "low"
+  },
+  "key_numbers": [
+    {
+      "id": "kn_base",
+      "label_ru": "Было (июль 2026)",
+      "value": 13762639.0,
+      "unit": "money",
+      "display_ru": "13 762 639 ₸",
+      "fact_id": "f_base"
+    },
+    {
+      "id": "kn_value",
+      "label_ru": "Стало (август 2026)",
+      "value": 11538773.0,
+      "unit": "money",
+      "display_ru": "11 538 773 ₸",
+      "fact_id": "f_value"
+    },
+    {
+      "id": "kn_change",
+      "label_ru": "Изменение",
+      "value": -2223866.0,
+      "unit": "money",
+      "display_ru": "−2 223 866 ₸",
+      "fact_id": "f_change_abs"
+    },
+    {
+      "id": "kn_change_pct",
+      "label_ru": "Изменение, %",
+      "value": -16.16,
+      "unit": "pct",
+      "display_ru": "−16,2 %",
+      "fact_id": "f_change_pct"
+    }
+  ],
+  "sections": [
+    {
+      "id": "s_breakdown",
+      "kind": "breakdown",
+      "title_ru": "Из чего сложилось",
+      "paragraphs": [
+        {
+          "id": "p_breakdown",
+          "text_ru": "Объём продаж: выручка меньше на 2 156 331 ₸ (97,0 % падения). Структура продаж: меньше на 67 535 ₸.",
+          "fact_ids": [
+            "f_volume",
+            "f_volume_pct",
+            "f_mix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s_hot",
+      "kind": "hot_spots",
+      "title_ru": "Где именно",
+      "paragraphs": [
+        {
+          "id": "p_hot",
+          "text_ru": "Канал «Доставка (агрегатор)»: выручка снизилась на 1,9 млн ₸ (87,1 % изменения в разрезе).",
+          "fact_ids": [
+            "f_hs0",
+            "f_hs0_share"
+          ]
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "h_sales_drop_channel_drop",
+      "title_ru": "Просел один канал продаж",
+      "text_ru": "Возможно, причина в канале «Доставка (агрегатор)»: на него приходится основная часть падения.",
+      "member": "Доставка (агрегатор)",
+      "evidence_ru": [
+        "Выручка канала «Доставка (агрегатор)» в августе — 1 057 304 ₸"
+      ],
+      "confidence": "high",
+      "confidence_ru": "высокая",
+      "confidence_hint_ru": "Несколько доводов из данных указывают на эту причину",
+      "checks_ru": [
+        "Проверить выдачу и условия агрегатора за август"
+      ],
+      "fact_ids": [
+        "f_ev0"
+      ],
+      "source": "phrases.json"
+    }
+  ],
+  "checks": [
+    {
+      "text_ru": "Проверить выдачу и условия агрегатора за август",
+      "hypothesis_code": "h_sales_drop_channel_drop",
+      "fact_ids": []
+    }
+  ],
+  "charts": [
+    {
+      "id": "ch_before_after",
+      "kind": "bar",
+      "title_ru": "Выручка: было и стало",
+      "unit": "money",
+      "currency": "KZT",
+      "points": [
+        {
+          "label_ru": "Июль 2026",
+          "value": 13762639.0,
+          "fact_id": "f_base"
+        },
+        {
+          "label_ru": "Август 2026",
+          "value": 11538773.0,
+          "fact_id": "f_value"
+        }
+      ]
+    },
+    {
+      "id": "ch_waterfall",
+      "kind": "waterfall",
+      "title_ru": "Из чего сложилось изменение",
+      "unit": "money",
+      "currency": "KZT",
+      "points": [
+        {
+          "label_ru": "Объём продаж",
+          "value": -2156330.7,
+          "fact_id": "f_volume"
+        },
+        {
+          "label_ru": "Структура продаж",
+          "value": -67535.3,
+          "fact_id": "f_mix"
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    "Объём продаж: сколько единиц продано при прежних ценах."
+  ],
+  "disclaimer_ru": "Гипотеза — это возможная причина с доводами из данных, а не установленный факт.",
+  "profile_card": null,
+  "trace": [
+    {
+      "fact_id": "f_change_abs",
+      "source": "diagnosis.headline.change_abs",
+      "value": -2223866.0,
+      "kind": "money",
+      "displays": [
+        "2,2 млн ₸",
+        "2 223 866 ₸"
+      ],
+      "used_in": [
+        "summary",
+        "p_numbers",
+        "kn_change",
+        "ch_before_after"
+      ]
+    },
+    {
+      "fact_id": "f_change_pct",
+      "source": "diagnosis.headline.change_pct",
+      "value": -16.16,
+      "kind": "pct",
+      "displays": [
+        "−16,2 %"
+      ],
+      "used_in": [
+        "summary",
+        "kn_change_pct"
+      ]
+    },
+    {
+      "fact_id": "f_value",
+      "source": "assessment.headline_value",
+      "value": 11538773.0,
+      "kind": "money",
+      "displays": [
+        "11 538 773 ₸"
+      ],
+      "used_in": [
+        "p_numbers",
+        "kn_value",
+        "ch_before_after"
+      ]
+    },
+    {
+      "fact_id": "f_base",
+      "source": "assessment.headline_baseline_value",
+      "value": 13762639.0,
+      "kind": "money",
+      "displays": [
+        "13 762 639 ₸"
+      ],
+      "used_in": [
+        "p_numbers",
+        "kn_base",
+        "ch_before_after"
+      ]
+    },
+    {
+      "fact_id": "f_volume",
+      "source": "diagnosis.decomposition[0].contribution_abs",
+      "value": -2156330.7,
+      "kind": "money",
+      "displays": [
+        "2 156 331 ₸"
+      ],
+      "used_in": [
+        "p_breakdown",
+        "ch_waterfall"
+      ]
+    },
+    {
+      "fact_id": "f_volume_pct",
+      "source": "diagnosis.decomposition[0].contribution_pct",
+      "value": 96.96,
+      "kind": "pct",
+      "displays": [
+        "97,0 %"
+      ],
+      "used_in": [
+        "summary",
+        "p_breakdown"
+      ]
+    },
+    {
+      "fact_id": "f_mix",
+      "source": "diagnosis.decomposition[2].contribution_abs",
+      "value": -67535.3,
+      "kind": "money",
+      "displays": [
+        "67 535 ₸"
+      ],
+      "used_in": [
+        "p_breakdown",
+        "ch_waterfall"
+      ]
+    },
+    {
+      "fact_id": "f_hs0",
+      "source": "diagnosis.hot_spots[0].contribution_abs",
+      "value": -1937082.0,
+      "kind": "money",
+      "displays": [
+        "1,9 млн ₸"
+      ],
+      "used_in": [
+        "summary",
+        "p_hot"
+      ]
+    },
+    {
+      "fact_id": "f_hs0_share",
+      "source": "diagnosis.hot_spots[0].share_pct",
+      "value": 87.1,
+      "kind": "pct",
+      "displays": [
+        "87,1 %"
+      ],
+      "used_in": [
+        "summary",
+        "p_hot"
+      ]
+    },
+    {
+      "fact_id": "f_y2026",
+      "source": "diagnosis.period",
+      "value": 2026,
+      "kind": "year",
+      "displays": [
+        "2026"
+      ],
+      "used_in": [
+        "summary"
+      ]
+    },
+    {
+      "fact_id": "f_ev0",
+      "source": "diagnosis.hypotheses[0].evidence[0]#2",
+      "value": 1057304,
+      "kind": "text_number",
+      "displays": [
+        "1 057 304"
+      ],
+      "used_in": [
+        "h0"
+      ]
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "numbers_total": 14,
+    "numbers_verified": 14,
+    "unverified": []
+  },
+  "created_at": "2026-11-23T00:00:00Z"
+}

@@ -1,0 +1,510 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/wheel_snapshot.schema.json",
+  "title": "WheelSnapshot",
+  "description": "Снимок колеса баланса за период: девять осей Остервальдера, шкала 0..10. kind=preliminary: period=null, оценка только по анкете; kind=full: period обязателен. Владелец модуля: wheel. Коды драйверов — registries/drivers.json (v1.2.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_id",
+    "company_id",
+    "period",
+    "kind",
+    "profile_version",
+    "axes",
+    "created_at"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "company_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "period": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/period_ym"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "kind": {
+      "enum": [
+        "preliminary",
+        "full"
+      ]
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "axes": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "$ref": "#/$defs/axis"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "customer_segments"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "value_propositions"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "channels"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "customer_relationships"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "revenue_streams"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "key_resources"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "key_activities"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "key_partners"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "block": {
+                "const": "cost_structure"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          }
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    }
+  },
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "block",
+        "score",
+        "source",
+        "data_score",
+        "profile_score",
+        "drivers",
+        "mismatch"
+      ],
+      "properties": {
+        "block": {
+          "$ref": "common.schema.json#/$defs/block"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/score"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "data",
+            "profile",
+            "both",
+            "none"
+          ]
+        },
+        "data_score": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/score"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile_score": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/score"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drivers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "text_ru",
+              "effect"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^d_[a-z0-9_]{2,60}$"
+              },
+              "text_ru": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "effect": {
+                "enum": [
+                  "up",
+                  "down"
+                ]
+              },
+              "metric": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,60}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Показатель драйвера из registries/drivers.json (поле metric); null — признак из анкеты (v1.2.3)"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Значение показателя, подставленное в text_ru вместо {value}; null — у признака из анкеты (v1.2.3)"
+              }
+            }
+          }
+        },
+        "mismatch": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "profile_says",
+                "data_says"
+              ],
+              "properties": {
+                "profile_says": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "data_says": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "none_reason_ru": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Почему ось не оценена («недостаточно данных»); не null только при source = none (v1.2.3)"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "null"
+              },
+              "data_score": {
+                "type": "null"
+              },
+              "profile_score": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "data"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "$ref": "common.schema.json#/$defs/score"
+              },
+              "data_score": {
+                "$ref": "common.schema.json#/$defs/score"
+              },
+              "profile_score": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "profile"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "$ref": "common.schema.json#/$defs/score"
+              },
+              "data_score": {
+                "type": "null"
+              },
+              "profile_score": {
+                "$ref": "common.schema.json#/$defs/score"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "both"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "$ref": "common.schema.json#/$defs/score"
+              },
+              "data_score": {
+                "$ref": "common.schema.json#/$defs/score"
+              },
+              "profile_score": {
+                "$ref": "common.schema.json#/$defs/score"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "block": {
+                "const": "key_activities"
+              }
+            },
+            "required": [
+              "block"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "data",
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "both"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "else": {
+            "properties": {
+              "mismatch": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "else": {
+            "properties": {
+              "none_reason_ru": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "preliminary"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "period": {
+            "type": "null"
+          },
+          "axes": {
+            "items": {
+              "properties": {
+                "source": {
+                  "enum": [
+                    "profile",
+                    "none"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "period": {
+            "$ref": "common.schema.json#/$defs/period_ym"
+          }
+        }
+      }
+    }
+  ]
+}

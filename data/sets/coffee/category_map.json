@@ -1,0 +1,62 @@
+[
+  {
+    "direction": "in",
+    "category": "Выручка (касса и карты)",
+    "cost_class": "revenue"
+  },
+  {
+    "direction": "in",
+    "category": "Выплаты агрегатора доставки",
+    "cost_class": "revenue"
+  },
+  {
+    "direction": "out",
+    "category": "Закупка сырья и выпечки",
+    "cost_class": "cogs"
+  },
+  {
+    "direction": "out",
+    "category": "Комиссия агрегатора",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Аренда помещения",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Зарплата",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Налоги и взносы с ФОТ",
+    "cost_class": "tax"
+  },
+  {
+    "direction": "out",
+    "category": "Коммунальные услуги",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Реклама и продвижение",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Эквайринг и банк",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Налог по упрощённой декларации",
+    "cost_class": "tax"
+  },
+  {
+    "direction": "out",
+    "category": "Вывод средств собственником",
+    "cost_class": "financing"
+  }
+]

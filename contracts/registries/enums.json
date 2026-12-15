@@ -1,0 +1,401 @@
+{
+  "version": "1.2.6",
+  "osterwalder_blocks": [
+    "customer_segments",
+    "value_propositions",
+    "channels",
+    "customer_relationships",
+    "revenue_streams",
+    "key_resources",
+    "key_activities",
+    "key_partners",
+    "cost_structure"
+  ],
+  "currencies": [
+    "KZT",
+    "RUB",
+    "USD",
+    "EUR"
+  ],
+  "problem_types": [
+    "sales_drop",
+    "profit_drop",
+    "cash_gap",
+    "cost_growth"
+  ],
+  "cost_class_in": [
+    "revenue",
+    "other_income",
+    "financing"
+  ],
+  "cost_class_out": [
+    "cogs",
+    "opex",
+    "tax",
+    "capex",
+    "financing"
+  ],
+  "decomposition_factors_by_problem": {
+    "sales_drop": [
+      "volume",
+      "avg_check",
+      "mix"
+    ],
+    "profit_drop": [
+      "revenue",
+      "cogs",
+      "opex",
+      "tax"
+    ],
+    "cash_gap": [
+      "inflow",
+      "outflow",
+      "large_payments"
+    ],
+    "cost_growth": [
+      "category_growth",
+      "revenue"
+    ]
+  },
+  "hot_spot_dimensions": [
+    "product",
+    "customer",
+    "channel",
+    "category",
+    "counterparty"
+  ],
+  "upload_issue_codes": [
+    "empty_date",
+    "bad_date",
+    "date_future",
+    "date_out_of_range",
+    "empty_product",
+    "empty_quantity",
+    "bad_quantity",
+    "zero_quantity",
+    "empty_amount",
+    "bad_amount",
+    "amount_not_positive",
+    "both_directions",
+    "unknown_direction",
+    "empty_direction",
+    "total_row",
+    "zero_row",
+    "huge_number",
+    "no_amount",
+    "blank_rows",
+    "empty_optional",
+    "exact_duplicates",
+    "unmapped_categories",
+    "outlier_quantity",
+    "outlier_amount",
+    "outlier_price",
+    "ambiguous_date_order",
+    "ambiguous_number",
+    "amount_computed",
+    "bad_unit_cost",
+    "category_defaulted",
+    "currency_mismatch",
+    "direction_from_columns",
+    "direction_from_sign",
+    "merged_spellings",
+    "mixed_date_format",
+    "month_gaps",
+    "quantity_defaulted",
+    "returns",
+    "sign_mismatch",
+    "zero_amount",
+    "too_many_dropped",
+    "duplicate_existing"
+  ],
+  "api_error_codes": [
+    "validation_error",
+    "unauthorized",
+    "not_found",
+    "conflict",
+    "email_taken",
+    "company_exists",
+    "profile_incomplete",
+    "not_enough_data",
+    "file_too_large",
+    "unsupported_file_type",
+    "file_unreadable",
+    "mapping_invalid",
+    "currency_locked",
+    "internal_error"
+  ],
+  "forecast_methods": [
+    "naive",
+    "seasonal_naive",
+    "seasonal_adj",
+    "holt_damped",
+    "holt_winters"
+  ],
+  "questionnaire": {
+    "q01_customer_type": {
+      "type": "single",
+      "codes": [
+        "b2c",
+        "b2b",
+        "both"
+      ]
+    },
+    "q02_value_drivers": {
+      "type": "multi3",
+      "codes": [
+        "price",
+        "quality",
+        "speed",
+        "uniqueness",
+        "custom",
+        "service"
+      ]
+    },
+    "q03_channels": {
+      "type": "multi6",
+      "codes": [
+        "offline",
+        "site",
+        "marketplace",
+        "social",
+        "partners",
+        "direct"
+      ]
+    },
+    "q04_relationship": {
+      "type": "single",
+      "codes": [
+        "one_time",
+        "repeat",
+        "contract"
+      ]
+    },
+    "q05_revenue_model": {
+      "type": "multi6",
+      "codes": [
+        "sale",
+        "fees",
+        "subscription",
+        "rent",
+        "commission",
+        "ads"
+      ]
+    },
+    "q06_key_resources": {
+      "type": "multi3",
+      "codes": [
+        "staff",
+        "equipment",
+        "stock",
+        "brand_tech",
+        "capital"
+      ]
+    },
+    "q07_core_activity": {
+      "type": "single",
+      "codes": [
+        "production",
+        "trade",
+        "services",
+        "platform"
+      ]
+    },
+    "q08_supplier_dependency": {
+      "type": "single",
+      "codes": [
+        "none",
+        "several",
+        "one"
+      ]
+    },
+    "q09_top_costs": {
+      "type": "multi3",
+      "codes": [
+        "purchase",
+        "payroll",
+        "rent",
+        "marketing",
+        "logistics",
+        "taxes_other"
+      ]
+    }
+  },
+  "pseudonym_prefixes": [
+    "Клиент",
+    "Товар",
+    "Контрагент",
+    "Категория",
+    "Канал"
+  ],
+  "upload_issue_default_severity": {
+    "empty_date": "error",
+    "bad_date": "error",
+    "date_future": "error",
+    "date_out_of_range": "error",
+    "empty_product": "error",
+    "empty_quantity": "error",
+    "bad_quantity": "error",
+    "zero_quantity": "error",
+    "empty_amount": "error",
+    "bad_amount": "error",
+    "amount_not_positive": "error",
+    "both_directions": "error",
+    "unknown_direction": "error",
+    "empty_direction": "error",
+    "total_row": "error",
+    "zero_row": "error",
+    "huge_number": "error",
+    "no_amount": "error",
+    "blank_rows": "warning",
+    "empty_optional": "warning",
+    "exact_duplicates": "warning",
+    "unmapped_categories": "warning",
+    "outlier_quantity": "warning",
+    "outlier_amount": "warning",
+    "outlier_price": "warning",
+    "ambiguous_date_order": "warning",
+    "ambiguous_number": "warning",
+    "amount_computed": "warning",
+    "bad_unit_cost": "warning",
+    "category_defaulted": "warning",
+    "currency_mismatch": "warning",
+    "direction_from_columns": "warning",
+    "direction_from_sign": "warning",
+    "merged_spellings": "warning",
+    "mixed_date_format": "warning",
+    "month_gaps": "warning",
+    "quantity_defaulted": "warning",
+    "returns": "warning",
+    "sign_mismatch": "warning",
+    "zero_amount": "warning",
+    "too_many_dropped": "error",
+    "duplicate_existing": "info"
+  },
+  "upload_issue_codes_v10_map": {
+    "missing_value": "empty_date | empty_product | empty_quantity | empty_amount | empty_direction (строка отброшена); empty_optional (необязательный столбец, строка загружена)",
+    "bad_date": "bad_date (без изменений)",
+    "bad_number": "bad_quantity | bad_amount | huge_number",
+    "bad_direction": "unknown_direction | both_directions",
+    "non_positive_amount": "amount_not_positive",
+    "zero_quantity": "zero_quantity (оставлен: количество 0 при ненулевой сумме)",
+    "duplicate_existing": "duplicate_existing (оставлен, severity info: ставит слой БД при ON CONFLICT)",
+    "unknown_category": "unmapped_categories",
+    "future_date": "date_future"
+  },
+  "upload_issue_severities": [
+    "error",
+    "warning",
+    "info"
+  ],
+  "upload_statuses": {
+    "stored": [
+      "processing",
+      "done",
+      "failed"
+    ],
+    "api_only": [
+      "needs_mapping"
+    ]
+  },
+  "forecast_derived_prefix": "derived:",
+  "assessment_statuses": [
+    "confirmed",
+    "expected_change",
+    "not_significant",
+    "no_deterioration",
+    "insufficient_history"
+  ],
+  "hot_spot_measures": [
+    "revenue",
+    "gross_profit",
+    "cost",
+    "inflow",
+    "unpaid"
+  ],
+  "hot_spot_measures_by_problem": {
+    "sales_drop": [
+      "revenue"
+    ],
+    "profit_drop": [
+      "gross_profit",
+      "cost"
+    ],
+    "cash_gap": [
+      "inflow",
+      "cost",
+      "unpaid"
+    ],
+    "cost_growth": [
+      "cost"
+    ]
+  },
+  "diagnosis_expected_methods": {
+    "pattern": "^(activity:)?(none|seasonal|drift)$",
+    "note_ru": "Модель ожидания Ч8; activity: база приведена к объёму продаж"
+  },
+  "upload_issue_file_level": [
+    "too_many_dropped",
+    "month_gaps",
+    "currency_mismatch",
+    "blank_rows",
+    "quantity_defaulted",
+    "amount_computed",
+    "category_defaulted",
+    "direction_from_sign",
+    "direction_from_columns"
+  ],
+  "upload_issue_code_note_ru": "Коды без приставки drop_. too_many_dropped относится к файлу целиком: status = failed, строки не загружаются, count = число отброшенных строк.",
+  "indicator_better": [
+    "up",
+    "down",
+    null
+  ],
+  "column_mapping_fields": {
+    "sales": {
+      "required": [
+        "date",
+        "product"
+      ],
+      "one_of_required": [
+        [
+          "amount"
+        ],
+        [
+          "unit_price"
+        ]
+      ],
+      "optional": [
+        "quantity",
+        "customer",
+        "channel",
+        "unit_cost",
+        "order_id",
+        "currency"
+      ]
+    },
+    "money": {
+      "required": [
+        "date"
+      ],
+      "one_of_required": [
+        [
+          "amount",
+          "direction"
+        ],
+        [
+          "amount_in",
+          "amount_out"
+        ],
+        [
+          "amount",
+          "direction_from_sign=true"
+        ]
+      ],
+      "optional": [
+        "category",
+        "counterparty",
+        "currency"
+      ]
+    }
+  }
+}

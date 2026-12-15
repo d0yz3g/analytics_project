@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/upload_report.schema.json",
+  "title": "UploadReport",
+  "description": "Итог проверки и загрузки файла. issues сгруппированы по коду и столбцу. severity: error — строка отброшена, warning — строка загружена, но её стоит проверить, info — сведения (например, строки уже были в базе). status needs_mapping существует только в ответе API: запись в таблице upload не создаётся, upload_id = null. Владелец модуля: importer. v1.2: коды проверок Ч6.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "upload_id",
+    "kind",
+    "filename",
+    "status",
+    "column_mapping",
+    "rows_total",
+    "rows_loaded",
+    "rows_dropped",
+    "issues",
+    "period_from",
+    "period_to",
+    "error_message_ru",
+    "created_at",
+    "finished_at"
+  ],
+  "properties": {
+    "upload_id": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/upload_kind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "null допустим только при status = needs_mapping или failed (тип файла не определён), v1.2.3"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "status": {
+      "enum": [
+        "processing",
+        "done",
+        "failed",
+        "needs_mapping"
+      ]
+    },
+    "column_mapping": {
+      "anyOf": [
+        {
+          "$ref": "column_mapping.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rows_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows_loaded": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows_dropped": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "period_from": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/period_ym"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "period_to": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/period_ym"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_message_ru": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "summary_ru": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Итог загрузки одним абзацем (v1.1)"
+    },
+    "exact_duplicate_rows": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Точные дубли внутри файла: строки загружены с dup_idx > 0 (v1.1)"
+    },
+    "unmapped_categories": {
+      "type": "array",
+      "description": "Категории денег без класса в category_map: получили класс по умолчанию (v1.1)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "direction",
+          "category",
+          "rows"
+        ],
+        "properties": {
+          "direction": {
+            "$ref": "common.schema.json#/$defs/direction_io"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "suggested_cost_class": {
+            "$ref": "common.schema.json#/$defs/cost_class"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "column",
+        "count",
+        "example_rows",
+        "message_ru"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "empty_date",
+            "bad_date",
+            "date_future",
+            "date_out_of_range",
+            "empty_product",
+            "empty_quantity",
+            "bad_quantity",
+            "zero_quantity",
+            "empty_amount",
+            "bad_amount",
+            "amount_not_positive",
+            "both_directions",
+            "unknown_direction",
+            "empty_direction",
+            "total_row",
+            "zero_row",
+            "huge_number",
+            "no_amount",
+            "blank_rows",
+            "empty_optional",
+            "exact_duplicates",
+            "unmapped_categories",
+            "outlier_quantity",
+            "outlier_amount",
+            "outlier_price",
+            "ambiguous_date_order",
+            "ambiguous_number",
+            "amount_computed",
+            "bad_unit_cost",
+            "category_defaulted",
+            "currency_mismatch",
+            "direction_from_columns",
+            "direction_from_sign",
+            "merged_spellings",
+            "mixed_date_format",
+            "month_gaps",
+            "quantity_defaulted",
+            "returns",
+            "sign_mismatch",
+            "zero_amount",
+            "too_many_dropped",
+            "duplicate_existing"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "example_rows": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "message_ru": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "needs_mapping"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "upload_id": {
+            "type": "null"
+          },
+          "rows_loaded": {
+            "const": 0
+          },
+          "finished_at": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "upload_id": {
+            "$ref": "common.schema.json#/$defs/uuid"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "sales"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "unmapped_categories"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "processing",
+              "done"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "$ref": "common.schema.json#/$defs/upload_kind"
+          }
+        }
+      }
+    }
+  ]
+}

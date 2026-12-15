@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/column_mapping.schema.json",
+  "title": "ColumnMapping",
+  "description": "Сопоставление столбцов файла с полями системы: ключ — поле контракта, значение — имя столбца в файле. v1.2.3: продажи — date и product обязательны, плюс amount или unit_price (amount = unit_price × quantity), quantity необязательное (по умолчанию 1); деньги — date обязательна, плюс один из трёх способов направления: amount + direction, amount_in + amount_out или amount + direction_from_sign = true; category необязательная (иначе категория по умолчанию). currency — только для проверки currency_mismatch. Правило R21. Владелец модуля: importer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "mapping"
+  ],
+  "properties": {
+    "kind": {
+      "$ref": "common.schema.json#/$defs/upload_kind"
+    },
+    "mapping": {
+      "type": "object"
+    },
+    "sheet": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "header_row": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Номер строки заголовка в файле или на листе, с 1 (v1.2); если не задан, определяется автоматически"
+    },
+    "date_format": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 30,
+      "description": "Формат strptime, например %d.%m.%Y; если не задан, определяется автоматически"
+    },
+    "decimal_separator": {
+      "enum": [
+        ".",
+        ","
+      ]
+    },
+    "direction_values": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "in",
+        "out"
+      ],
+      "properties": {
+        "in": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "out": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        }
+      },
+      "description": "Значения столбца направления, которые считать приходом и расходом"
+    },
+    "direction_from_sign": {
+      "type": "boolean",
+      "description": "Только money (v1.2.3): направление по знаку суммы (> 0 — приход, < 0 — расход), сумма берётся по модулю; mapping.direction, amount_in, amount_out не задаются"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "sales"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mapping": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "product"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "product": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "quantity": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "amount": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "unit_price": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "customer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "channel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "unit_cost": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "order_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "amount"
+                ]
+              },
+              {
+                "required": [
+                  "unit_price"
+                ]
+              }
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "direction_from_sign"
+              ]
+            },
+            {
+              "required": [
+                "direction_values"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "mapping": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "amount": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "direction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "amount_in": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "amount_out": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "counterparty": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "money"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "direction_from_sign": {
+              "const": true
+            }
+          },
+          "required": [
+            "direction_from_sign"
+          ]
+        },
+        "then": {
+          "properties": {
+            "mapping": {
+              "description": "Одна сумма со знаком",
+              "required": [
+                "amount"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "direction"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "amount_in"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "amount_out"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "not": {
+            "required": [
+              "direction_values"
+            ]
+          }
+        },
+        "else": {
+          "properties": {
+            "mapping": {
+              "oneOf": [
+                {
+                  "description": "Одна сумма и столбец направления",
+                  "required": [
+                    "amount",
+                    "direction"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "amount_in"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "amount_out"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "description": "Два столбца «Приход» и «Расход»",
+                  "required": [
+                    "amount_in",
+                    "amount_out"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "amount"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "direction"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "mapping": {
+                "required": [
+                  "amount_in"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "direction_values"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

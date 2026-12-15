@@ -1,0 +1,62 @@
+[
+  {
+    "direction": "in",
+    "category": "Поступления от платёжного сервиса",
+    "cost_class": "revenue"
+  },
+  {
+    "direction": "in",
+    "category": "Выплаты маркетплейса",
+    "cost_class": "revenue"
+  },
+  {
+    "direction": "out",
+    "category": "Закупка товара",
+    "cost_class": "cogs"
+  },
+  {
+    "direction": "out",
+    "category": "Комиссия маркетплейса",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Комиссия платёжного сервиса",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Курьерская доставка",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Реклама",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Аренда склада",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Зарплата",
+    "cost_class": "opex"
+  },
+  {
+    "direction": "out",
+    "category": "Налоги и взносы с ФОТ",
+    "cost_class": "tax"
+  },
+  {
+    "direction": "out",
+    "category": "Налог по упрощённой декларации",
+    "cost_class": "tax"
+  },
+  {
+    "direction": "out",
+    "category": "Вывод средств собственником",
+    "cost_class": "financing"
+  }
+]

@@ -1,0 +1,122 @@
+{
+ "library_version": "1.1",
+ "rules_hash": "cac95d260fcd705f",
+ "companies": {
+  "agency": {
+   "snapshots": 34,
+   "hypotheses": 67,
+   "empty_snapshots": 4,
+   "by_pair": {
+    "p_relations_vs_segments": 27,
+    "p_revenue_vs_channels": 18,
+    "p_value_vs_cost": 14,
+    "p_revenue_vs_cash": 5,
+    "p_relations_vs_cost": 2,
+    "p_revenue_vs_activities": 1
+   },
+   "by_confidence": {
+    "low": 18,
+    "medium": 49
+   },
+   "preliminary": [
+    "p_relations_vs_segments",
+    "p_value_vs_cost"
+   ],
+   "last_period": "2026-10",
+   "last": [
+    "p_revenue_vs_cash",
+    "p_relations_vs_segments",
+    "p_value_vs_cost"
+   ]
+  },
+  "coffee": {
+   "snapshots": 34,
+   "hypotheses": 21,
+   "empty_snapshots": 18,
+   "by_pair": {
+    "p_revenue_vs_cash": 7,
+    "p_channels_vs_cost": 5,
+    "p_value_vs_revenue": 5,
+    "p_revenue_vs_channels": 3,
+    "p_value_vs_cost": 1
+   },
+   "by_confidence": {
+    "low": 10,
+    "medium": 11
+   },
+   "preliminary": [
+    "p_value_vs_cost",
+    "p_value_vs_revenue"
+   ],
+   "last_period": "2026-10",
+   "last": [
+    "p_revenue_vs_channels"
+   ]
+  },
+  "cosmetics": {
+   "snapshots": 34,
+   "hypotheses": 9,
+   "empty_snapshots": 25,
+   "by_pair": {
+    "p_revenue_vs_cash": 7,
+    "p_channels_vs_value": 2
+   },
+   "by_confidence": {
+    "medium": 9
+   },
+   "preliminary": [],
+   "last_period": "2026-10",
+   "last": [
+    "p_channels_vs_value"
+   ]
+  },
+  "mebel": {
+   "snapshots": 34,
+   "hypotheses": 38,
+   "empty_snapshots": 14,
+   "by_pair": {
+    "p_value_vs_partners": 15,
+    "p_revenue_vs_cash": 7,
+    "p_value_vs_revenue": 5,
+    "p_channels_vs_cost": 5,
+    "p_relations_vs_cost": 3,
+    "p_value_vs_cost": 2,
+    "p_channels_vs_value": 1
+   },
+   "by_confidence": {
+    "low": 18,
+    "medium": 20
+   },
+   "preliminary": [
+    "p_value_vs_revenue"
+   ],
+   "last_period": "2026-10",
+   "last": [
+    "p_relations_vs_cost"
+   ]
+  },
+  "stroymat": {
+   "snapshots": 34,
+   "hypotheses": 26,
+   "empty_snapshots": 18,
+   "by_pair": {
+    "p_value_vs_partners": 10,
+    "p_revenue_vs_cash": 6,
+    "p_revenue_vs_activities": 5,
+    "p_revenue_vs_channels": 4,
+    "p_value_vs_cost": 1
+   },
+   "by_confidence": {
+    "medium": 21,
+    "low": 5
+   },
+   "preliminary": [],
+   "last_period": "2026-10",
+   "last": [
+    "p_value_vs_partners",
+    "p_revenue_vs_activities",
+    "p_revenue_vs_cash"
+   ]
+  }
+ }
+}

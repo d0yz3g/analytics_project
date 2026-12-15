@@ -1,0 +1,374 @@
+[
+ {
+  "upload_id": "5231ccff-e12c-40ee-b775-9d5cb67ef428",
+  "kind": "sales",
+  "filename": "sales_2024.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "Дата",
+    "product": "Товар",
+    "quantity": "Количество",
+    "amount": "Сумма",
+    "customer": "Покупатель",
+    "channel": "Канал продаж",
+    "unit_cost": "Себестоимость за единицу",
+    "order_id": "Номер заказа"
+   },
+   "sheet": "Продажи",
+   "header_row": 1
+  },
+  "rows_total": 39658,
+  "rows_loaded": 39658,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "Количество",
+    "count": 34,
+    "example_rows": [
+     606,
+     894,
+     899,
+     4401,
+     7731
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «Количество»: 34 строки. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   },
+   {
+    "code": "exact_duplicates",
+    "severity": "warning",
+    "column": null,
+    "count": 4,
+    "example_rows": [
+     56,
+     1483,
+     1681,
+     38308
+    ],
+    "message_ru": "4 строки полностью совпадают с другими строками файла. Они сохранены (одинаковые продажи бывают), но если это двойной ввод, удалите повторы в файле и загрузите его снова."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2024-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:24Z",
+  "finished_at": "2026-12-09T08:54:28Z",
+  "summary_ru": "Загружено 39658 из 39658 строк. Период: 2024-01 — 2024-12. Предупреждений: 2.",
+  "exact_duplicate_rows": 4
+ },
+ {
+  "upload_id": "c6acdc75-7239-4809-92fc-028cc97c155c",
+  "kind": "sales",
+  "filename": "sales_2025.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "Дата",
+    "product": "Товар",
+    "quantity": "Количество",
+    "amount": "Сумма",
+    "customer": "Покупатель",
+    "channel": "Канал продаж",
+    "unit_cost": "Себестоимость за единицу",
+    "order_id": "Номер заказа"
+   },
+   "sheet": "Продажи",
+   "header_row": 1
+  },
+  "rows_total": 44075,
+  "rows_loaded": 44075,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "Количество",
+    "count": 33,
+    "example_rows": [
+     198,
+     2481,
+     5196,
+     5689,
+     6486
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «Количество»: 33 строки. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   },
+   {
+    "code": "exact_duplicates",
+    "severity": "warning",
+    "column": null,
+    "count": 1,
+    "example_rows": [
+     38107
+    ],
+    "message_ru": "1 строка полностью совпадают с другими строками файла. Они сохранены (одинаковые продажи бывают), но если это двойной ввод, удалите повторы в файле и загрузите его снова."
+   }
+  ],
+  "period_from": "2025-01",
+  "period_to": "2025-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:28Z",
+  "finished_at": "2026-12-09T08:54:34Z",
+  "summary_ru": "Загружено 44075 из 44075 строк. Период: 2025-01 — 2025-12. Предупреждений: 2.",
+  "exact_duplicate_rows": 1
+ },
+ {
+  "upload_id": "77fe303f-520a-43ed-8b36-7b180d2f24e3",
+  "kind": "sales",
+  "filename": "sales_2026.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "sales",
+   "mapping": {
+    "date": "Дата",
+    "product": "Товар",
+    "quantity": "Количество",
+    "amount": "Сумма",
+    "customer": "Покупатель",
+    "channel": "Канал продаж",
+    "unit_cost": "Себестоимость за единицу",
+    "order_id": "Номер заказа"
+   },
+   "sheet": "Продажи",
+   "header_row": 1
+  },
+  "rows_total": 35691,
+  "rows_loaded": 35691,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "outlier_quantity",
+    "severity": "warning",
+    "column": "Количество",
+    "count": 96,
+    "example_rows": [
+     5565,
+     5686,
+     6528,
+     6893,
+     8066
+    ],
+    "message_ru": "Необычно большое или малое значение в столбце «Количество»: 96 строк. Строки загружены, но проверьте, нет ли опечатки (лишний ноль и т. п.)."
+   },
+   {
+    "code": "exact_duplicates",
+    "severity": "warning",
+    "column": null,
+    "count": 1,
+    "example_rows": [
+     6709
+    ],
+    "message_ru": "1 строка полностью совпадают с другими строками файла. Они сохранены (одинаковые продажи бывают), но если это двойной ввод, удалите повторы в файле и загрузите его снова."
+   }
+  ],
+  "period_from": "2026-01",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:34Z",
+  "finished_at": "2026-12-09T08:54:37Z",
+  "summary_ru": "Загружено 35691 из 35691 строки. Период: 2026-01 — 2026-10. Предупреждений: 2.",
+  "exact_duplicate_rows": 1
+ },
+ {
+  "upload_id": "46048ec0-6387-4878-865a-f9aecc0a10c3",
+  "kind": "money",
+  "filename": "money_2024.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "Дата",
+    "amount": "Сумма",
+    "direction": "Направление",
+    "category": "Статья",
+    "counterparty": "Контрагент"
+   },
+   "sheet": "Деньги",
+   "header_row": 1,
+   "direction_values": {
+    "in": [
+     "Поступление"
+    ],
+    "out": [
+     "Списание"
+    ]
+   }
+  },
+  "rows_total": 1083,
+  "rows_loaded": 1083,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "Контрагент",
+    "count": 24,
+    "example_rows": [
+     26,
+     67,
+     117,
+     158,
+     203
+    ],
+    "message_ru": "В столбце «Контрагент» пустых значений: 24 (2%)."
+   },
+   {
+    "code": "outlier_amount",
+    "severity": "warning",
+    "column": "Сумма",
+    "count": 6,
+    "example_rows": [
+     228,
+     999,
+     1020,
+     1040,
+     1059
+    ],
+    "message_ru": "Необычно большая или малая сумма платежа: 6 строк. Строки загружены, но проверьте, нет ли опечатки."
+   }
+  ],
+  "period_from": "2024-01",
+  "period_to": "2024-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:37Z",
+  "finished_at": "2026-12-09T08:54:37Z",
+  "summary_ru": "Загружено 1083 из 1083 строк. Период: 2024-01 — 2024-12. Предупреждений: 2.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "a57fb708-fd5e-482b-9894-ca5f58baa51b",
+  "kind": "money",
+  "filename": "money_2025.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "Дата",
+    "amount": "Сумма",
+    "direction": "Направление",
+    "category": "Статья",
+    "counterparty": "Контрагент"
+   },
+   "sheet": "Деньги",
+   "header_row": 1,
+   "direction_values": {
+    "in": [
+     "Поступление"
+    ],
+    "out": [
+     "Списание"
+    ]
+   }
+  },
+  "rows_total": 1086,
+  "rows_loaded": 1086,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "Контрагент",
+    "count": 24,
+    "example_rows": [
+     30,
+     72,
+     124,
+     166,
+     208
+    ],
+    "message_ru": "В столбце «Контрагент» пустых значений: 24 (2%)."
+   },
+   {
+    "code": "outlier_amount",
+    "severity": "warning",
+    "column": "Сумма",
+    "count": 4,
+    "example_rows": [
+     1021,
+     1041,
+     1060,
+     1082
+    ],
+    "message_ru": "Необычно большая или малая сумма платежа: 4 строки. Строки загружены, но проверьте, нет ли опечатки."
+   }
+  ],
+  "period_from": "2025-01",
+  "period_to": "2025-12",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:37Z",
+  "finished_at": "2026-12-09T08:54:37Z",
+  "summary_ru": "Загружено 1086 из 1086 строк. Период: 2025-01 — 2025-12. Предупреждений: 2.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ },
+ {
+  "upload_id": "e4a8ec0f-7149-4331-b776-74b93821f38f",
+  "kind": "money",
+  "filename": "money_2026.xlsx",
+  "status": "done",
+  "column_mapping": {
+   "kind": "money",
+   "mapping": {
+    "date": "Дата",
+    "amount": "Сумма",
+    "direction": "Направление",
+    "category": "Статья",
+    "counterparty": "Контрагент"
+   },
+   "sheet": "Деньги",
+   "header_row": 1,
+   "direction_values": {
+    "in": [
+     "Поступление"
+    ],
+    "out": [
+     "Списание"
+    ]
+   }
+  },
+  "rows_total": 906,
+  "rows_loaded": 906,
+  "rows_dropped": 0,
+  "issues": [
+   {
+    "code": "empty_optional",
+    "severity": "warning",
+    "column": "Контрагент",
+    "count": 20,
+    "example_rows": [
+     31,
+     72,
+     125,
+     167,
+     209
+    ],
+    "message_ru": "В столбце «Контрагент» пустых значений: 20 (2%)."
+   },
+   {
+    "code": "outlier_amount",
+    "severity": "warning",
+    "column": "Сумма",
+    "count": 3,
+    "example_rows": [
+     207,
+     246,
+     268
+    ],
+    "message_ru": "Необычно большая или малая сумма платежа: 3 строки. Строки загружены, но проверьте, нет ли опечатки."
+   }
+  ],
+  "period_from": "2026-01",
+  "period_to": "2026-10",
+  "error_message_ru": null,
+  "created_at": "2026-12-09T08:54:37Z",
+  "finished_at": "2026-12-09T08:54:37Z",
+  "summary_ru": "Загружено 906 из 906 строк. Период: 2026-01 — 2026-10. Предупреждений: 2.",
+  "exact_duplicate_rows": 0,
+  "unmapped_categories": []
+ }
+]

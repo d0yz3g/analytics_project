@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/user.schema.json",
+  "title": "User",
+  "description": "Пользователь. Пароль и его хеш в контракты не входят. Владелец модуля: api.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "user_id",
+    "email",
+    "created_at",
+    "has_company"
+  ],
+  "properties": {
+    "user_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 254
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "has_company": {
+      "type": "boolean"
+    }
+  }
+}

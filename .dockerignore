@@ -1,0 +1,16 @@
+# Контекст сборки deploy/Dockerfile (корень репозитория): только то, что нужно образу
+.git
+.env
+.env.*
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+frontend/dist
+data
+experiments
+docs
+backend/api/e2e
+deploy/tools
+*.local.json
+*.log

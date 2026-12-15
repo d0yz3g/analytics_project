@@ -1,0 +1,164 @@
+{
+ "snapshot_id": "0a6840c1-88c6-540c-8479-d6190a43bac2",
+ "company_id": "77e03a63-f30b-52c8-9416-5236ab452f22",
+ "period": null,
+ "kind": "preliminary",
+ "profile_version": 1,
+ "created_at": "2026-12-04T00:00:00Z",
+ "axes": [
+  {
+   "block": "customer_segments",
+   "score": 6.0,
+   "source": "profile",
+   "data_score": null,
+   "profile_score": 6.0,
+   "drivers": [
+    {
+     "code": "d_customer_segments_profile",
+     "text_ru": "По анкете клиенты: и частные лица, и компании",
+     "effect": "up",
+     "metric": null,
+     "value": null
+    }
+   ],
+   "mismatch": null,
+   "none_reason_ru": null
+  },
+  {
+   "block": "value_propositions",
+   "score": 5.0,
+   "source": "profile",
+   "data_score": null,
+   "profile_score": 5.0,
+   "drivers": [
+    {
+     "code": "d_value_propositions_profile",
+     "text_ru": "По анкете вас выбирают за: цена, скорость и удобство",
+     "effect": "up",
+     "metric": null,
+     "value": null
+    }
+   ],
+   "mismatch": null,
+   "none_reason_ru": null
+  },
+  {
+   "block": "channels",
+   "score": 5.0,
+   "source": "profile",
+   "data_score": null,
+   "profile_score": 5.0,
+   "drivers": [
+    {
+     "code": "d_channels_profile",
+     "text_ru": "По анкете каналы продаж: своя точка, личные продажи",
+     "effect": "up",
+     "metric": null,
+     "value": null
+    }
+   ],
+   "mismatch": null,
+   "none_reason_ru": null
+  },
+  {
+   "block": "customer_relationships",
+   "score": 6.0,
+   "source": "profile",
+   "data_score": null,
+   "profile_score": 6.0,
+   "drivers": [
+    {
+     "code": "d_customer_relationships_profile",
+     "text_ru": "По анкете клиенты покупают: регулярно повторяют",
+     "effect": "up",
+     "metric": null,
+     "value": null
+    }
+   ],
+   "mismatch": null,
+   "none_reason_ru": null
+  },
+  {
+   "block": "revenue_streams",
+   "score": 4.0,
+   "source": "profile",
+   "data_score": null,
+   "profile_score": 4.0,
+   "drivers": [
+    {
+     "code": "d_revenue_streams_profile",
+     "text_ru": "По анкете источники дохода: продажа товаров",
+     "effect": "down",
+     "metric": null,
+     "value": null
+    }
+   ],
+   "mismatch": null,
+   "none_reason_ru": null
+  },
+  {
+   "block": "key_resources",
+   "score": 5.0,
+   "source": "profile",
+   "data_score": null,
+   "profile_score": 5.0,
+   "drivers": [
+    {
+     "code": "d_key_resources_profile",
+     "text_ru": "По анкете критично для работы: товарные запасы, оборотные деньги",
+     "effect": "up",
+     "metric": null,
+     "value": null
+    }
+   ],
+   "mismatch": null,
+   "none_reason_ru": null
+  },
+  {
+   "block": "key_activities",
+   "score": null,
+   "source": "none",
+   "data_score": null,
+   "profile_score": null,
+   "drivers": [],
+   "mismatch": null,
+   "none_reason_ru": "По данным: данные ещё не загружены. По анкете: эта ось не оценивается."
+  },
+  {
+   "block": "key_partners",
+   "score": 3.0,
+   "source": "profile",
+   "data_score": null,
+   "profile_score": 3.0,
+   "drivers": [
+    {
+     "code": "d_key_partners_profile",
+     "text_ru": "По анкете зависимость от поставщиков: от одного ключевого",
+     "effect": "down",
+     "metric": null,
+     "value": null
+    }
+   ],
+   "mismatch": null,
+   "none_reason_ru": null
+  },
+  {
+   "block": "cost_structure",
+   "score": 6.0,
+   "source": "profile",
+   "data_score": null,
+   "profile_score": 6.0,
+   "drivers": [
+    {
+     "code": "d_cost_structure_profile",
+     "text_ru": "По анкете крупнейшие расходы: закупка товара или сырья, зарплата, логистика",
+     "effect": "up",
+     "metric": null,
+     "value": null
+    }
+   ],
+   "mismatch": null,
+   "none_reason_ru": null
+  }
+ ]
+}

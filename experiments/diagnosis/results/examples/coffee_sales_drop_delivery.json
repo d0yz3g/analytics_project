@@ -1,0 +1,273 @@
+{
+  "diagnosis": {
+    "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+    "problem_type": "sales_drop",
+    "period": "2026-08",
+    "baseline_period": "2026-07",
+    "baseline_kind": "prev_period",
+    "trigger": "manual",
+    "anomaly_id": null,
+    "profile_version": 1,
+    "headline": {
+      "metric": "revenue",
+      "change_abs": -2223866.0,
+      "change_pct": -16.16
+    },
+    "decomposition": [
+      {
+        "factor": "volume",
+        "contribution_abs": -2156330.7,
+        "contribution_pct": 96.96
+      },
+      {
+        "factor": "avg_check",
+        "contribution_abs": 0.0,
+        "contribution_pct": -0.0
+      },
+      {
+        "factor": "mix",
+        "contribution_abs": -67535.3,
+        "contribution_pct": 3.04
+      }
+    ],
+    "decomposition_target": -2223866.0,
+    "hot_spots": [
+      {
+        "dimension": "channel",
+        "member": "Доставка (агрегатор)",
+        "contribution_abs": -1937082.0,
+        "share_pct": 87.1,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "product",
+        "member": "Капучино",
+        "contribution_abs": -292200.0,
+        "share_pct": 13.14,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "product",
+        "member": "Сэндвич с курицей",
+        "contribution_abs": -283955.0,
+        "share_pct": 12.77,
+        "measure": "revenue"
+      },
+      {
+        "dimension": "product",
+        "member": "Латте",
+        "contribution_abs": -218647.0,
+        "share_pct": 9.83,
+        "measure": "revenue"
+      }
+    ],
+    "hypotheses": [
+      {
+        "code": "h_sales_drop_channel_drop",
+        "text_ru": "Возможно, причина в канале «Доставка (агрегатор)»: на него приходится основная часть падения.",
+        "evidence": [
+          "Выручка канала «Доставка (агрегатор)»: 2 994 386 → 1 057 304 (-64,7 %)",
+          "Доля канала в падении: 100,0 %, доля канала в выручке базы: 21,8 %",
+          "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет low)"
+        ],
+        "confidence": "high"
+      },
+      {
+        "code": "h_sales_drop_demand_volume",
+        "text_ru": "Возможно, снизился спрос: выручка упала в основном потому, что продано меньше единиц.",
+        "evidence": [
+          "Продано единиц: 9 229 → 7 783 (-15,7 %)",
+          "Вклад объёма в падение выручки: 97,0 %",
+          "Анкета: для такого профиля бизнеса эта причина проверяется в первую очередь (приоритет medium)"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "data_quality": {
+      "rows_used": 37727,
+      "rows_dropped": 0,
+      "notes": [
+        "Разрез «customer» не построен: поле заполнено меньше чем у 50 % суммы",
+        "Сезонная модель не выбрана (мало истории или без неё разброс меньше): ожидание = база",
+        "Фактор avg_check: изменение цен за единицу при прежней структуре продаж"
+      ]
+    },
+    "assessment": {
+      "status": "confirmed",
+      "severity": "low",
+      "headline_value": 11538773.0,
+      "headline_baseline_value": 13762639.0,
+      "expected": {
+        "expected": 13762639.0,
+        "sigma": 0.057465,
+        "z": -3.067,
+        "method": "none",
+        "scale": "log",
+        "dev_abs": -2223866.0,
+        "dev_pct": -16.1587
+      },
+      "profile_dimensions": [],
+      "hot_spots_detail": [
+        {
+          "dimension": "channel",
+          "member": "Доставка (агрегатор)",
+          "value": 1057304.0,
+          "baseline_value": 2994386.0
+        },
+        {
+          "dimension": "product",
+          "member": "Капучино",
+          "value": 1947513.0,
+          "baseline_value": 2239713.0
+        },
+        {
+          "dimension": "product",
+          "member": "Сэндвич с курицей",
+          "value": 1003450.0,
+          "baseline_value": 1287405.0
+        },
+        {
+          "dimension": "product",
+          "member": "Латте",
+          "value": 1794793.0,
+          "baseline_value": 2013440.0
+        }
+      ]
+    },
+    "summary_ru": null,
+    "llm_used_fallback": null,
+    "llm_numbers_verified": null,
+    "created_at": "2026-11-23T00:00:00Z"
+  },
+  "assessment": {
+    "status": "confirmed",
+    "severity": "low",
+    "headline_value": 11538773.0,
+    "headline_baseline_value": 13762639.0,
+    "expected": {
+      "actual": 11538773.0,
+      "base": 13762639.0,
+      "expected": 13762639.0,
+      "method": "none",
+      "scale": "log",
+      "sigma": 0.0575,
+      "z": -3.067,
+      "dev_abs": -2223866.0,
+      "dev_pct": -16.1587,
+      "n_residuals": 30,
+      "seasonal_reference": true
+    },
+    "profile_dimensions": [],
+    "hot_spots_detail": [
+      {
+        "dimension": "channel",
+        "member": "Доставка (агрегатор)",
+        "contribution_abs": -1937082.0,
+        "share_pct": 87.1,
+        "value": 1057304.0,
+        "baseline_value": 2994386.0,
+        "adj_contribution": -1885909.83,
+        "lift": 0.7824,
+        "worse_share_pct": 100.0
+      },
+      {
+        "dimension": "product",
+        "member": "Капучино",
+        "contribution_abs": -292200.0,
+        "share_pct": 13.14,
+        "value": 1947513.0,
+        "baseline_value": 2239713.0,
+        "adj_contribution": -421900.89,
+        "lift": 0.0759,
+        "worse_share_pct": 23.87
+      },
+      {
+        "dimension": "product",
+        "member": "Сэндвич с курицей",
+        "contribution_abs": -283955.0,
+        "share_pct": 12.77,
+        "value": 1003450.0,
+        "baseline_value": 1287405.0,
+        "adj_contribution": -345143.45,
+        "lift": 0.1017,
+        "worse_share_pct": 19.52
+      },
+      {
+        "dimension": "product",
+        "member": "Латте",
+        "contribution_abs": -218647.0,
+        "share_pct": 9.83,
+        "value": 1794793.0,
+        "baseline_value": 2013440.0,
+        "adj_contribution": -271763.31,
+        "lift": 0.0074,
+        "worse_share_pct": 15.37
+      }
+    ],
+    "status_ru": "Ухудшение подтверждено: оно больше обычного разброса с учётом сезона",
+    "expected_without_seasonality": {
+      "actual": 11538773.0,
+      "base": 13762639.0,
+      "expected": 13762639.0,
+      "method": "none",
+      "scale": "log",
+      "sigma": 0.0575,
+      "z": -3.067,
+      "dev_abs": -2223866.0,
+      "dev_pct": -16.1587,
+      "n_residuals": 30,
+      "seasonal_reference": true
+    },
+    "dimensions_used": [
+      "product",
+      "channel"
+    ],
+    "profile_used": true,
+    "dimension_scores": {
+      "product": 0.0808,
+      "channel": 0.6635
+    },
+    "hypotheses_detail": [
+      {
+        "code": "h_sales_drop_channel_drop",
+        "strength": 3,
+        "profile_boost": "low",
+        "member": "Доставка (агрегатор)"
+      },
+      {
+        "code": "h_sales_drop_demand_volume",
+        "strength": 3,
+        "profile_boost": "medium",
+        "member": null
+      }
+    ]
+  },
+  "facts": {
+    "dimension_scores": {
+      "product": 0.0808,
+      "channel": 0.6635
+    },
+    "R1": 11538773.0,
+    "R0": 13762639.0,
+    "Q1": 7783.0,
+    "Q0": 9229.0,
+    "N1": 1031.0,
+    "N0": 1100.0,
+    "sales_count_source": "rows",
+    "AC1": 11191.8264,
+    "AC0": 12511.49,
+    "volume": -2156330.6961,
+    "price": 0.0,
+    "mix": -67535.3039,
+    "delta": -2223866.0,
+    "price_pct": 0.0,
+    "units_pct": -15.668,
+    "checks_pct": -6.2727,
+    "premium_share_b": 37.4878,
+    "premium_share_p": 36.4331,
+    "absent_products": [],
+    "customers": {
+      "available": false
+    }
+  }
+}

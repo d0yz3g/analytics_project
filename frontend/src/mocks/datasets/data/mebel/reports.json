@@ -1,0 +1,1053 @@
+[
+ {
+  "schema_version": "1.0",
+  "report_id": "85c53073-970d-5b57-a9c6-17482ccede11",
+  "diagnosis_id": "00000000-0000-4000-8000-000000000001",
+  "problem_type": "cost_growth",
+  "period": "2026-05",
+  "baseline_period": "2026-04",
+  "baseline_kind": "prev_period",
+  "currency": "KZT",
+  "generator": {
+   "mode": "template",
+   "version": "1.1.0",
+   "used_assessment": true
+  },
+  "title_ru": "Рост расходов: май 2026 (сравнение с апрелем 2026)",
+  "summary_ru": "В мае 2026 расходы выросли на 2,2 млн ₸ (+11,1 %) по сравнению с апрелем 2026. Это больше обычных колебаний показателя: ухудшение подтверждено. Главный фактор роста — «рост отдельных статей»: из-за него расходы больше на 4,1 млн ₸. Часть этого перекрыл фактор «изменение продаж» (−1,9 млн ₸). Сильнее всего изменение заметно в разрезе «статьи»: «Логистика и доставка» — расходы выросли на 1,7 млн ₸ (78,2 % изменения в этом разрезе).",
+  "summary_fact_ids": [
+   "period.year",
+   "headline.change_abs",
+   "headline.change_pct",
+   "baseline.year",
+   "dec.category_growth.abs",
+   "dec.revenue.abs",
+   "hs.0.abs",
+   "hs.0.share"
+  ],
+  "status": {
+   "code": "confirmed",
+   "label_ru": "Ухудшение подтверждено",
+   "severity": "medium"
+  },
+  "key_numbers": [
+   {
+    "id": "baseline_value",
+    "label_ru": "Расходы, апрель 2026",
+    "value": 19799890.4,
+    "unit": "money",
+    "display_ru": "19 799 890 ₸",
+    "fact_id": "a.base_value"
+   },
+   {
+    "id": "value",
+    "label_ru": "Расходы, май 2026",
+    "value": 21989652.59,
+    "unit": "money",
+    "display_ru": "21 989 653 ₸",
+    "fact_id": "a.value"
+   },
+   {
+    "id": "change_abs",
+    "label_ru": "Изменение",
+    "value": 2189762.19,
+    "unit": "money",
+    "display_ru": "+2 189 762 ₸",
+    "fact_id": "headline.change_abs"
+   },
+   {
+    "id": "change_pct",
+    "label_ru": "Изменение, %",
+    "value": 11.06,
+    "unit": "pct",
+    "display_ru": "+11,1 %",
+    "fact_id": "headline.change_pct"
+   },
+   {
+    "id": "expected",
+    "label_ru": "Ожидалось (с учётом объёма продаж)",
+    "value": 17923100.08,
+    "unit": "money",
+    "display_ru": "17 923 100 ₸",
+    "fact_id": "a.expected"
+   }
+  ],
+  "sections": [
+   {
+    "id": "conclusion",
+    "kind": "conclusion",
+    "title_ru": "Главный вывод",
+    "paragraphs": [
+     {
+      "id": "conclusion.0",
+      "text_ru": "В мае 2026 расходы выросли на 2,2 млн ₸ (+11,1 %) по сравнению с апрелем 2026.",
+      "fact_ids": [
+       "period.year",
+       "headline.change_abs",
+       "headline.change_pct",
+       "baseline.year"
+      ]
+     },
+     {
+      "id": "conclusion.status",
+      "text_ru": "Это больше обычных колебаний показателя: ухудшение подтверждено.",
+      "fact_ids": []
+     },
+     {
+      "id": "conclusion.1",
+      "text_ru": "Главный фактор роста — «рост отдельных статей»: из-за него расходы больше на 4,1 млн ₸. Часть этого перекрыл фактор «изменение продаж» (−1,9 млн ₸).",
+      "fact_ids": [
+       "dec.category_growth.abs",
+       "dec.revenue.abs"
+      ]
+     },
+     {
+      "id": "conclusion.2",
+      "text_ru": "Сильнее всего изменение заметно в разрезе «статьи»: «Логистика и доставка» — расходы выросли на 1,7 млн ₸ (78,2 % изменения в этом разрезе).",
+      "fact_ids": [
+       "hs.0.abs",
+       "hs.0.share"
+      ]
+     },
+     {
+      "id": "conclusion.3",
+      "text_ru": "Первая гипотеза для проверки: подорожала доставка (уверенность высокая). Остальные гипотезы и шаги проверки — ниже.",
+      "fact_ids": []
+     }
+    ]
+   },
+   {
+    "id": "status",
+    "kind": "status",
+    "title_ru": "Насколько это необычно",
+    "paragraphs": [
+     {
+      "id": "status.0",
+      "text_ru": "С учётом объёма продаж ожидалось около 17,9 млн ₸, а расходы составили 22,0 млн ₸. Обычный разброс показателя — около ±4,8 %. Это больше обычных колебаний показателя, поэтому ухудшение считается подтверждённым. Серьёзность: средняя.",
+      "fact_ids": [
+       "a.expected",
+       "a.value",
+       "a.sigma_pct"
+      ]
+     },
+     {
+      "id": "status.profile",
+      "text_ru": "По ответам анкеты дополнительно проверен разрез «контрагенты».",
+      "fact_ids": []
+     }
+    ]
+   },
+   {
+    "id": "breakdown",
+    "kind": "breakdown",
+    "title_ru": "Из чего сложилось изменение",
+    "paragraphs": [
+     {
+      "id": "breakdown.intro",
+      "text_ru": "Из чего сложилось изменение расходов:",
+      "fact_ids": []
+     },
+     {
+      "id": "breakdown.0",
+      "text_ru": "Рост отдельных статей — расходы больше на 4 066 553 ₸.",
+      "fact_ids": [
+       "dec.category_growth.abs"
+      ]
+     },
+     {
+      "id": "breakdown.1",
+      "text_ru": "Изменение продаж — расходы меньше на 1 876 790 ₸ (в обратную сторону).",
+      "fact_ids": [
+       "dec.revenue.abs"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hot_spots",
+    "kind": "hot_spots",
+    "title_ru": "Где именно",
+    "paragraphs": [
+     {
+      "id": "hot_spots.category",
+      "text_ru": "Статьи — расходы: «Логистика и доставка» — расходы выросли на 1 713 105 ₸ (78,2 % изменения в разрезе; в апреле 2026 — 3 940 313 ₸, в мае 2026 — 5 653 418 ₸); «Реклама на маркетплейсе» — расходы выросли на 1 083 331 ₸ (49,5 % изменения в разрезе; в апреле 2026 — 1 447 599 ₸, в мае 2026 — 2 530 930 ₸); «Таргетированная реклама» — расходы выросли на 442 362 ₸ (20,2 % изменения в разрезе; в апреле 2026 — 442 246 ₸, в мае 2026 — 884 608 ₸).",
+      "fact_ids": [
+       "hs.0.abs",
+       "hs.0.share",
+       "baseline.year",
+       "hs.0.base",
+       "period.year",
+       "hs.0.value",
+       "hs.1.abs",
+       "hs.1.share",
+       "hs.1.base",
+       "hs.1.value",
+       "hs.2.abs",
+       "hs.2.share",
+       "hs.2.base",
+       "hs.2.value"
+      ]
+     },
+     {
+      "id": "hot_spots.counterparty",
+      "text_ru": "Контрагенты — расходы: «ТК «Быстрый путь»» — расходы выросли на 1 713 105 ₸ (78,2 % изменения в разрезе; в апреле 2026 — 3 940 313 ₸, в мае 2026 — 5 653 418 ₸); «Маркетплейс «Kaspi-Маркет» [условный]» — расходы выросли на 538 725 ₸ (24,6 % изменения в разрезе; в апреле 2026 — 4 062 091 ₸, в мае 2026 — 4 600 816 ₸); «Рекламный кабинет соцсети» — расходы выросли на 442 362 ₸ (20,2 % изменения в разрезе; в апреле 2026 — 442 246 ₸, в мае 2026 — 884 608 ₸).",
+      "fact_ids": [
+       "hs.3.abs",
+       "hs.3.share",
+       "baseline.year",
+       "hs.3.base",
+       "period.year",
+       "hs.3.value",
+       "hs.4.abs",
+       "hs.4.share",
+       "hs.4.base",
+       "hs.4.value",
+       "hs.5.abs",
+       "hs.5.share",
+       "hs.5.base",
+       "hs.5.value"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "data",
+    "kind": "data_notes",
+    "title_ru": "О данных",
+    "paragraphs": [
+     {
+      "id": "data.rows",
+      "text_ru": "В расчёте использовано строк данных: 8 873.",
+      "fact_ids": [
+       "dq.rows_used"
+      ]
+     }
+    ]
+   }
+  ],
+  "hypotheses": [
+   {
+    "code": "h_cost_growth_logistics_cost_growth",
+    "title_ru": "Подорожала доставка",
+    "text_ru": "Возможно, выросли тарифы на доставку: статья «Логистика и доставка» выросла сильнее продаж.",
+    "member": "Логистика и доставка",
+    "evidence_ru": [
+     "Статья «Логистика и доставка»: 3 940 313 → 5 653 418 (+43,5 %)",
+     "Выручка за то же время: −30,6 %; связь статьи с выручкой по истории β = 0,93",
+     "Доля статьи в росте сверх объёма продаж: 60,6 %",
+     "Анкета: для бизнеса с вашими ответами эту причину стоит проверить в первую очередь."
+    ],
+    "confidence": "high",
+    "confidence_ru": "высокая",
+    "confidence_hint_ru": "несколько доводов из данных указывают на эту причину",
+    "checks_ru": [
+     "Сравните тарифы перевозчика в последних счетах с прошлыми. Запросите цены у других перевозчиков."
+    ],
+    "fact_ids": [
+     "hyp.0.ev.0#1",
+     "hyp.0.ev.0#2",
+     "hyp.0.ev.0#3",
+     "hyp.0.ev.1#1",
+     "hyp.0.ev.1#2",
+     "hyp.0.ev.2#1"
+    ],
+    "source": "diagnosis.hypotheses[0]"
+   },
+   {
+    "code": "h_cost_growth_supplier_tariff",
+    "title_ru": "Подрядчик поднял цены",
+    "text_ru": "Возможно, поднял цены контрагент «ТК «Быстрый путь»»: на него приходится основная часть роста.",
+    "member": "ТК «Быстрый путь»",
+    "evidence_ru": [
+     "Платежи контрагенту «ТК «Быстрый путь»»: 3 940 313 → 5 653 418",
+     "Доля в росте сверх объёма продаж: 62,0 %",
+     "Анкета: для бизнеса с вашими ответами эту причину стоит проверить в первую очередь."
+    ],
+    "confidence": "high",
+    "confidence_ru": "высокая",
+    "confidence_hint_ru": "несколько доводов из данных указывают на эту причину",
+    "checks_ru": [
+     "Запросите у этого контрагента действующие условия. Сравните с предложениями других подрядчиков."
+    ],
+    "fact_ids": [
+     "hyp.1.ev.0#1",
+     "hyp.1.ev.0#2",
+     "hyp.1.ev.1#1"
+    ],
+    "source": "diagnosis.hypotheses[1]"
+   },
+   {
+    "code": "h_cost_growth_marketing_cost_growth",
+    "title_ru": "Реклама подорожала или стала работать хуже",
+    "text_ru": "Статья «Реклама на маркетплейсе» выросла сильнее продаж: возможно, реклама подорожала или стала приводить меньше покупателей.",
+    "member": "Реклама на маркетплейсе",
+    "evidence_ru": [
+     "Статья «Реклама на маркетплейсе»: 1 447 599 → 2 530 930 (+74,8 %)",
+     "Выручка за то же время: −30,6 %; связь статьи с выручкой по истории β = 0,72",
+     "Доля статьи в росте сверх объёма продаж: 30,0 %"
+    ],
+    "confidence": "medium",
+    "confidence_ru": "средняя",
+    "confidence_hint_ru": "есть доводы из данных, но их стоит проверить",
+    "checks_ru": [
+     "Сравните, сколько стоило привлечь одного покупателя раньше и сейчас. Найдите кампании, которые не приводят продаж."
+    ],
+    "fact_ids": [
+     "hyp.2.ev.0#1",
+     "hyp.2.ev.0#2",
+     "hyp.2.ev.0#3",
+     "hyp.2.ev.1#1",
+     "hyp.2.ev.1#2",
+     "hyp.2.ev.2#1"
+    ],
+    "source": "diagnosis.hypotheses[2]"
+   }
+  ],
+  "checks": [
+   {
+    "text_ru": "Сравните тарифы перевозчика в последних счетах с прошлыми. Запросите цены у других перевозчиков.",
+    "hypothesis_code": "h_cost_growth_logistics_cost_growth",
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Запросите у этого контрагента действующие условия. Сравните с предложениями других подрядчиков.",
+    "hypothesis_code": "h_cost_growth_supplier_tariff",
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Сравните, сколько стоило привлечь одного покупателя раньше и сейчас. Найдите кампании, которые не приводят продаж.",
+    "hypothesis_code": "h_cost_growth_marketing_cost_growth",
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Откройте счета по выросшим статьям и проверьте, разовые это расходы или постоянные.",
+    "hypothesis_code": null,
+    "fact_ids": []
+   },
+   {
+    "text_ru": "Сравните условия договоров с прошлыми периодами.",
+    "hypothesis_code": null,
+    "fact_ids": []
+   }
+  ],
+  "charts": [
+   {
+    "id": "headline",
+    "kind": "bar",
+    "title_ru": "Расходы: было и стало",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Апрель 2026",
+      "value": 19799890.4,
+      "fact_id": "a.base_value"
+     },
+     {
+      "label_ru": "Май 2026",
+      "value": 21989652.59,
+      "fact_id": "a.value"
+     },
+     {
+      "label_ru": "Ожидалось",
+      "value": 17923100.08,
+      "fact_id": "a.expected"
+     }
+    ]
+   },
+   {
+    "id": "decomposition",
+    "kind": "waterfall",
+    "title_ru": "Из чего сложилось изменение",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Апрель 2026",
+      "value": 19799890.4,
+      "fact_id": "a.base_value"
+     },
+     {
+      "label_ru": "Рост отдельных статей",
+      "value": 4066552.51,
+      "fact_id": "dec.category_growth.abs"
+     },
+     {
+      "label_ru": "Изменение продаж",
+      "value": -1876790.32,
+      "fact_id": "dec.revenue.abs"
+     },
+     {
+      "label_ru": "Май 2026",
+      "value": 21989652.59,
+      "fact_id": "a.value"
+     }
+    ]
+   },
+   {
+    "id": "hot_spots_category",
+    "kind": "bar_horizontal",
+    "title_ru": "Где изменение: статьи — расходы",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "Логистика и доставка",
+      "value": 1713104.93,
+      "fact_id": "hs.0.abs"
+     },
+     {
+      "label_ru": "Реклама на маркетплейсе",
+      "value": 1083331.37,
+      "fact_id": "hs.1.abs"
+     },
+     {
+      "label_ru": "Таргетированная реклама",
+      "value": 442362.1,
+      "fact_id": "hs.2.abs"
+     }
+    ]
+   },
+   {
+    "id": "hot_spots_counterparty",
+    "kind": "bar_horizontal",
+    "title_ru": "Где изменение: контрагенты — расходы",
+    "unit": "money",
+    "currency": "KZT",
+    "points": [
+     {
+      "label_ru": "ТК «Быстрый путь»",
+      "value": 1713104.93,
+      "fact_id": "hs.3.abs"
+     },
+     {
+      "label_ru": "Маркетплейс «Kaspi-Маркет» [условный]",
+      "value": 538724.81,
+      "fact_id": "hs.4.abs"
+     },
+     {
+      "label_ru": "Рекламный кабинет соцсети",
+      "value": 442362.1,
+      "fact_id": "hs.5.abs"
+     }
+    ]
+   }
+  ],
+  "glossary": [
+   "Рост отдельных статей — та часть роста расходов, которую не объясняет изменение продаж.",
+   "Изменение продаж — насколько изменились бы расходы, если бы статьи менялись только вслед за выручкой."
+  ],
+  "disclaimer_ru": "Отчёт показывает, где и насколько изменился показатель. Возможные причины — это гипотезы, а не установленный факт: система не утверждает, почему так произошло. Решение принимайте после проверки.",
+  "profile_card": null,
+  "created_at": "2026-11-23T00:00:00Z",
+  "trace": [
+   {
+    "fact_id": "headline.change_abs",
+    "source": "diagnosis.headline.change_abs",
+    "value": 2189762.19,
+    "kind": "money",
+    "displays": [
+     "2,2 млн ₸",
+     "+2 189 762 ₸"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "key.change_abs"
+    ]
+   },
+   {
+    "fact_id": "headline.change_pct",
+    "source": "diagnosis.headline.change_pct",
+    "value": 11.06,
+    "kind": "pct",
+    "displays": [
+     "+11,1 %"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "key.change_pct"
+    ]
+   },
+   {
+    "fact_id": "period.year",
+    "source": "diagnosis.period",
+    "value": 2026.0,
+    "kind": "year",
+    "displays": [
+     "2026"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "hot_spots.category",
+     "hot_spots.counterparty",
+     "key.value"
+    ]
+   },
+   {
+    "fact_id": "baseline.year",
+    "source": "diagnosis.baseline_period",
+    "value": 2026.0,
+    "kind": "year",
+    "displays": [
+     "2026"
+    ],
+    "used_in": [
+     "conclusion.0",
+     "hot_spots.category",
+     "hot_spots.counterparty",
+     "key.baseline_value"
+    ]
+   },
+   {
+    "fact_id": "dec.category_growth.abs",
+    "source": "diagnosis.decomposition[0].contribution_abs",
+    "value": 4066552.51,
+    "kind": "money",
+    "displays": [
+     "4,1 млн ₸",
+     "4 066 553 ₸"
+    ],
+    "used_in": [
+     "conclusion.1",
+     "breakdown.0",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "dec.revenue.abs",
+    "source": "diagnosis.decomposition[1].contribution_abs",
+    "value": -1876790.32,
+    "kind": "money",
+    "displays": [
+     "−1,9 млн ₸",
+     "1 876 790 ₸"
+    ],
+    "used_in": [
+     "conclusion.1",
+     "breakdown.1",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.0.abs",
+    "source": "diagnosis.hot_spots[0].contribution_abs",
+    "value": 1713104.93,
+    "kind": "money",
+    "displays": [
+     "1,7 млн ₸",
+     "1 713 105 ₸"
+    ],
+    "used_in": [
+     "conclusion.2",
+     "hot_spots.category",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.0.share",
+    "source": "diagnosis.hot_spots[0].share_pct",
+    "value": 78.23,
+    "kind": "pct",
+    "displays": [
+     "78,2 %"
+    ],
+    "used_in": [
+     "conclusion.2",
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.1.abs",
+    "source": "diagnosis.hot_spots[1].contribution_abs",
+    "value": 1083331.37,
+    "kind": "money",
+    "displays": [
+     "1 083 331 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.1.share",
+    "source": "diagnosis.hot_spots[1].share_pct",
+    "value": 49.47,
+    "kind": "pct",
+    "displays": [
+     "49,5 %"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.2.abs",
+    "source": "diagnosis.hot_spots[2].contribution_abs",
+    "value": 442362.1,
+    "kind": "money",
+    "displays": [
+     "442 362 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.2.share",
+    "source": "diagnosis.hot_spots[2].share_pct",
+    "value": 20.2,
+    "kind": "pct",
+    "displays": [
+     "20,2 %"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.3.abs",
+    "source": "diagnosis.hot_spots[3].contribution_abs",
+    "value": 1713104.93,
+    "kind": "money",
+    "displays": [
+     "1 713 105 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.3.share",
+    "source": "diagnosis.hot_spots[3].share_pct",
+    "value": 78.23,
+    "kind": "pct",
+    "displays": [
+     "78,2 %"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.4.abs",
+    "source": "diagnosis.hot_spots[4].contribution_abs",
+    "value": 538724.81,
+    "kind": "money",
+    "displays": [
+     "538 725 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.4.share",
+    "source": "diagnosis.hot_spots[4].share_pct",
+    "value": 24.6,
+    "kind": "pct",
+    "displays": [
+     "24,6 %"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.5.abs",
+    "source": "diagnosis.hot_spots[5].contribution_abs",
+    "value": 442362.1,
+    "kind": "money",
+    "displays": [
+     "442 362 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "hs.5.share",
+    "source": "diagnosis.hot_spots[5].share_pct",
+    "value": 20.2,
+    "kind": "pct",
+    "displays": [
+     "20,2 %"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "dq.rows_used",
+    "source": "diagnosis.data_quality.rows_used",
+    "value": 8873.0,
+    "kind": "count",
+    "displays": [
+     "8 873"
+    ],
+    "used_in": [
+     "data.rows"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#1",
+    "source": "diagnosis.hypotheses[0].evidence[0]#1",
+    "value": 3940313.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#2",
+    "source": "diagnosis.hypotheses[0].evidence[0]#2",
+    "value": 5653418.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.0#3",
+    "source": "diagnosis.hypotheses[0].evidence[0]#3",
+    "value": 43.5,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.1#1",
+    "source": "diagnosis.hypotheses[0].evidence[1]#1",
+    "value": -30.6,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.1#2",
+    "source": "diagnosis.hypotheses[0].evidence[1]#2",
+    "value": 0.93,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.0.ev.2#1",
+    "source": "diagnosis.hypotheses[0].evidence[2]#1",
+    "value": 60.6,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.0"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#1",
+    "source": "diagnosis.hypotheses[1].evidence[0]#1",
+    "value": 3940313.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.0#2",
+    "source": "diagnosis.hypotheses[1].evidence[0]#2",
+    "value": 5653418.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.1.ev.1#1",
+    "source": "diagnosis.hypotheses[1].evidence[1]#1",
+    "value": 62.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.1"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.0#1",
+    "source": "diagnosis.hypotheses[2].evidence[0]#1",
+    "value": 1447599.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.0#2",
+    "source": "diagnosis.hypotheses[2].evidence[0]#2",
+    "value": 2530930.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.0#3",
+    "source": "diagnosis.hypotheses[2].evidence[0]#3",
+    "value": 74.8,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.1#1",
+    "source": "diagnosis.hypotheses[2].evidence[1]#1",
+    "value": -30.6,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.1#2",
+    "source": "diagnosis.hypotheses[2].evidence[1]#2",
+    "value": 0.72,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "hyp.2.ev.2#1",
+    "source": "diagnosis.hypotheses[2].evidence[2]#1",
+    "value": 30.0,
+    "kind": "text_number",
+    "displays": [],
+    "used_in": [
+     "hyp.2"
+    ]
+   },
+   {
+    "fact_id": "a.value",
+    "source": "diagnosis.assessment.headline_value",
+    "value": 21989652.59,
+    "kind": "money",
+    "displays": [
+     "22,0 млн ₸",
+     "21 989 653 ₸"
+    ],
+    "used_in": [
+     "status.0",
+     "key.value",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "a.base_value",
+    "source": "diagnosis.assessment.headline_baseline_value",
+    "value": 19799890.4,
+    "kind": "money",
+    "displays": [
+     "19 799 890 ₸"
+    ],
+    "used_in": [
+     "key.baseline_value",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "a.expected",
+    "source": "diagnosis.assessment.expected.expected",
+    "value": 17923100.08,
+    "kind": "money",
+    "displays": [
+     "17,9 млн ₸",
+     "17 923 100 ₸"
+    ],
+    "used_in": [
+     "status.0",
+     "key.expected",
+     "charts"
+    ]
+   },
+   {
+    "fact_id": "a.sigma_pct",
+    "source": "diagnosis.assessment.expected.sigma*100",
+    "value": 4.7979,
+    "kind": "pct",
+    "displays": [
+     "4,8 %"
+    ],
+    "used_in": [
+     "status.0"
+    ]
+   },
+   {
+    "fact_id": "hs.0.value",
+    "source": "diagnosis.assessment.hot_spots_detail[0].value",
+    "value": 5653418.15,
+    "kind": "money",
+    "displays": [
+     "5 653 418 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.0.base",
+    "source": "diagnosis.assessment.hot_spots_detail[0].baseline_value",
+    "value": 3940313.22,
+    "kind": "money",
+    "displays": [
+     "3 940 313 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.1.value",
+    "source": "diagnosis.assessment.hot_spots_detail[1].value",
+    "value": 2530930.04,
+    "kind": "money",
+    "displays": [
+     "2 530 930 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.1.base",
+    "source": "diagnosis.assessment.hot_spots_detail[1].baseline_value",
+    "value": 1447598.67,
+    "kind": "money",
+    "displays": [
+     "1 447 599 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.2.value",
+    "source": "diagnosis.assessment.hot_spots_detail[2].value",
+    "value": 884607.95,
+    "kind": "money",
+    "displays": [
+     "884 608 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.2.base",
+    "source": "diagnosis.assessment.hot_spots_detail[2].baseline_value",
+    "value": 442245.85,
+    "kind": "money",
+    "displays": [
+     "442 246 ₸"
+    ],
+    "used_in": [
+     "hot_spots.category"
+    ]
+   },
+   {
+    "fact_id": "hs.3.value",
+    "source": "diagnosis.assessment.hot_spots_detail[3].value",
+    "value": 5653418.15,
+    "kind": "money",
+    "displays": [
+     "5 653 418 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.3.base",
+    "source": "diagnosis.assessment.hot_spots_detail[3].baseline_value",
+    "value": 3940313.22,
+    "kind": "money",
+    "displays": [
+     "3 940 313 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.4.value",
+    "source": "diagnosis.assessment.hot_spots_detail[4].value",
+    "value": 4600816.16,
+    "kind": "money",
+    "displays": [
+     "4 600 816 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.4.base",
+    "source": "diagnosis.assessment.hot_spots_detail[4].baseline_value",
+    "value": 4062091.35,
+    "kind": "money",
+    "displays": [
+     "4 062 091 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.5.value",
+    "source": "diagnosis.assessment.hot_spots_detail[5].value",
+    "value": 884607.95,
+    "kind": "money",
+    "displays": [
+     "884 608 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   },
+   {
+    "fact_id": "hs.5.base",
+    "source": "diagnosis.assessment.hot_spots_detail[5].baseline_value",
+    "value": 442245.85,
+    "kind": "money",
+    "displays": [
+     "442 246 ₸"
+    ],
+    "used_in": [
+     "hot_spots.counterparty"
+    ]
+   }
+  ],
+  "verification": {
+   "ok": true,
+   "numbers_total": 99,
+   "numbers_verified": 99,
+   "unverified": []
+  }
+ }
+]

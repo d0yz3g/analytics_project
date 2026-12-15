@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mbiz.local/contracts/v1/indicator.schema.json",
+  "title": "Indicator",
+  "description": "Значение показателя за месяц и сравнение с предыдущим месяцем и тем же месяцем прошлого года. Проценты хранятся числом 0..100. Владелец модуля: monitoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key",
+    "period",
+    "value",
+    "prev_value",
+    "change_abs",
+    "change_pct",
+    "yoy_value",
+    "yoy_change_pct",
+    "period_complete"
+  ],
+  "properties": {
+    "key": {
+      "$ref": "common.schema.json#/$defs/indicator_key"
+    },
+    "period": {
+      "$ref": "common.schema.json#/$defs/period_ym"
+    },
+    "value": {
+      "type": "number"
+    },
+    "prev_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "change_abs": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "change_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "yoy_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "yoy_change_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "period_complete": {
+      "type": "boolean",
+      "description": "false: месяц неполный (данные обрываются раньше конца месяца больше чем на 2 дня); значение есть, но сравнивать его с прошлым месяцем нельзя (v1.1)."
+    }
+  }
+}

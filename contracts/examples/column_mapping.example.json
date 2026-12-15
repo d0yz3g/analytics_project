@@ -1,0 +1,20 @@
+{
+  "kind": "money",
+  "mapping": {
+    "date": "Дата",
+    "amount": "Сумма",
+    "direction": "Тип",
+    "category": "Статья"
+  },
+  "header_row": 3,
+  "date_format": "%d.%m.%Y",
+  "decimal_separator": ",",
+  "direction_values": {
+    "in": [
+      "Приход"
+    ],
+    "out": [
+      "Расход"
+    ]
+  }
+}

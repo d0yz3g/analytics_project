@@ -1,0 +1,20 @@
+{
+  "kind": "money",
+  "mapping": {
+    "date": "Дата",
+    "amount": "Сумма",
+    "direction": "Направление",
+    "category": "Статья",
+    "counterparty": "Контрагент"
+  },
+  "header_row": 1,
+  "sheet": "Деньги",
+  "direction_values": {
+    "in": [
+      "Поступление"
+    ],
+    "out": [
+      "Списание"
+    ]
+  }
+}

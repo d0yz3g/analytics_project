@@ -1,0 +1,11 @@
+{
+  "sales": {
+    "rows": 5230,
+    "period_from": "2025-04",
+    "period_to": "2026-03"
+  },
+  "money": null,
+  "history_months": 12,
+  "seasonality_available": true,
+  "has_opening_balance": true
+}

@@ -1,0 +1,8 @@
+{
+  "key": "revenue",
+  "module": "finance",
+  "name_ru": "Выручка",
+  "unit": "money",
+  "better": "up",
+  "formula_ru": "Σ SaleRow.amount за месяц (возвраты с минусом)."
+}
